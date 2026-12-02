@@ -15,7 +15,7 @@ NEW = [
 
 
 def test_every_record_has_redacted_copy_readme_and_note():
-    assert len(NEW) == 19
+    assert len(NEW) == 20
     for cases, url, _date in NEW:
         pdf = ROOT / "docs" / url
         assert pdf.stat().st_size > 50000

@@ -319,6 +319,11 @@ COMMUNITY_SOURCE_RECORDS = (
         "26.11.25",
     ),
     (
+        frozenset({"101-1030790", "101-1437755"}),
+        "reviews/forum-2026-01-07-source/summary-redacted.pdf",
+        "07.01.26",
+    ),
+    (
         frozenset({"101-1336049", "101-1345420"}),
         "reviews/forum-2026-02-25-source/summary-redacted.pdf",
         "25.02.26",
