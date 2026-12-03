@@ -1,25 +1,26 @@
 name: Permit feed post-merge router (dry-run)
 
-# #565: after a permit-feed/ data PR to main closes, decide from GitHub's own
+# #565: after a permit-feed/ data PR lands on main, decide from GitHub's own
 # records (PR, #566 provenance at the exact head SHA, originating run, reviews,
 # commit comparisons) whether its successors may start. v1 is DRY-RUN ONLY:
 # it prints the verdict and dispatches nothing. Real dispatch needs separate
 # owner approval (it would use an existing dispatch secret in this workflow).
 # Never checks out or runs PR code, never reads the PR title or body.
+#
+# Trigger: push to main. GitHub's default policy blocks pull_request_target on
+# public repos (startup_failure, 3.12.2026), so the router now runs on the
+# post-merge push and finds the merged PR from the pushed commit through the
+# API. Like before, this YAML comes from the post-merge tip, and the router
+# script is checked out from the PR's pre-merge base SHA, not from the merge.
+# Never check out PR head code or interpolate PR-controlled fields into run:.
+# No secret is used in v1; adding one needs separate approval and review.
 
 on:
-  # Read the router from the pre-merge base SHA, not github.sha, which can
-  # include this merged PR. A data PR must not change the code that judges it.
-  # This YAML itself still comes from the post-merge tip, so the router stops
-  # any PR that changes a path outside the generated data (.github/, scripts/).
-  # Never check out PR head code or interpolate PR-controlled fields into run:.
-  # No secret is used in v1; adding one needs separate approval and review.
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
 
 concurrency:
-  group: permit-feed-router-${{ github.event.pull_request.number }}
+  group: permit-feed-router-${{ github.sha }}
   cancel-in-progress: false
 
 permissions:
@@ -27,7 +28,6 @@ permissions:
 
 jobs:
   route:
-    if: ${{ github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'permit-feed/') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -35,15 +35,40 @@ jobs:
       pull-requests: read
       actions: read
     steps:
+      - name: Find merged permit-feed PR for this push
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          # Only PRs merged into main whose head branch starts with permit-feed/.
+          # Branch name is matched in jq and never printed into a shell command.
+          gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/pulls" \
+            --jq '[.[] | select(.merged_at != null and .base.ref == "main" and (.head.ref | startswith("permit-feed/")))] | first // empty | "\(.number) \(.base.sha)"' > pr.txt
+          if [ ! -s pr.txt ]; then
+            echo "No merged permit-feed/ PR for this push; nothing to route." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          read -r num base < pr.txt
+          case "$num" in (*[!0-9]*|'') echo "bad PR number"; exit 1;; esac
+          case "$base" in (*[!0-9a-f]*|'') echo "bad base sha"; exit 1;; esac
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          echo "number=$num" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.pr.outputs.found == 'true'
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ steps.pr.outputs.base }}
           persist-credentials: false
 
       - name: Decide (dry-run, no dispatch)
+        if: steps.pr.outputs.found == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
           set -euo pipefail
           python3 scripts/ci/permit_router.py --repo "$GITHUB_REPOSITORY" --pr "$PR_NUMBER" | tee -a "$GITHUB_STEP_SUMMARY"
