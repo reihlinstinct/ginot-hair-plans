@@ -1,0 +1,15 @@
+{
+ "_comment": "Objection deadlines stated in community forum summaries. These are attributed claims, NOT verified deadlines and not legal advice: they never feed the displayed/sorted deadline. Shown beside the computed deadline only while they differ. Remove an entry once the official notice or publication resolves it.",
+ "plans": {
+  "101-1386671": {
+   "deadline": "2026-12-04",
+   "forum_date": "2026-11-18",
+   "source": "reviews/forum-2026-11-18-source/summary-redacted.pdf"
+  },
+  "101-1348069": {
+   "deadline": "2026-12-05",
+   "forum_date": "2026-11-18",
+   "source": "reviews/forum-2026-11-18-source/summary-redacted.pdf"
+  }
+ }
+}
