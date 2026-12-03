@@ -213,12 +213,16 @@ def _snippet(body):
     return text[:SNIPPET_CHARS]
 
 
+_CELL_MD = re.compile(r"([\\\`*\[\]])")
+
+
 def _cell(text):
-    """A table cell for a value that is data, not prose (a file path): only
-    the pipe and line breaks are neutralised and the length is capped, so
-    underscores and dots survive and the path stays accurate."""
+    """A table cell for a value that is data, not prose (a file path):
+    pipes and line breaks are neutralised, Markdown delimiters are
+    backslash-escaped so the visible characters stay accurate, and the
+    length is capped."""
     text = re.sub(r"[|\s]+", " ", text or "").strip()
-    return text[:SNIPPET_CHARS]
+    return _CELL_MD.sub(r"\\\1", text)[:SNIPPET_CHARS]
 
 
 _FIX_REF = re.compile(r"\b[0-9a-f]{7,40}\b")
@@ -356,8 +360,8 @@ def main(argv=None):
             pass  # advisory: an unwritable summary must not fail the run
     try:
         print(text)
-    except OSError:
-        pass
+    except (OSError, ValueError):
+        pass  # advisory: a broken or closed stdout must not fail the run
     if args.strict and (failed or counts["unanswered"]):
         return 1
     return 0

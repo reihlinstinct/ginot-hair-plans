@@ -92,6 +92,27 @@ def test_table_cell_cannot_break_the_row_with_a_pipe_or_newline():
     assert row.count("|") == 7 and "\n" not in row
 
 
+def test_table_cell_escapes_markdown_but_keeps_visible_characters():
+    cell = rt._cell("docs/x_[draft](v2).md `tick` 100%*done*")
+    assert "\\[" in cell and "\\]" in cell and "\\`" in cell and "\\*" in cell
+    for visible in ("draft", "v2", "tick", "done"):
+        assert visible in cell
+    assert "\n" not in cell and "|" not in cell
+
+
+def test_main_survives_a_closed_stdout(monkeypatch):
+    monkeypatch.setenv("GITHUB_TOKEN", "t")
+    monkeypatch.setattr(rt, "fetch", lambda *a, **k: ([], False))
+    monkeypatch.setattr(rt, "fetch_reviews", lambda *a, **k: ("head", [], False))
+    import builtins
+
+    def closed_print(*a, **k):
+        raise ValueError("I/O operation on closed file")
+
+    monkeypatch.setattr(builtins, "print", closed_print)
+    assert rt.main(["--repo", "a/b", "--pr", "1"]) == 0
+
+
 # Section: exit codes
 
 
