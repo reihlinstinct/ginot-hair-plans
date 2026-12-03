@@ -385,10 +385,12 @@ def _workflow():
 def test_router_workflow_is_read_only_dry_run_and_never_runs_pr_code():
     text, wf = _workflow()
     on = wf[True] if True in wf else wf["on"]  # PyYAML reads the `on:` key as True
-    assert on == {"pull_request_target": {"types": ["closed"], "branches": ["main"]}}
+    # pull_request_target is blocked by default on public repos (startup_failure),
+    # so the router runs on the post-merge push and finds the PR through the API.
+    assert on == {"push": {"branches": ["main"]}}
     assert wf["permissions"] == {"contents": "read"}
     assert wf["concurrency"] == {
-        "group": "permit-feed-router-${{ github.event.pull_request.number }}",
+        "group": "permit-feed-router-${{ github.sha }}",
         "cancel-in-progress": False,
     }
     job = wf["jobs"]["route"]
@@ -397,19 +399,28 @@ def test_router_workflow_is_read_only_dry_run_and_never_runs_pr_code():
         "pull-requests": "read",
         "actions": "read",
     }
-    assert "github.event.pull_request.merged == true" in job["if"]
-    checkout, step = job["steps"]
+    find, checkout, step = job["steps"]
+    assert find["env"] == {
+        "GH_TOKEN": "${{ github.token }}",
+        "SHA": "${{ github.sha }}",
+    }
+    assert find["run"].startswith("set -euo pipefail\n")
+    assert 'startswith("permit-feed/")' in find["run"]
+    assert ".merged_at != null" in find["run"]
+    assert checkout["if"] == "steps.pr.outputs.found == 'true'"
     assert checkout["with"] == {
-        "ref": "${{ github.event.pull_request.base.sha }}",
+        "ref": "${{ steps.pr.outputs.base }}",
         "persist-credentials": False,
     }
+    assert step["if"] == "steps.pr.outputs.found == 'true'"
     assert step["env"] == {
         "GH_TOKEN": "${{ github.token }}",
-        "PR_NUMBER": "${{ github.event.pull_request.number }}",
+        "PR_NUMBER": "${{ steps.pr.outputs.number }}",
     }
     assert step["run"].startswith("set -euo pipefail\n")
     assert "permit_router.py" in step["run"]
     for forbidden in (
+        "pull_request_target",
         "head.sha",
         "head.ref }}",
         "pull_request.body",
@@ -421,9 +432,7 @@ def test_router_workflow_is_read_only_dry_run_and_never_runs_pr_code():
         "write",
     ):
         body = text.split("\non:", 1)[1]
-        assert forbidden not in body.replace(
-            "startsWith(github.event.pull_request.head.ref", ""
-        ), forbidden
+        assert forbidden not in body, forbidden
 
 
 @pytest.mark.parametrize(
