@@ -104,8 +104,9 @@
 
 ## 2026-11-22 - Review-bot findings soft gate (#454)
 
-- PR template gains one checkbox: every review-bot finding is fixed (SHA) or
-  rejected with a reason. CONTRIBUTING points to the rule.
+- PR template gains a durable six-item Tasks section (unchecked by default)
+  and one checkbox: every review-bot finding is fixed (SHA) or rejected with
+  a reason. CONTRIBUTING points to the rule.
 - design/ai-review-findings.md status updated: soft gate adopted; bot config
   and path filters remain proposed, not applied.
 - permit-recency design doc: a planned publication end signals the stage only
