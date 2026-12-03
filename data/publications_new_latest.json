@@ -1,4 +1,906 @@
 {
-  "new_in_polygon": [],
-  "unresolved_new": []
+  "new_in_polygon": [
+    {
+      "myIndex": 16622772,
+      "tik_num": "1996/0428.04",
+      "street": "חננאל",
+      "house_number": "29",
+      "neighborhood": "קטמון הישנה",
+      "place_description": null,
+      "publication_date": "2026-12-02",
+      "objection_deadline": null,
+      "ed700": "2026-08-18",
+      "connected_rec_id": null,
+      "doc_id": null,
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": null,
+          "ED800": "2026-12-02T00:00:00",
+          "ED700": "2026-08-18T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": true
+    }
+  ],
+  "unresolved_new": [
+    {
+      "myIndex": 16618866,
+      "tik_num": "1959/0507.05",
+      "street": "המאסף",
+      "house_number": "11",
+      "neighborhood": "רוממה",
+      "place_description": null,
+      "publication_date": "2026-12-01",
+      "objection_deadline": null,
+      "ed700": "2026-11-30",
+      "connected_rec_id": 1269819,
+      "doc_id": null,
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": null,
+          "ED800": "2026-12-01T00:00:00",
+          "ED700": "2026-11-30T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16616231,
+      "tik_num": "1969/0040.01",
+      "street": "הרב עוזיאל",
+      "house_number": "56",
+      "neighborhood": "בית וגן",
+      "place_description": null,
+      "publication_date": "2026-12-01",
+      "objection_deadline": null,
+      "ed700": "2026-11-29",
+      "connected_rec_id": 1270083,
+      "doc_id": null,
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": null,
+          "ED800": "2026-12-01T00:00:00",
+          "ED700": "2026-11-29T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16619131,
+      "tik_num": "1971/0395.09",
+      "street": "מבוא שרף",
+      "house_number": "1",
+      "neighborhood": "גילה",
+      "place_description": null,
+      "publication_date": "2026-12-02",
+      "objection_deadline": null,
+      "ed700": "2026-11-30",
+      "connected_rec_id": 1276463,
+      "doc_id": "e4d78260-7811-4974-b619-ec60082a1eb7",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "e4d78260-7811-4974-b619-ec60082a",
+          "ED800": "2026-12-02T00:00:00",
+          "ED700": "2026-11-30T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16622922,
+      "tik_num": "1982/0031.03",
+      "street": "משעול ההדס",
+      "house_number": "20",
+      "neighborhood": "רמות",
+      "place_description": null,
+      "publication_date": "2026-12-02",
+      "objection_deadline": null,
+      "ed700": "2026-10-06",
+      "connected_rec_id": null,
+      "doc_id": "c643ac5e-b8f0-4526-ae3a-789e92baa558",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "c643ac5e-b8f0-4526-ae3a-789e92ba",
+          "ED800": "2026-12-02T00:00:00",
+          "ED700": "2026-10-06T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16620283,
+      "tik_num": "1983/0353.01",
+      "street": "השליו",
+      "house_number": "412",
+      "neighborhood": "גילה",
+      "place_description": null,
+      "publication_date": "2026-12-01",
+      "objection_deadline": null,
+      "ed700": "2026-11-17",
+      "connected_rec_id": null,
+      "doc_id": "0831a191-31e9-4e73-871a-14332ffcbf70",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "0831a191-31e9-4e73-871a-14332ffc",
+          "ED800": "2026-12-01T00:00:00",
+          "ED700": "2026-11-17T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16591373,
+      "tik_num": "1988/0247.06",
+      "street": "הרב חזקיה שבתאי",
+      "house_number": "16",
+      "neighborhood": "רמות",
+      "place_description": null,
+      "publication_date": "2026-12-02",
+      "objection_deadline": null,
+      "ed700": "2026-11-17",
+      "connected_rec_id": 1250435,
+      "doc_id": "d1368b13-36c2-4de2-b70d-7a94e884d9e2",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "d1368b13-36c2-4de2-b70d-7a94e884",
+          "ED800": "2026-12-02T00:00:00",
+          "ED700": "2026-11-17T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16603190,
+      "tik_num": "1999/0220.12",
+      "street": "גדליה בובליק",
+      "house_number": "5",
+      "neighborhood": "רמות",
+      "place_description": null,
+      "publication_date": "2026-12-01",
+      "objection_deadline": null,
+      "ed700": "2026-11-22",
+      "connected_rec_id": 1266531,
+      "doc_id": null,
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": null,
+          "ED800": "2026-12-01T00:00:00",
+          "ED700": "2026-11-22T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16526273,
+      "tik_num": "2002/0433.03",
+      "street": "שאול אביגור",
+      "house_number": "21 23",
+      "neighborhood": "חומת שמואל",
+      "place_description": null,
+      "publication_date": "2026-11-29",
+      "objection_deadline": null,
+      "ed700": "2026-11-22",
+      "connected_rec_id": null,
+      "doc_id": "dfcccf9e-d9cd-4471-ae6d-8278003348a9",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "dfcccf9e-d9cd-4471-ae6d-82780033",
+          "ED800": "2026-11-29T00:00:00",
+          "ED700": "2026-11-22T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16619364,
+      "tik_num": "2016/0975.06",
+      "street": "אהרון בראנד ",
+      "house_number": "5",
+      "neighborhood": "הר נוף",
+      "place_description": null,
+      "publication_date": "2026-12-01",
+      "objection_deadline": null,
+      "ed700": "2026-11-30",
+      "connected_rec_id": 1262748,
+      "doc_id": "f4dd866b-9741-4d1e-8992-5d9e7ba74091",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "f4dd866b-9741-4d1e-8992-5d9e7ba7",
+          "ED800": "2026-12-01T00:00:00",
+          "ED700": "2026-11-30T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16605304,
+      "tik_num": "2019/0599.03",
+      "street": "שד נוה יעקב",
+      "house_number": "20",
+      "neighborhood": "נוה יעקב",
+      "place_description": null,
+      "publication_date": "2026-12-02",
+      "objection_deadline": null,
+      "ed700": "2026-11-23",
+      "connected_rec_id": 1273262,
+      "doc_id": null,
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": null,
+          "ED800": "2026-12-02T00:00:00",
+          "ED700": "2026-11-23T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16618767,
+      "tik_num": "2021/0343.03",
+      "street": "גליק נלסון",
+      "house_number": "44",
+      "neighborhood": "רמות",
+      "place_description": null,
+      "publication_date": "2026-12-01",
+      "objection_deadline": null,
+      "ed700": "2026-11-30",
+      "connected_rec_id": 1271364,
+      "doc_id": null,
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": null,
+          "ED800": "2026-12-01T00:00:00",
+          "ED700": "2026-11-30T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16618261,
+      "tik_num": "2022/0417.00",
+      "street": "אל בירוני",
+      "house_number": null,
+      "neighborhood": "בית חנינה",
+      "place_description": ".",
+      "publication_date": "2026-12-01",
+      "objection_deadline": null,
+      "ed700": "2026-11-30",
+      "connected_rec_id": 941692,
+      "doc_id": null,
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": null,
+          "ED800": "2026-12-01T00:00:00",
+          "ED700": "2026-11-30T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16524043,
+      "tik_num": "2023/0523.02",
+      "street": "שד' הרב י. אריה גולדקנופף",
+      "house_number": "26",
+      "neighborhood": "רמת שלמה",
+      "place_description": null,
+      "publication_date": "2026-11-29",
+      "objection_deadline": null,
+      "ed700": "2026-11-22",
+      "connected_rec_id": null,
+      "doc_id": "b76f81fa-2d57-48a9-b3a4-b8f3ab89f73e",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "b76f81fa-2d57-48a9-b3a4-b8f3ab89",
+          "ED800": "2026-11-29T00:00:00",
+          "ED700": "2026-11-22T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16564588,
+      "tik_num": "2026/0269.02",
+      "street": "סולם יעקב",
+      "house_number": "8",
+      "neighborhood": "רמות",
+      "place_description": null,
+      "publication_date": "2026-11-29",
+      "objection_deadline": null,
+      "ed700": "2026-11-22",
+      "connected_rec_id": null,
+      "doc_id": "4ebfa45d-73f1-4d3f-b864-847476ea9e7f",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "4ebfa45d-73f1-4d3f-b864-847476ea",
+          "ED800": "2026-11-29T00:00:00",
+          "ED700": "2026-11-22T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16536555,
+      "tik_num": "2026/0343.00",
+      "street": "חיים נחמן ביאליק",
+      "house_number": "14",
+      "neighborhood": "בית הכרם",
+      "place_description": "רחוב חיים נחמן ביאליק 14 בית כרם ירושלים",
+      "publication_date": "2026-11-29",
+      "objection_deadline": null,
+      "ed700": "2026-10-20",
+      "connected_rec_id": 1257631,
+      "doc_id": "8d2e4553-019b-4bf3-902c-3e3f071f4a31",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "8d2e4553-019b-4bf3-902c-3e3f071f",
+          "ED800": "2026-11-29T00:00:00",
+          "ED700": "2026-10-20T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16508566,
+      "tik_num": "2026/0386.00",
+      "street": "משה אריה קורץ",
+      "house_number": "4",
+      "neighborhood": "רמות רחל, ארנונה החדשה",
+      "place_description": null,
+      "publication_date": "2026-11-30",
+      "objection_deadline": null,
+      "ed700": "2026-11-22",
+      "connected_rec_id": null,
+      "doc_id": "a093fbf9-dfcd-4ddb-8d59-3057c29d3812",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "a093fbf9-dfcd-4ddb-8d59-3057c29d",
+          "ED800": "2026-11-30T00:00:00",
+          "ED700": "2026-11-22T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    },
+    {
+      "myIndex": 16591400,
+      "tik_num": "2026/0389.00",
+      "street": "היצירה",
+      "house_number": "29",
+      "neighborhood": "אזור תעשיה עטרות",
+      "place_description": "רח היצירה 29",
+      "publication_date": "2026-11-29",
+      "objection_deadline": null,
+      "ed700": "2026-11-17",
+      "connected_rec_id": 1269403,
+      "doc_id": null,
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": null,
+          "ED800": "2026-11-29T00:00:00",
+          "ED700": "2026-11-17T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": null
+    }
+  ]
 }
