@@ -16,8 +16,8 @@ HaPalmach streets) and is not mentioned anywhere in the documents.
 
 | File | Description | Source URL | LFS |
 |---|---|---|---|
-| 9b_takanon.pdf | Plan regulations (תקנון) - scanned, no text layer | https://www.ginothair.org.il/files/wordocs/9b_takanon.pdf | no |
-| 10b_tashrit.pdf | Plan map (תשריט) | https://www.ginothair.org.il/files/wordocs/10b_tashrit.pdf | yes |
+| 9b_takanon.pdf | הוראות תכנית 9988 (תקנון, 47 עמודים; עמוד שער: תכנית מתאר לשכונת רחביה וחלק משכונות קריית שמואל, טלביה ושערי חסד), scanned, no text layer; not the Colonies master plan regulations, belongs to rehavia-metar-9988, consider moving it there | https://www.ginothair.org.il/files/wordocs/9b_takanon.pdf | no |
+| 10b_tashrit.pdf | תשריט תכנית 9988 (מתאר רחביה וחלק מקריית שמואל, טלביה ושערי חסד), not the Colonies master plan chart; belongs to rehavia-metar-9988, consider moving it there. The Colonies charts are german_koloni_a1, greek_coloni_b1, katamon_c1. | https://www.ginothair.org.il/files/wordocs/10b_tashrit.pdf | yes |
 | hanchayot.pdf | Plan instructions (הוראות/הנחיות) - full text | https://www.ginothair.org.il/files/wordocs/hanchayot.pdf | no |
 | medargei_shimur.pdf | Preservation grades (מדרגי שימור) | https://www.ginothair.org.il/files/wordocs/medargei%20shimur.pdf | no |
 | german_koloni_a1.pdf | Zone A map - German Colony | https://www.ginothair.org.il/files/wordocs/german%20koloni%20a1.pdf | yes |
