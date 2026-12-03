@@ -50,14 +50,6 @@
       "reason": "Existing effective permission narrowed to this existing publisher/checkpoint job only; no added capability. Owner approval required before merge; tracked in issue #717."
     },
     {
-      "path": ".github/workflows/permit-feed-router.yml",
-      "rule": "privileged-pr-checkout",
-      "scope": "workflow",
-      "evidence": "pull_request_target combined with actions/checkout",
-      "issue": "https://github.com/reihlinstinct/ginot-hair-plans/issues/770",
-      "reason": "Deliberate safe pattern: pull_request_target[closed] with checkout pinned to pull_request.base.sha; workflow documents the never-checkout-PR-head rule; reviewed under PR #703."
-    },
-    {
       "path": ".github/workflows/permit-feed.yml",
       "rule": "job-write",
       "scope": "permit-feed",
