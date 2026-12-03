@@ -1,13 +1,36 @@
 {
- "generated": "2026-11-27",
+ "generated": "2026-12-03",
  "source": "Mavat SV4 plan pages via headless Chromium through the owner VPN",
- "changed_since_previous": [],
+ "changed_since_previous": [
+  {
+   "plan": "101-1386671",
+   "reasons": [
+    "טקסט העמוד השתנה",
+    "התנגדויות: 2 -> 3"
+   ]
+  },
+  {
+   "plan": "101-1348069",
+   "reasons": [
+    "טקסט העמוד השתנה",
+    "התנגדויות: 0 -> 1"
+   ]
+  },
+  {
+   "plan": "101-1215656",
+   "reasons": [
+    "טקסט העמוד השתנה",
+    "סטטוסי פרסום: +1/-0",
+    "התנגדויות: 41 -> 53"
+   ]
+  }
+ ],
  "plans": {
   "101-0775940": {
    "deadline_text": "",
    "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "6039ae822b0297ca",
-   "page_chars": 1094,
+   "fingerprint": "ad7c5d60476cfad1",
+   "page_chars": 1340,
    "api": {
     "docs": [
      "rsPlanDocsAdd|6000488667615|קבצי התכנית (SHP)|27/02/2020|",
@@ -275,7 +298,7 @@
   "101-1386671": {
    "deadline_text": "",
    "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "6afb1925cb5b1b9b",
+   "fingerprint": "159d7fc052e9f883",
    "page_chars": 1290,
    "api": {
     "docs": [
@@ -369,16 +392,16 @@
      "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+50|DETAILED_PLAN=|ID=1001919109|IMPLEMENTATION=50|LAST_UPDATE=24/09/2026 13:55|LAST_UPDATER=jgshiraam|QUANTITY_CODE=80|QUANTITY_DESC=מבני ציבור (מ\"ר)|REMARK=|ROW_NUM=1|UNIT_DESC=מ\"ר",
      "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+95|DETAILED_PLAN=|ID=1001919107|IMPLEMENTATION=95|LAST_UPDATE=24/09/2026 13:55|LAST_UPDATER=jgshiraam|QUANTITY_CODE=75|QUANTITY_DESC=מסחר (מ\"ר)|REMARK=|ROW_NUM=4|UNIT_DESC=מ\"ר"
     ],
-    "oppositions_count": 2,
-    "fingerprint": "a92697ce2482310f"
+    "oppositions_count": 3,
+    "fingerprint": "a5b74dfb1242fcc2"
    },
    "mp_id": "1005412538"
   },
   "101-1348069": {
    "deadline_text": "",
    "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "a1bec48eef38355e",
-   "page_chars": 1174,
+   "fingerprint": "e4024a7d847f4c71",
+   "page_chars": 1204,
    "api": {
     "docs": [
      "rsPlanDocsAdd|1001136319981|תאי שטח|06/06/2024|",
@@ -435,8 +458,8 @@
      "AUTHORISED_QUANTITY=+5|AUTHORISED_QUANTITY_ADD=|DETAILED_PLAN=|ID=1001909003|IMPLEMENTATION=5|LAST_UPDATE=02/09/2026 09:12|LAST_UPDATER=barbaraa|QUANTITY_CODE=120|QUANTITY_DESC=מגורים (יח\"ד)|REMARK=|ROW_NUM=1|UNIT_DESC=יח\"ד",
      "AUTHORISED_QUANTITY=+915.56|AUTHORISED_QUANTITY_ADD=+118|DETAILED_PLAN=|ID=1001909005|IMPLEMENTATION=1,033.56|LAST_UPDATE=02/09/2026 09:12|LAST_UPDATER=barbaraa|QUANTITY_CODE=125|QUANTITY_DESC=מגורים (מ\"ר)|REMARK=|ROW_NUM=2|UNIT_DESC=מ\"ר"
     ],
-    "oppositions_count": 0,
-    "fingerprint": "c0fe1d50353eacf3"
+    "oppositions_count": 1,
+    "fingerprint": "1582023445d8985f"
    },
    "mp_id": "1005388186"
   },
@@ -532,9 +555,9 @@
   },
   "101-1215656": {
    "deadline_text": "",
-   "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "ba2b841f3cb9718c",
-   "page_chars": 1321,
+   "station_text": "הכרעה בהתנגדויות",
+   "fingerprint": "a86941a7f4d50608",
+   "page_chars": 1328,
    "api": {
     "docs": [
      "rsPlanDocsAdd|1001136453667|גבול התכנית תלת מימד (KML)|05/03/2024|",
@@ -604,6 +627,7 @@
     ],
     "internet": [
      "בדיקת תנאי סף-קיום תנאי סף|19/05/2024|",
+     "הוגשו התנגדויות|30/11/2026|",
      "החלטה בדיון בהפקדה|12/05/2025|",
      "טיפול בתנאים להפקדה-התנאים מולאו|19/08/2026|",
      "עיון שר האוצר-התכנית לא טעונה אישור השר|19/10/2026|",
@@ -618,8 +642,8 @@
      "AUTHORISED_QUANTITY=+30|AUTHORISED_QUANTITY_ADD=+64|DETAILED_PLAN=|ID=1001902403|IMPLEMENTATION=94|LAST_UPDATE=19/08/2026 12:52|LAST_UPDATER=alonsi|QUANTITY_CODE=120|QUANTITY_DESC=מגורים (יח\"ד)|REMARK=שטחים כוללים מירביים מעל לקרקע.|ROW_NUM=3|UNIT_DESC=יח\"ד",
      "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+240|DETAILED_PLAN=|ID=1001902399|IMPLEMENTATION=240|LAST_UPDATE=19/08/2026 12:50|LAST_UPDATER=alonsi|QUANTITY_CODE=80|QUANTITY_DESC=מבני ציבור (מ\"ר)|REMARK=|ROW_NUM=2|UNIT_DESC=מ\"ר"
     ],
-    "oppositions_count": 41,
-    "fingerprint": "9cbd6ae3d4790259"
+    "oppositions_count": 53,
+    "fingerprint": "71ecac0371512a1d"
    },
    "mp_id": "1005304728"
   },
