@@ -347,10 +347,12 @@ def _forum_claim_note(r, claim_text: str = "") -> str:
         return ""
     src = r.get("forum_deadline_claim_source") or ""
     parsed = urlparse(src)
-    if parsed.scheme == "https" and parsed.hostname in (
+    forum_host = parsed.scheme == "https" and parsed.hostname in (
         "www.ginothair.org.il",
         "ginothair.org.il",
-    ):
+    )
+    in_repo_redacted = not parsed.scheme and src.startswith("reviews/")
+    if forum_host or in_repo_redacted:
         claim_text = (
             f"<a href='{_e(src)}' target='_blank' rel='noopener noreferrer'>"
             f"{claim_text}</a>"

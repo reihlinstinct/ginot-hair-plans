@@ -105,6 +105,12 @@ def test_source_link_only_for_the_forum_site():
     html = page._objection_cell(ok, "", "CLAIM")
     assert "<a href='https://www.ginothair.org.il/files/a b.pdf'" in html
     assert "noopener" in html and "2026-12-16" in html
+    redacted = dict(
+        base,
+        forum_deadline_claim_source="reviews/forum-2026-11-18-source/summary-redacted.pdf",
+    )
+    html = page._objection_cell(redacted, "", "CLAIM")
+    assert "<a href='reviews/forum-2026-11-18-source/summary-redacted.pdf'" in html
     for bad in (
         "javascript:alert(1)",
         "http://www.ginothair.org.il/x",
