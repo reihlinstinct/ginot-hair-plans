@@ -36,6 +36,10 @@ as `api/v2/` side by side.
   `objection_deadline_derived_2m_from_publication` are derived
   estimates; `deadline_source_note` (when present) explains the basis.
 - Fields whose names start with `_` are internal and never appear in v1.
+- `parcels_observed` (permit feed) is one grouped list per permit request:
+  each entry is a `[gush, helka]` pair. A multi-parcel permit keeps all of
+  its parcels on the single record (no one-entry-per-parcel rows); an
+  empty list means no parcels were observed for that request.
 
 ## Caching and rate expectations
 

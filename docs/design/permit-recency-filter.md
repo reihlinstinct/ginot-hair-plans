@@ -65,9 +65,9 @@ no code itself.
 3. published-but-date-unknown (1,391 of all undated today; 73 active /
    75 late / 1,243 terminal): positive evidence the request entered the
    publication STAGE exists (status "תום תקופת פרסום" / "פורסמה בקשה להקלה"
-   or a planned publication end) but no start date. A planned end alone is
-   evidence of a scheduled window, not proof a publication completed: it
-   signals the publication STAGE only and never substitutes for
+   or a planned publication end) but no start date. A planned end alone
+   signals a scheduled window, not a completed publication: it evidences
+   the publication STAGE only and never substitutes for
    `publication_start`. "Published" in this category's name means "publication
    stage evidenced"; "not a publication proxy" elsewhere refers to date and
    recency use only - see the Decision section. NOT treated as old (nothing proves age) and NOT
