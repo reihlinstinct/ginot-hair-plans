@@ -1,13 +1,21 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "source": "Mavat SV4 plan pages via headless Chromium through the owner VPN",
- "changed_since_previous": [],
+ "changed_since_previous": [
+  {
+   "plan": "101-1348069",
+   "reasons": [
+    "טקסט העמוד השתנה",
+    "התנגדויות: 1 -> 3"
+   ]
+  }
+ ],
  "plans": {
   "101-0775940": {
    "deadline_text": "",
    "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "6039ae822b0297ca",
-   "page_chars": 1094,
+   "fingerprint": "ad7c5d60476cfad1",
+   "page_chars": 1340,
    "api": {
     "docs": [
      "rsPlanDocsAdd|6000488667615|קבצי התכנית (SHP)|27/02/2020|",
@@ -381,7 +389,7 @@
   "101-1348069": {
    "deadline_text": "",
    "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "e4024a7d847f4c71",
+   "fingerprint": "fcccad49ba317fc7",
    "page_chars": 1204,
    "api": {
     "docs": [
@@ -439,8 +447,8 @@
      "AUTHORISED_QUANTITY=+5|AUTHORISED_QUANTITY_ADD=|DETAILED_PLAN=|ID=1001909003|IMPLEMENTATION=5|LAST_UPDATE=02/09/2026 09:12|LAST_UPDATER=barbaraa|QUANTITY_CODE=120|QUANTITY_DESC=מגורים (יח\"ד)|REMARK=|ROW_NUM=1|UNIT_DESC=יח\"ד",
      "AUTHORISED_QUANTITY=+915.56|AUTHORISED_QUANTITY_ADD=+118|DETAILED_PLAN=|ID=1001909005|IMPLEMENTATION=1,033.56|LAST_UPDATE=02/09/2026 09:12|LAST_UPDATER=barbaraa|QUANTITY_CODE=125|QUANTITY_DESC=מגורים (מ\"ר)|REMARK=|ROW_NUM=2|UNIT_DESC=מ\"ר"
     ],
-    "oppositions_count": 1,
-    "fingerprint": "1582023445d8985f"
+    "oppositions_count": 3,
+    "fingerprint": "d36a3b1cb240f8ac"
    },
    "mp_id": "1005388186"
   },
