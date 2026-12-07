@@ -1,6 +1,6 @@
 {
  "api_version": 1,
- "generated": "2026-11-24",
+ "generated": "2026-12-07",
  "endpoints": [
   "plans.json",
   "permits.json",

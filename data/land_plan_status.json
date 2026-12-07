@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-24",
+ "generated": "2026-12-07",
  "source": "Israel Land Authority TabaSearch public API",
  "plans": {
   "101-0049056": {
@@ -766,8 +766,8 @@
    "is_deposit_publication": false
   },
   "101-1207158": {
-   "land_status": "פרסום לתוקף ברשומות",
-   "land_status_date": "2026-11-15",
+   "land_status": "פרסום לתוקף בעיתונים",
+   "land_status_date": "2026-11-27",
    "land_plan_id": 1055180,
    "land_city": "ירושלים",
    "is_deposit_publication": false
@@ -857,8 +857,8 @@
    "is_deposit_publication": false
   },
   "101-1345420": {
-   "land_status": "פרסום לתוקף באתר מנה\"ת",
-   "land_status_date": "2026-11-08",
+   "land_status": "פרסום לתוקף ברשומות",
+   "land_status_date": "2026-11-23",
    "land_plan_id": 1056444,
    "land_city": "ירושלים",
    "is_deposit_publication": false
@@ -981,6 +981,13 @@
    "land_plan_id": 1056274,
    "land_city": "ירושלים",
    "is_deposit_publication": false
+  },
+  "101-1462472": {
+   "land_status": "פרסום להפקדה בעיתונים",
+   "land_status_date": "2026-11-27",
+   "land_plan_id": 1057322,
+   "land_city": "ירושלים",
+   "is_deposit_publication": true
   },
   "101-1487560": {
    "land_status": "פרסום להפקדה בעיתונים",
