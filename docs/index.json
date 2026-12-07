@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "note": "auto-generated from repo folder state (issue #152) - do not edit by hand",
  "datasets": [
   {
@@ -63,7 +63,7 @@
    "path": "data/land_plan_status.json",
    "kind": "json",
    "records": null,
-   "bytes": 31286,
+   "bytes": 31502,
    "url": "https://github.com/reihlinstinct/ginot-hair-plans/blob/main/data/land_plan_status.json"
   },
   {
