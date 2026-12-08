@@ -1,22 +1,13 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "source": "Mavat SV4 plan pages via headless Chromium through the owner VPN",
- "changed_since_previous": [
-  {
-   "plan": "101-1348069",
-   "reasons": [
-    "טקסט העמוד השתנה",
-    "סטטוסי פרסום: +2/-0",
-    "התנגדויות: 3 -> 6"
-   ]
-  }
- ],
+ "changed_since_previous": [],
  "plans": {
   "101-0775940": {
    "deadline_text": "",
    "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "6039ae822b0297ca",
-   "page_chars": 1094,
+   "fingerprint": "ad7c5d60476cfad1",
+   "page_chars": 1340,
    "api": {
     "docs": [
      "rsPlanDocsAdd|6000488667615|קבצי התכנית (SHP)|27/02/2020|",
