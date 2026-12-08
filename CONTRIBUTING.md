@@ -42,6 +42,15 @@ Everything in this repo is public - treat it that way.
 4. **Squash merge** once checks pass. Commit messages explain the why and
    reference the issue.
 
+## Cloning: skip Git LFS downloads
+
+The reference PDFs under `reference/` are stored in Git LFS. The GitHub account has a free LFS bandwidth quota of 10 GB per month, and every smudged clone or checkout downloads those files again. Most work here does not need the PDFs.
+
+- Clone with `GIT_LFS_SKIP_SMUDGE=1 git clone <url>`, or run `git lfs install --skip-smudge` once per machine. You then get small pointer files instead of the PDFs.
+- Reuse one clone and `git fetch` or `git pull` in it. Do not re-clone for each task.
+- Fetch a PDF only when you need it: `git lfs pull --include="reference/<folder>/<file>.pdf"`.
+- In GitHub Actions, keep `actions/checkout` at its default (`lfs: false`). Do not add `lfs: true` unless the job reads a PDF.
+
 ## Branch cleanup
 
 Use the [branch-cleanup checklist](docs/operations/branch-cleanup.md) before
