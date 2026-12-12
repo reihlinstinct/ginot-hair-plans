@@ -23,6 +23,7 @@ Requires: playwright (pip) + chromium (playwright install chromium).
 import datetime
 import hashlib
 import json
+import os
 import re
 import sys
 import time
@@ -275,6 +276,11 @@ def diff_snapshots(old, new):
 # Section: Command line
 
 
+def chrome_channel() -> str | None:
+    """Use runner-image Chrome when the workflow selects the fallback."""
+    return os.environ.get("MAVAT_CHROME_CHANNEL") or None
+
+
 def main():
     from playwright.sync_api import sync_playwright
 
@@ -288,7 +294,7 @@ def main():
 
     result, changed, failures = {}, [], 0
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=["--no-sandbox"])
+        browser = pw.chromium.launch(args=["--no-sandbox"], channel=chrome_channel())
         ctx = browser.new_context(
             user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
             "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
