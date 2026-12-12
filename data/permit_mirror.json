@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10",
- "ingest_marker": "sha256:89350d2c28969571",
+ "generated": "2026-12-11",
+ "ingest_marker": "sha256:78a93d5ac4af4c71",
  "source": "over.org.il (גרסאות לעם) mirror of the Jerusalem municipality ykpubdata licensing viewer",
  "mirror_table": "append_ykpubdata_all_665e9000_76f0e069",
  "label": "DRAFT - third-party mirror data; completeness not guaranteed, verify at the source before reliance",
@@ -81250,7 +81250,7 @@
    "parcels": [
     30
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -124104,7 +124104,7 @@
    "parcels": [
     32
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -139846,14 +139846,14 @@
    "tik_num": "1993/0574.08",
    "status": "תום תקופת פרסום",
    "status_date": "2014-03-17",
-   "sugbakasha": "פיצול יח\"ד קיימות - צו שעה",
+   "sugbakasha": "פיצול יח\"ד קיימות",
    "mahut": "פיצול דירה 3 לשתי יח\"ד",
    "address": "יוסי בן יועזר 29 גוננים",
    "gush": 30173,
    "parcels": [
     15
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -143105,7 +143105,7 @@
    "parcels": [
     10
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -148702,7 +148702,7 @@
    "parcels": [
     68
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -155092,7 +155092,7 @@
    "parcels": [
     120
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -170324,7 +170324,7 @@
    "parcels": [
     126
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -177222,7 +177222,7 @@
    "parcels": [
     49
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -178497,7 +178497,7 @@
    "parcels": [
     225
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -185107,7 +185107,7 @@
    "parcels": [
     13
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -188859,7 +188859,7 @@
    "parcels": [
     138
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -201407,7 +201407,7 @@
    "parcels": [
     88
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -202459,7 +202459,7 @@
    "parcels": [
     34
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -202549,7 +202549,7 @@
    "parcels": [
     125
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -205433,7 +205433,7 @@
    "parcels": [
     183
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -207439,7 +207439,7 @@
    "parcels": [
     23
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-22T20:20:50.168613+00:00",
    "mirror_last_seen": ""
   },
@@ -212273,7 +212273,7 @@
    "parcels": [
     8
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -212672,7 +212672,7 @@
    "parcels": [
     59
    ],
-   "mirror_sample_date": "2026-12-04",
+   "mirror_sample_date": "2026-12-10",
    "mirror_first_seen": "2026-08-22T20:20:50.732684+00:00",
    "mirror_last_seen": ""
   },
