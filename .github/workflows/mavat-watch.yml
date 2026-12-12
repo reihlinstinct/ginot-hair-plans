@@ -108,7 +108,17 @@ jobs:
           PLAYWRIGHT_BROWSERS_PATH: /opt/ms-playwright
         run: |
           sudo pip install --require-hashes -r requirements-playwright.txt
-          sudo -E python3 -m playwright install --with-deps chromium
+          # If the Playwright browser install fails, use runner-image Chrome
+          # when available. Keep the pinned browser on the normal path.
+          if sudo -E python3 -m playwright install --with-deps chromium; then
+            :
+          elif command -v google-chrome >/dev/null; then
+            echo "::warning::Playwright Chromium install failed; using runner-image Google Chrome"
+            echo "MAVAT_CHROME_CHANNEL=chrome" >> "$GITHUB_ENV"
+          else
+            echo "Playwright Chromium install failed and no runner-image Chrome found"
+            exit 1
+          fi
 
       - name: Check tracked Mavat plan pages (deadline + fingerprint)
         if: ${{ env.MODE == 'check' }}

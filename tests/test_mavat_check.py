@@ -69,3 +69,19 @@ def test_flap_suppressed_only_when_the_api_diff_can_still_catch_a_real_change():
     assert not mc.flap_is_safe_to_suppress(_prev(), _info(), api)
     # not chrome-sized: never suppressed
     assert not mc.flap_is_safe_to_suppress(prev_with_api, _info(page_chars=5100), api)
+
+
+# Section: runner-image Chrome fallback
+def test_chrome_channel_unset_defaults_to_downloaded_chromium(monkeypatch):
+    monkeypatch.delenv("MAVAT_CHROME_CHANNEL", raising=False)
+    assert mc.chrome_channel() is None
+
+
+def test_chrome_channel_empty_defaults_to_downloaded_chromium(monkeypatch):
+    monkeypatch.setenv("MAVAT_CHROME_CHANNEL", "")
+    assert mc.chrome_channel() is None
+
+
+def test_chrome_channel_set_to_runner_chrome(monkeypatch):
+    monkeypatch.setenv("MAVAT_CHROME_CHANNEL", "chrome")
+    assert mc.chrome_channel() == "chrome"
