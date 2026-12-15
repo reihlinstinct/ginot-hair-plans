@@ -535,3 +535,47 @@ def test_draft_note_has_a_css_rule():
     from ginot import page_resources
 
     assert ".draft-note{" in page_resources._CSS
+
+
+def test_review_distinguishes_page_build_from_review_freshness():
+    html = page.render_review("101-1", "# Test review", "2026-12-15", "Test")
+    assert "שלבי תכנון ומועדים המוזכרים בה עשויים להיות היסטוריים" in html
+    assert "לפני הגשה יש לבדוק את הפרסום הרשמי" in html
+    assert "עודכן: 2026-12-15 (תאריך בניית העמוד, לא תאריך בדיקת הסקירה)" in html
+    assert html.index("עשויים להיות היסטוריים") < html.index('class="review-body"')
+
+
+def test_plan_dates_keep_source_labels_separate_from_estimated_cutoff(tmp_path):
+    from ginot import i18n
+
+    for lang in i18n.lang_codes():
+        row = _row(
+            "101-1348069",
+            "הכרעה בהתנגדויות / אישור",
+            dep="2026-12-08",
+            deadline="2026-12-09",
+        )
+        row.update(depositing_date="2026-01-25", pl_date_advertise="2026-10-09")
+        rows = tmp_path / f"rows-{lang}.html"
+        html = page.render_index(
+            [row], [], "2026-12-15", "Test", rows_file=str(rows), lang=lang
+        )
+        for content in (html, rows.read_text(encoding="utf-8")):
+            assert "data-dep='2026-12-08'" in content
+            assert "data-obj='2026-12-09' data-verf='0'" in content
+            assert i18n.t(lang, "index.dep_last") + ":" in content
+            assert i18n.t(lang, "index.dep_newspaper") + ":" in content
+            assert i18n.t(lang, "index.obj_estimate") in content
+            assert "data-iso='2026-10-09'" in content
+            assert "data-iso='2026-01-25'" not in content
+
+
+def test_deposit_hearing_fallback_and_verified_deadline_keep_their_meaning():
+    r = {"depositing_date": "2026-01-25", "objection_deadline_verified": "2026-12-05"}
+    assert "index.dep_hearing:" in page._deposit_cell(r, lambda key: key)
+    assert "data-iso='2026-01-25'" in page._deposit_cell(r, lambda key: key)
+    assert "index.dep_newspaper" not in page._deposit_cell(r, lambda key: key)
+    assert page._deposit_cell({}, lambda key: key) == ""
+    cell = page._objection_cell(r, "verified", estimate_label="not verified")
+    assert "✓ 05.12.26" in cell and "not verified" not in cell
+    assert not page._objection_cell({}, estimate_label="not verified")

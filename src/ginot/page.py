@@ -324,6 +324,19 @@ def _deposit_date(r) -> str:
     return r.get("pl_last_deposit_date") or r.get("depositing_date") or ""
 
 
+def _deposit_cell(r, t) -> str:
+    """Label each source field without changing the existing deposit sort key."""
+    primary = "index.dep_last" if r.get("pl_last_deposit_date") else "index.dep_hearing"
+    parts = []
+    for key, raw_date in (
+        (primary, _deposit_date(r)),
+        ("index.dep_newspaper", r.get("pl_date_advertise")),
+    ):
+        if date := _date_cell(raw_date):
+            parts.append(f"<small>{_e(t(key))}: {date}</small>")
+    return f"<span class='plan-date-detail'>{''.join(parts)}</span>" if parts else ""
+
+
 def _objection_deadline_iso(r) -> str:
     """The deadline the site shows and sorts by: the VERIFIED deadline from
     the plan's signed deposit notice when present
@@ -360,7 +373,9 @@ def _forum_claim_note(r, claim_text: str = "") -> str:
     return f"<small class='forum-claim'>{claim_text}</small>"
 
 
-def _objection_cell(r, verified_tooltip: str = "", claim_text: str = "") -> str:
+def _objection_cell(
+    r, verified_tooltip: str = "", claim_text: str = "", estimate_label: str = ""
+) -> str:
     """Deadline cell; a verified deadline carries a visible checkmark marker
     and a localized tooltip (#1084: the column header refers to the marker,
     so it must actually be drawn). _date_cell takes the extra attributes and
@@ -371,7 +386,10 @@ def _objection_cell(r, verified_tooltip: str = "", claim_text: str = "") -> str:
             pre_attrs=f"title='{verified_tooltip}' aria-label='{verified_tooltip}'",
             marker="✓ ",
         ) + _forum_claim_note(r, claim_text)
-    return _date_cell(_objection_deadline_iso(r)) + _forum_claim_note(r, claim_text)
+    date = _date_cell(_objection_deadline_iso(r))
+    if date and estimate_label:
+        date = f"<span class='plan-date-detail'>{date}<small>{_e(estimate_label)}</small></span>"
+    return date + _forum_claim_note(r, claim_text)
 
 
 def _is_open_objection(r, today: str) -> bool:
@@ -1278,8 +1296,8 @@ def render_index(
             f"<td><a href='{_e(r['mavat_url'])}'>{_e(r['pl_number'])}</a></td>"
             f"<td>{_e(r['pl_name'])}</td><td>{chip(r['station_desc'])}</td>"
             f"<td data-label='{_e(_t('index.col_recv'))}'>{_date_cell(r['receiving_date'])}</td>"
-            f"<td data-label='{_e(_t('index.col_dep'))}'>{_date_cell(_deposit_date(r))}</td>"
-            f"<td class='derived' data-label='{_e(_t('index.col_obj'))}'>{_objection_cell(r, _e(_t('index.obj_verified_tooltip')), _claim_text(r))}</td>"
+            f"<td data-label='{_e(_t('index.col_dep'))}'>{_deposit_cell(r, _t)}</td>"
+            f"<td class='derived' data-label='{_e(_t('index.col_obj'))}'>{_objection_cell(r, _e(_t('index.obj_verified_tooltip')), _claim_text(r), _t('index.obj_estimate'))}</td>"
             f"<td data-label='{_e(_t('index.col_area'))}'>{_e(r['pl_area_dunam'])}</td><td data-label='{_e(_t('index.col_review'))}'>{review_cell(r)}</td></tr>"
         )
 

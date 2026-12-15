@@ -358,6 +358,38 @@
    "am": "ተቀማጭ",
    "fr": "Dépôt"
   },
+  "index.dep_last": {
+   "he": "תאריך אחרון להפקדה",
+   "en": "Last date for deposit",
+   "ar": "آخر تاريخ للإيداع",
+   "ru": "Последняя дата депонирования",
+   "am": "የማስቀመጫ መጨረሻ ቀን",
+   "fr": "Dernière date de dépôt"
+  },
+  "index.dep_hearing": {
+   "he": "דיון בהפקדה",
+   "en": "Deposit hearing",
+   "ar": "جلسة الإيداع",
+   "ru": "Слушание о депонировании",
+   "am": "የማስቀመጫ ውይይት",
+   "fr": "Examen du dépôt"
+  },
+  "index.dep_newspaper": {
+   "he": "פרסום בעיתונים",
+   "en": "Newspaper publication",
+   "ar": "النشر في الصحف",
+   "ru": "Публикация в газетах",
+   "am": "በጋዜጣ የታተመበት",
+   "fr": "Publication dans la presse"
+  },
+  "index.obj_estimate": {
+   "he": "משוער, לא אומת",
+   "en": "Estimated, not verified",
+   "ar": "تقديري، غير موثّق",
+   "ru": "Расчётная дата, не подтверждена",
+   "am": "ግምታዊ፣ ያልተረጋገጠ",
+   "fr": "Estimé, non vérifié"
+  },
   "index.col_obj": {
    "he": "אחרון להתנגדות (✓ = מאומת)",
    "en": "Last day to object (✓ = verified)",
