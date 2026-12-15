@@ -220,12 +220,14 @@ def render_review(
 <meta name="theme-color" content="#101f5b">
 <link rel="stylesheet" href="../style.css">{_ANALYTICS_SNIPPET}</head><body>
 <div class="ai-banner"><b>סקירת AI</b> - סיכום נקודות לדיון שהופק <b>אוטומטית באמצעות AI</b>
-{basis} התוכן אינו מסמך רשמי ואינו תחליף לקריאתם במו"ת.</div>
+{basis} התוכן אינו מסמך רשמי ואינו תחליף לקריאתם במו"ת.<br>
+הסקירה משקפת את המידע במועד כתיבתה. שלבי תכנון ומועדים המוזכרים בה עשויים להיות היסטוריים; לפני הגשה יש לבדוק את הפרסום הרשמי.</div>
 <article class="review-body">
 {body}
 </article>
 {external_html}
-<p><a href="../index.html">חזרה לעמוד הראשי</a> &middot; עודכן: {_e(generated)}</p>
+<p><a href="../index.html">חזרה לעמוד הראשי</a> &middot;
+עודכן: {_e(generated)} (תאריך בניית העמוד, לא תאריך בדיקת הסקירה)</p>
 <footer dir="rtl"><p>
 אתר נתונים אוטומטי של ועדת {_e(council_name)} - בלתי רשמי.
 </p><p class="site-version">גרסה <span dir="ltr">{__version__}</span> · Version {__version__}</p></footer>

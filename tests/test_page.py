@@ -535,3 +535,11 @@ def test_draft_note_has_a_css_rule():
     from ginot import page_resources
 
     assert ".draft-note{" in page_resources._CSS
+
+
+def test_review_distinguishes_page_build_from_review_freshness():
+    html = page.render_review("101-1", "# Test review", "2026-12-15", "Test")
+    assert "שלבי תכנון ומועדים המוזכרים בה עשויים להיות היסטוריים" in html
+    assert "לפני הגשה יש לבדוק את הפרסום הרשמי" in html
+    assert "עודכן: 2026-12-15 (תאריך בניית העמוד, לא תאריך בדיקת הסקירה)" in html
+    assert html.index("עשויים להיות היסטוריים") < html.index('class="review-body"')
