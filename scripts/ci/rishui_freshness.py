@@ -96,7 +96,10 @@ def history(env):
     def api(path):
         # Runner-provided gh; paths contain a validated repository and numeric run IDs.
         completed = subprocess.run(  # noqa: S603
-            [gh, "api", path], capture_output=True, check=True, timeout=HISTORY_CALL_TIMEOUT
+            [gh, "api", path],
+            capture_output=True,
+            check=True,
+            timeout=HISTORY_CALL_TIMEOUT,
         )
         return json.loads(completed.stdout)
 
