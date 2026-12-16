@@ -15,7 +15,8 @@ from pathlib import Path
 FETCH = "Fetch active publications list (single request)"
 DIFF = "Diff against baseline and write alert file"
 WORKFLOW = "rishui-publish-watch.yml"
-HISTORY_LIMIT = 30
+HISTORY_LIMIT = 10
+HISTORY_CALL_TIMEOUT = 4
 
 
 def timestamp(value):
@@ -43,10 +44,8 @@ def last_live_fetch(runs, get_jobs, current_run):
                 at = timestamp(fetch.get("completed_at"))
                 if at and (latest is None or at > latest):
                     latest = at
-        if latest:
-            # Runs arrive newest first, and the watch is serialized.
-            return latest
-    return None
+    # Compare validated timestamps, independent of the API's run ordering.
+    return latest
 
 
 def report(env, previous):
@@ -70,6 +69,8 @@ def report(env, previous):
         reason = "waiting for an existing publication PR"
     elif env.get("REUSED_PROBE") == "true":
         reason = "probe replay requested, not a fresh live observation"
+    elif env.get("COVERAGE_RECORD_OUTCOME") == "failure":
+        reason = "the live fetch and diff ran, but coverage could not be recorded"
     else:
         reason = "this run has no validated live fetch"
     scheduled = env.get("GITHUB_EVENT_NAME") == "schedule"
@@ -95,7 +96,7 @@ def history(env):
     def api(path):
         # Runner-provided gh; paths contain a validated repository and numeric run IDs.
         completed = subprocess.run(  # noqa: S603
-            [gh, "api", path], capture_output=True, check=True, timeout=10
+            [gh, "api", path], capture_output=True, check=True, timeout=HISTORY_CALL_TIMEOUT
         )
         return json.loads(completed.stdout)
 

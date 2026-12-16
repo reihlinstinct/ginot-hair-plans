@@ -42,15 +42,16 @@ def test_fetch_or_parse_alone_does_not_count():
         assert rf.report({**DAILY, **outputs}, PAST)[-1] == 1
 
 
-def test_fresh_data_with_failed_delivery_is_labeled():
+@pytest.mark.parametrize(("notice", "upstream"), [("present", "failure"), ("empty", "skipped")])
+def test_fresh_data_with_unconfirmed_delivery_is_labeled(notice, upstream):
     assert (
         "delivery is unconfirmed"
         in rf.report(
             {
                 **DAILY,
                 "LIVE_FETCHED_AT": NOW,
-                "NOTICE_RESULT": "present",
-                "UPSTREAM_RESULT": "failure",
+                "NOTICE_RESULT": notice,
+                "UPSTREAM_RESULT": upstream,
             },
             PAST,
         )[2]
@@ -90,6 +91,52 @@ def test_history_requires_the_live_fetch_and_diff_steps():
     runs = [{"id": i, "status": "completed"} for i in (5, 4, 3, 2, 1)]
     assert rf.last_live_fetch(runs, recorded.__getitem__, "5") == PAST
     assert rf.last_live_fetch(runs[:-1], recorded.__getitem__, "5") is None
+
+
+def test_history_selects_newest_validated_timestamp_from_unsorted_runs():
+    def jobs(run_id):
+        return [{"steps": [
+            {"name": rf.FETCH, "conclusion": "success", "completed_at": NOW if run_id == 1 else PAST},
+            {"name": rf.DIFF, "conclusion": "success"},
+        ]}]
+
+    runs = [{"id": i, "status": "completed"} for i in (2, 1)]
+    assert rf.last_live_fetch(runs, jobs, "3") == NOW
+
+
+def test_history_has_small_bounded_lookup(monkeypatch):
+    from types import SimpleNamespace
+    calls = []
+
+    def fake_api(args, *, capture_output, check, timeout):
+        calls.append((args[-1], timeout))
+        if "/workflows/" in args[-1]:
+            assert args[-1].endswith("?per_page=10")
+            return SimpleNamespace(stdout=b'{"workflow_runs": [{"id": 1, "status": "completed"}]}')
+        assert args[-1].endswith("/runs/1/jobs?per_page=30")
+        return SimpleNamespace(stdout=b'{"jobs": []}')
+
+    monkeypatch.setattr(rf.shutil, "which", lambda _: "/fake/gh")
+    monkeypatch.setattr(rf.subprocess, "run", fake_api)
+    assert rf.history({"GITHUB_REPOSITORY": "example/repo", "GITHUB_RUN_ID": "2"}) is None
+    assert len(calls) == 2 and all(timeout == 4 for _, timeout in calls)
+
+
+def test_workflow_requires_checked_out_guard_before_vpn_or_fetch():
+    workflow = yaml.safe_load(
+        (ROOT / ".github/workflows/rishui-publish-watch.yml").read_text()
+    )
+    steps = workflow["jobs"]["rishui-publish-watch"]["steps"]
+    by_name = {s.get("name"): s for s in steps}
+    assert "steps.pending.outcome == 'success'" in next(s for s in steps if s.get("id") == "watch_checkout")["if"]
+    assert set((rf.FETCH, rf.DIFF)) <= set(by_name)
+    required = {
+        "success()", "steps.pending.outcome == 'success'", "steps.pending.outputs.pending == 'false'",
+        "steps.watch_checkout.outcome == 'success'", "inputs.reuse_probe_run_id == ''",
+    }
+    for name in ("Install VPN transport packages", "Bring up owner-operated L2TP/IPsec tunnel", rf.FETCH):
+        condition = by_name[name]["if"].removeprefix("${{").removesuffix("}}")
+        assert {clause.strip() for clause in condition.split("&&")} == required
 
 
 def test_workflow_checks_coverage_even_when_summary_fails():
@@ -152,7 +199,13 @@ def test_coverage_record_failure_is_reported_without_gating_data_staging():
     staging = next(s for s in steps if s.get("name") == "Stage publication data PR")
     assert coverage["continue-on-error"] is True
     assert staging["if"] == "${{ steps.pending.outputs.pending != 'true' }}"
-    assert rf.report(DAILY, PAST)[-1] == 1
+    assert workflow["jobs"]["rishui-publish-watch"]["outputs"]["coverage_record_outcome"] == "${{ steps.coverage.outcome }}"
+    summary_env = workflow["jobs"]["summary"]["steps"][-1]["env"]
+    assert summary_env["COVERAGE_RECORD_OUTCOME"] == "${{ needs.rishui-publish-watch.outputs.coverage_record_outcome }}"
+    status, at, _, code = rf.report({**DAILY, "COVERAGE_RECORD_OUTCOME": "failure"}, PAST)
+    assert status == "STALE: the live fetch and diff ran, but coverage could not be recorded."
+    assert at == PAST and code == 1
+    assert "no validated live fetch" in rf.report({**DAILY, "COVERAGE_RECORD_OUTCOME": "skipped"}, PAST)[0]
 
 
 def test_history_uses_existing_watch_token_and_summary_consumes_only_timestamp():

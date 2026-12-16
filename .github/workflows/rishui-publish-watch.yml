@@ -37,6 +37,7 @@ jobs:
     outputs:
       fetched_at: ${{ steps.coverage.outputs.fetched_at }}
       notice_result: ${{ steps.coverage.outputs.notice_result }}
+      coverage_record_outcome: ${{ steps.coverage.outcome }}
       pending: ${{ steps.pending.outputs.pending }}
       previous_fetch: ${{ steps.history.outputs.previous_fetch }}
     timeout-minutes: 45
@@ -93,13 +94,13 @@ jobs:
           cp /tmp/reused-probe/publish-api.json /tmp/publish-new.json
 
       - name: Install VPN transport packages
-        if: ${{ steps.pending.outputs.pending != 'true' && (inputs.reuse_probe_run_id == '') }}
+        if: ${{ success() && steps.pending.outcome == 'success' && steps.pending.outputs.pending == 'false' && steps.watch_checkout.outcome == 'success' && inputs.reuse_probe_run_id == '' }}
         run: |
           sudo apt-get update -qq > /dev/null 2>&1
           sudo apt-get install -y strongswan xl2tpd ppp curl > /dev/null 2>&1
 
       - name: Bring up owner-operated L2TP/IPsec tunnel
-        if: ${{ steps.pending.outputs.pending != 'true' && (inputs.reuse_probe_run_id == '') }}
+        if: ${{ success() && steps.pending.outcome == 'success' && steps.pending.outputs.pending == 'false' && steps.watch_checkout.outcome == 'success' && inputs.reuse_probe_run_id == '' }}
         env:
           VPN_L2TP_SERVER: ${{ secrets.VPN_L2TP_SERVER }}
           VPN_L2TP_PSK: ${{ secrets.VPN_L2TP_PSK }}
@@ -109,7 +110,7 @@ jobs:
 
       - name: Fetch active publications list (single request)
         id: fetch
-        if: ${{ steps.pending.outputs.pending != 'true' && (inputs.reuse_probe_run_id == '') }}
+        if: ${{ success() && steps.pending.outcome == 'success' && steps.pending.outputs.pending == 'false' && steps.watch_checkout.outcome == 'success' && inputs.reuse_probe_run_id == '' }}
         run: |
           set -o pipefail
           sudo python3 scripts/vpn/rishui_publish.py fetch --out /tmp/publish-new.json 2>&1 | tee watch-output.txt
@@ -190,6 +191,7 @@ jobs:
           UPSTREAM_RESULT: ${{ needs.rishui-publish-watch.result }}
           LIVE_FETCHED_AT: ${{ needs.rishui-publish-watch.outputs.fetched_at }}
           NOTICE_RESULT: ${{ needs.rishui-publish-watch.outputs.notice_result }}
+          COVERAGE_RECORD_OUTCOME: ${{ needs.rishui-publish-watch.outputs.coverage_record_outcome }}
           PUBLICATION_PR_PENDING: ${{ needs.rishui-publish-watch.outputs.pending }}
           WATCH_DISABLED: ${{ vars.PERMIT_FEED_ENABLED == 'false' }}
           REUSED_PROBE: ${{ inputs.reuse_probe_run_id != '' }}
