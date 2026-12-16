@@ -247,6 +247,8 @@ def test_offline_teardown_targets_owned_rules_and_keeps_unrelated_files(tunnel):
         )
     ]
     assert ("ip", "route", "del", VPN_IP + "/32") in cleanup
+    assert ("ip", "route", "del", "0.0.0.0/1", "dev", "ppp43") in cleanup
+    assert ("ip", "route", "del", "128.0.0.0/1", "dev", "ppp43") in cleanup
     assert not vpn.ROOT.exists() and all(not path.exists() for path in generated)
     assert unrelated.read_text() == "leave in place"
     # Without owned state there should be no second cleanup attempt.
@@ -383,7 +385,12 @@ def test_mavat_browser_refusal_is_not_a_challenge_or_valid_snapshot(
     monkeypatch.setattr(module, "TRACKED", tracked)
     monkeypatch.setattr(module, "OUT", output)
     # Keep this contract test offline if passive navigation diagnostics are present.
-    monkeypatch.setattr(module, "_local_ppp_state", dict)
+    # The stub keeps the real three-key shape with unknown values, not an empty dict.
+    monkeypatch.setattr(
+        module,
+        "_local_ppp_state",
+        lambda: {"ppp_present": None, "ppp_ipv4": None, "ppp_split_routes": None},
+    )
     monkeypatch.setattr(module.time, "sleep", lambda _seconds: None)
     assert module.main() == 1
     assert attempts == [module.SV4.format(mp_id=i) for i in range(4)]
