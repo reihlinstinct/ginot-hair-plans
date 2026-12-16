@@ -1,6 +1,8 @@
 """Offline contracts for shared VPN setup and its watcher clients.
 
 These tests do not establish a real tunnel or prove that a source is reachable.
+The workflow checks only order named steps; the transport guards and no-request
+assertions exercise mocked helpers, not hosted execution or live traffic.
 """
 
 import importlib.util
@@ -184,10 +186,42 @@ def test_ppp_without_ipv4_never_installs_routes_or_resolves_mavat(tunnel):
     fake.ppp = "inet6"
     with pytest.raises(vpn.TunnelError, match="VPN PPP did not become ready"):
         vpn.up(ENV)
-    assert all(
-        command[-1] != "ppp43" or command[1] == "-json" for command in fake.commands
-    )
+    # Pinning the VPN peer on the runner's original route is expected. No
+    # tunnel/default route may be added before a usable PPP IPv4 address.
+    route_adds = [c for c in fake.commands if c[:3] == ("ip", "route", "add")]
+    assert route_adds == [
+        ("ip", "route", "add", VPN_IP + "/32", "via", "192.0.2.1", "dev", "eth0")
+    ]
     assert len(fake.dns) == 1
+
+
+def test_offline_teardown_targets_owned_rules_and_keeps_unrelated_files(tunnel):
+    vpn, fake, control = tunnel
+    vpn.up(ENV)
+    generated = [vpn.Path(path) for path in vpn.SECRET_CONFIG_PATHS]
+    assert generated and all(path.exists() for path in generated)
+    unrelated = control.parent / "unrelated-synthetic-file"
+    unrelated.write_text("leave in place")
+    start = len(fake.commands)
+    vpn.down()
+    cleanup = fake.commands[start:]
+    teardown_rules = [c for c in cleanup if c[0] in {"iptables", "ip6tables"}]
+    assert teardown_rules == [
+        operation
+        for family in ("iptables", "ip6tables")
+        for operation in (
+            (family, "-D", "OUTPUT", "-p", "tcp", "--dport", "443", "-j", "MAVATTLS"),
+            (family, "-F", "MAVATTLS"),
+            (family, "-X", "MAVATTLS"),
+        )
+    ]
+    assert ("ip", "route", "del", VPN_IP + "/32") in cleanup
+    assert not vpn.ROOT.exists() and all(not path.exists() for path in generated)
+    assert unrelated.read_text() == "leave in place"
+    # Without owned state there should be no second cleanup attempt.
+    stop = len(fake.commands)
+    vpn.down()
+    assert len(fake.commands) == stop
 
 
 @pytest.mark.parametrize("outside", MAVAT_IPS)
@@ -212,7 +246,7 @@ def test_any_non_ppp_route_stops_setup_without_a_source_request(
         ("permit-feed", "permit-feed", "permit_feed.py"),
     ],
 )
-def test_each_watcher_runs_the_shared_vpn_before_its_source_client(
+def test_named_workflow_steps_place_shared_vpn_before_the_source_client(
     workflow, job, client
 ):
     config = yaml.safe_load(
@@ -222,6 +256,8 @@ def test_each_watcher_runs_the_shared_vpn_before_its_source_client(
     index, bringup = next(
         (i, step) for i, step in enumerate(steps) if "l2tp.py up" in step.get("run", "")
     )
+    # This is a static step-order check, not a claim that arbitrary earlier
+    # shell steps cannot issue requests in a real workflow run.
     clients = [i for i, step in enumerate(steps) if client in step.get("run", "")]
     assert clients and all(i > index for i in clients)
     assert not bringup.get("continue-on-error")
