@@ -25,6 +25,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from zoneinfo import ZoneInfo
@@ -68,6 +69,119 @@ PAGE_API_JSON = {}
 API_DOC_ARRAYS = ("rsPlanDocs", "rsPlanDocsAdd", "rsPlanDocsGen", "rsPubDocs")
 
 
+# Section: Passive navigation diagnostics
+
+
+def _local_ip_rows(*args):
+    """Read Linux netlink state only: no DNS lookup or packet to a source."""
+    try:
+        result = subprocess.run(  # noqa: S603 - fixed local ip queries, no shell or external input
+            ["ip", "-j", "-4", *args],  # noqa: S607 - same tool as the VPN helper
+            capture_output=True,
+            text=True,
+            timeout=0.5,
+            check=True,
+        )
+        rows = json.loads(result.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        return None
+    return rows
+
+
+def _local_ppp_state():
+    addresses = _local_ip_rows("address", "show")
+    routes = _local_ip_rows("route", "show", "table", "main")
+    ppp = (
+        None
+        if addresses is None
+        else any(row.get("ifname") == "ppp43" for row in addresses)
+    )
+    # `ip -4 address show` still lists an interface without IPv4; addr_info then is empty.
+    ipv4 = (
+        None
+        if addresses is None
+        else any(
+            row.get("ifname") == "ppp43" and bool(row.get("addr_info"))
+            for row in addresses
+        )
+    )
+    split = (
+        None
+        if routes is None
+        else all(
+            any(
+                row.get("dev") == "ppp43" and row.get("dst") == split_route
+                for row in routes
+            )
+            for split_route in ("0.0.0.0/1", "128.0.0.0/1")
+        )
+    )
+    return {"ppp_present": ppp, "ppp_ipv4": ipv4, "ppp_split_routes": split}
+
+
+def _navigation_error_class(error):
+    token = re.search(r"\bnet::(ERR_[A-Z0-9_]+)\b", str(error))
+    code = token[1] if token else ""
+    if code == "ERR_CONNECTION_REFUSED":
+        return "connection_refused"
+    if (
+        code in {"ERR_TIMED_OUT", "ERR_CONNECTION_TIMED_OUT"}
+        or type(error).__name__ == "TimeoutError"
+    ):
+        return "timeout"
+    if code in {"ERR_NAME_NOT_RESOLVED", "ERR_NAME_RESOLUTION_FAILED"}:
+        return "name_resolution"
+    if code.startswith(("ERR_CERT_", "ERR_SSL_")):
+        return "tls"
+    return "other"
+
+
+def _emit_passive_diagnostic(event, **fields):
+    try:
+        print(json.dumps({"mavat_diagnostic": event, **fields}), flush=True)
+    except (OSError, ValueError):
+        # A diagnostic should not change the classification or exit path.
+        return
+
+
+def _log_browser(browser, channel):
+    version = getattr(browser, "version", "")
+    _emit_passive_diagnostic(
+        "browser",
+        channel={None: "playwright_default", "chrome": "runner_chrome"}.get(
+            channel, "other"
+        ),
+        version=version
+        if isinstance(version, str)
+        and re.fullmatch(r"[0-9]{1,4}(?:\.[0-9]{1,6}){0,3}", version)
+        else None,
+    )
+
+
+def _navigate_plan(page, url):
+    local = _local_ppp_state()
+    try:
+        response = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    except Exception as error:
+        _emit_passive_diagnostic(
+            "navigation",
+            outcome=_navigation_error_class(error),
+            http_status=None,
+            **local,
+        )
+        raise
+    status = getattr(response, "status", None)
+    status = status if type(status) is int and 100 <= status <= 599 else None
+    _emit_passive_diagnostic(
+        "navigation",
+        outcome="http_response" if status else "no_response_status",
+        http_status=status,
+        **local,
+    )
+
+
 # Section: Page evidence
 
 
@@ -80,7 +194,7 @@ def scrape_plan(page, mp_id, num):
             pass
 
     page.on("response", _capture)
-    page.goto(SV4.format(mp_id=mp_id), wait_until="domcontentloaded", timeout=60000)
+    _navigate_plan(page, SV4.format(mp_id=mp_id))
     try:
         page.wait_for_load_state("networkidle", timeout=20000)
     except Exception:  # noqa: BLE001, S110 - networkidle is a hint only; the fixed sleep below is the real settle
@@ -294,7 +408,9 @@ def main():
 
     result, changed, failures = {}, [], 0
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=["--no-sandbox"], channel=chrome_channel())
+        channel = chrome_channel()
+        browser = pw.chromium.launch(args=["--no-sandbox"], channel=channel)
+        _log_browser(browser, channel)
         ctx = browser.new_context(
             user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
             "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
