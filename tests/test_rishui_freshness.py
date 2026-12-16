@@ -131,7 +131,12 @@ def test_cli_marks_scheduled_miss_red_and_writes_summary(tmp_path, monkeypatch, 
     for key in ("LIVE_FETCHED_AT", "NOTICE_RESULT", "WATCH_DISABLED"):
         monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
-    monkeypatch.setattr(rf, "history", lambda env: PAST)
+    monkeypatch.setenv("LAST_VALIDATED_FETCH", PAST)
+
+    def forbidden(env):
+        pytest.fail("summary must not read GitHub Actions metadata")
+
+    monkeypatch.setattr(rf, "history", forbidden)
     monkeypatch.setattr("sys.argv", ["rishui_freshness.py", "report"])
     assert rf.main() == 1
     assert f"Last validated live fetch (UTC): {PAST}" in summary.read_text()
@@ -148,3 +153,27 @@ def test_coverage_record_failure_is_reported_without_gating_data_staging():
     assert coverage["continue-on-error"] is True
     assert staging["if"] == "${{ steps.pending.outputs.pending != 'true' }}"
     assert rf.report(DAILY, PAST)[-1] == 1
+
+
+def test_history_uses_existing_watch_token_and_summary_consumes_only_timestamp():
+    workflow = yaml.safe_load(
+        (ROOT / ".github/workflows/rishui-publish-watch.yml").read_text()
+    )
+    watch, summary = (workflow["jobs"][k] for k in ("rishui-publish-watch", "summary"))
+    read = next(s for s in watch["steps"] if s.get("id") == "history")
+    assert watch["permissions"]["actions"] == "read"
+    assert summary["permissions"] == {"contents": "read"}
+    assert read["run"].endswith("rishui_freshness.py history")
+    assert read["continue-on-error"] is True
+    assert "steps.watch_checkout.outcome == 'success'" in read["if"]
+    assert "GH_TOKEN" not in summary["steps"][-1]["env"]
+    assert "LAST_VALIDATED_FETCH" in summary["steps"][-1]["env"]
+
+
+def test_history_cli_exposes_only_validated_timestamp(tmp_path, monkeypatch):
+    output = tmp_path / "history-output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    monkeypatch.setattr(rf, "history", lambda env: PAST)
+    monkeypatch.setattr("sys.argv", ["rishui_freshness.py", "history"])
+    assert rf.main() == 0
+    assert output.read_text() == f"previous_fetch={PAST}\n"

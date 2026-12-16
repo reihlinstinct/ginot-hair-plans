@@ -123,19 +123,24 @@ def record(path, env):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=["record", "report"])
+    p.add_argument("command", choices=["record", "history", "report"])
     p.add_argument("payload", nargs="?", type=Path)
     args = p.parse_args()
     if args.command == "record":
         record(args.payload, os.environ)
         return 0
-    status, latest, detail, rc = report(os.environ, None)
-    if status.startswith("STALE"):
+    if args.command == "history":
         try:
-            latest = history(os.environ)
+            previous = history(os.environ)
         except (KeyError, OSError, ValueError, subprocess.SubprocessError):
-            latest = None
-    shown = latest or f"unknown (not verified in the last {HISTORY_LIMIT} runs)"
+            previous = None
+        if previous:
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
+                out.write(f"previous_fetch={previous}\n")
+        return 0
+    previous = timestamp(os.environ.get("LAST_VALIDATED_FETCH"))
+    status, latest, detail, rc = report(os.environ, previous)
+    shown = latest or "unknown (no historical live fetch verified for this run)"
     block = f"\n### Rishui149 source freshness\n\n**{status}**\n\nLast validated live fetch (UTC): {shown}.\n\n{detail}\n"
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as out:
         out.write(block)

@@ -38,6 +38,7 @@ jobs:
       fetched_at: ${{ steps.coverage.outputs.fetched_at }}
       notice_result: ${{ steps.coverage.outputs.notice_result }}
       pending: ${{ steps.pending.outputs.pending }}
+      previous_fetch: ${{ steps.history.outputs.previous_fetch }}
     timeout-minutes: 45
     steps:
       - name: Stop while a publication data PR awaits merge
@@ -57,7 +58,9 @@ jobs:
           echo "pending=false" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        if: ${{ steps.pending.outputs.pending != 'true' }}
+        id: watch_checkout
+        # The offline history helper is also needed if collection is pending.
+        if: ${{ steps.pending.outcome == 'success' }}
         with:
           persist-credentials: false
 
@@ -156,12 +159,19 @@ jobs:
         if: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.pending != 'true' && (always() && inputs.reuse_probe_run_id == '') }}
         run: sudo python3 scripts/vpn/l2tp.py down
 
+      - name: Look up last validated fetch in GitHub Actions history
+        id: history
+        if: ${{ !cancelled() && steps.watch_checkout.outcome == 'success' && steps.coverage.outputs.fetched_at == '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci/rishui_freshness.py history
+
   summary:
     name: Run summary
     if: always()
     permissions:
       contents: read
-      actions: read
     needs: [rishui-publish-watch]
     runs-on: ubuntu-24.04
     steps:
@@ -183,5 +193,5 @@ jobs:
           PUBLICATION_PR_PENDING: ${{ needs.rishui-publish-watch.outputs.pending }}
           WATCH_DISABLED: ${{ vars.PERMIT_FEED_ENABLED == 'false' }}
           REUSED_PROBE: ${{ inputs.reuse_probe_run_id != '' }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LAST_VALIDATED_FETCH: ${{ needs.rishui-publish-watch.outputs.previous_fetch }}
         run: python3 scripts/ci/rishui_freshness.py report
