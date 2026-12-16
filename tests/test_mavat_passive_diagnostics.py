@@ -24,19 +24,49 @@ def no_commands(monkeypatch):
         pytest.fail("unexpected real subprocess in a passive diagnostics test")
 
     monkeypatch.setattr(mc.subprocess, "Popen", forbidden)
+    monkeypatch.setattr(mc.subprocess, "run", forbidden)
 
 
 @pytest.mark.parametrize(
     "addresses, upper_dev, expected",
     [
-        ([{"ifname": "ppp43", "addr_info": [{"local": "192.0.2.3"}]}], "ppp43", STATE),
+        (
+            [
+                {
+                    "ifname": "ppp43",
+                    "addr_info": [{"family": "inet", "local": "192.0.2.3"}],
+                }
+            ],
+            "ppp43",
+            STATE,
+        ),
+        (
+            [
+                {
+                    "ifname": "ppp43",
+                    "addr_info": [{"family": "inet6", "local": "fe80::1"}],
+                }
+            ],
+            "eth0",
+            {"ppp_present": True, "ppp_ipv4": False, "ppp_split_routes": False},
+        ),
+        (
+            [{"ifname": "ppp43", "addr_info": [None]}],
+            "eth0",
+            {"ppp_present": True, "ppp_ipv4": None, "ppp_split_routes": False},
+        ),
         (
             [{"ifname": "ppp43", "addr_info": []}],
             "eth0",
             {"ppp_present": True, "ppp_ipv4": False, "ppp_split_routes": False},
         ),
         (
-            [{"ifname": "eth0", "addr_info": [{"local": "192.0.2.3"}]}],
+            [
+                {
+                    "ifname": "eth0",
+                    "addr_info": [{"family": "inet", "local": "192.0.2.3"}],
+                }
+            ],
             "eth0",
             {"ppp_present": False, "ppp_ipv4": False, "ppp_split_routes": False},
         ),
@@ -55,7 +85,7 @@ def test_local_state_uses_two_bounded_local_reads(
     monkeypatch.setattr(mc.subprocess, "run", read)
     assert mc._local_ppp_state() == expected
     assert [c.args[0] for c in read.call_args_list] == [
-        ["ip", "-j", "-4", "address", "show"],
+        ["ip", "-j", "address", "show"],
         ["ip", "-j", "-4", "route", "show", "table", "main"],
     ]
     assert all(

@@ -76,7 +76,7 @@ def _local_ip_rows(*args):
     """Read Linux netlink state only: no DNS lookup or packet to a source."""
     try:
         result = subprocess.run(  # noqa: S603 - fixed local ip queries, no shell or external input
-            ["ip", "-j", "-4", *args],  # noqa: S607 - same tool as the VPN helper
+            ["ip", "-j", *args],  # noqa: S607 - same tool as the VPN helper
             capture_output=True,
             text=True,
             timeout=0.5,
@@ -91,22 +91,20 @@ def _local_ip_rows(*args):
 
 
 def _local_ppp_state():
+    # An IPv4-filtered address dump omits interfaces with no IPv4 address.
     addresses = _local_ip_rows("address", "show")
-    routes = _local_ip_rows("route", "show", "table", "main")
-    ppp = (
-        None
-        if addresses is None
-        else any(row.get("ifname") == "ppp43" for row in addresses)
-    )
-    # `ip -4 address show` still lists an interface without IPv4; addr_info then is empty.
-    ipv4 = (
-        None
-        if addresses is None
-        else any(
-            row.get("ifname") == "ppp43" and bool(row.get("addr_info"))
-            for row in addresses
+    routes = _local_ip_rows("-4", "route", "show", "table", "main")
+    ppp = ipv4 = None
+    if addresses is not None:
+        interface = next(
+            (row for row in addresses if row.get("ifname") == "ppp43"), None
         )
-    )
+        ppp = interface is not None
+        entries = interface.get("addr_info", []) if ppp else []
+        if isinstance(entries, list) and all(
+            isinstance(addr, dict) for addr in entries
+        ):
+            ipv4 = any(addr.get("family") == "inet" for addr in entries)
     split = (
         None
         if routes is None
