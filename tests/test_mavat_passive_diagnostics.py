@@ -199,3 +199,65 @@ def test_browser_identity_is_allowlisted(
         "channel": expected_channel,
         "version": expected_version,
     }
+
+
+@pytest.mark.parametrize("key", list(STATE))
+def test_explicitly_absent_tunnel_stops_before_any_navigation(monkeypatch, capsys, key):
+    monkeypatch.setattr(mc, "_local_ppp_state", lambda: {**STATE, key: False})
+    page = SimpleNamespace(goto=Mock())
+    with pytest.raises(mc.TunnelDown):
+        mc._navigate_plan(page, URL)
+    page.goto.assert_not_called()
+    rendered = capsys.readouterr().out
+    assert "private.example.test" not in rendered
+    assert json.loads(rendered) == {
+        "mavat_diagnostic": "navigation",
+        "outcome": "tunnel_down",
+        "http_status": None,
+        **STATE,
+        key: False,
+    }
+
+
+def test_unknown_local_state_never_blocks_navigation(monkeypatch):
+    monkeypatch.setattr(mc, "_local_ppp_state", lambda: dict.fromkeys(STATE))
+    page = SimpleNamespace(goto=Mock(return_value=SimpleNamespace(status=200)))
+    mc._navigate_plan(page, URL)
+    page.goto.assert_called_once()
+
+
+def test_tunnel_down_aborts_the_run_at_once_without_a_snapshot(
+    monkeypatch, tmp_path, capsys
+):
+    tracked = tmp_path / "tracked.json"
+    tracked.write_text(
+        json.dumps({"plans": [{"plan_number": f"P{i}", "mp_id": i} for i in range(4)]})
+    )
+    output = tmp_path / "status.json"
+    output.write_text('{"plans": {}}')
+    closed, attempts = [], []
+    page = SimpleNamespace(on=lambda *a: None, goto=lambda *a, **k: attempts.append(a))
+    ctx = SimpleNamespace(new_page=lambda: page)
+    browser = SimpleNamespace(
+        new_context=lambda **kw: ctx, close=lambda: closed.append(True)
+    )
+    chromium = SimpleNamespace(launch=lambda **kw: browser)
+    from contextlib import nullcontext
+
+    sync_api = SimpleNamespace(
+        sync_playwright=lambda: nullcontext(SimpleNamespace(chromium=chromium))
+    )
+    monkeypatch.setitem(__import__("sys").modules, "playwright.sync_api", sync_api)
+    monkeypatch.setattr(mc, "TRACKED", tracked)
+    monkeypatch.setattr(mc, "OUT", output)
+    gone = {"ppp_present": False, "ppp_ipv4": False, "ppp_split_routes": False}
+    monkeypatch.setattr(mc, "_local_ppp_state", lambda: gone)
+    monkeypatch.setattr(mc.time, "sleep", lambda _s: None)
+    assert mc.main() == 1
+    assert attempts == []  # no navigation at all, so no request
+    assert closed == [True]
+    assert output.read_text() == '{"plans": {}}'
+    logged = capsys.readouterr().out
+    assert logged.count("tunnel_down") == 2  # diagnostic line plus stop line
+    assert "ERR_CONNECTION_REFUSED" not in logged
+    assert "aborting: repeated failures" not in logged

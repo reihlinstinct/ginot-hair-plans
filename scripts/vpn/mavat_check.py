@@ -158,8 +158,22 @@ def _log_browser(browser, channel):
     )
 
 
+class TunnelDown(Exception):
+    """The PPP tunnel is gone locally; no Mavat request was sent."""
+
+
+def _tunnel_is_down(local):
+    # Only an explicit False is proof. None means the local read was unknown.
+    return any(value is False for value in local.values())
+
+
 def _navigate_plan(page, url):
     local = _local_ppp_state()
+    if _tunnel_is_down(local):
+        _emit_passive_diagnostic(
+            "navigation", outcome="tunnel_down", http_status=None, **local
+        )
+        raise TunnelDown("tunnel_down")
     try:
         response = page.goto(url, wait_until="domcontentloaded", timeout=60000)
     except Exception as error:
@@ -425,6 +439,12 @@ def main():
                 try:
                     info = scrape_plan(page, mp_id, num)
                     break
+                except TunnelDown:
+                    # A dead tunnel cannot recover mid-run and says nothing
+                    # about the source: stop at once, record no snapshot.
+                    print(f"{num}: tunnel_down - stopping before any request")
+                    browser.close()
+                    return 1
                 except RuntimeError as exc:
                     msg = str(exc)
                     if "hard_challenge" in msg:
