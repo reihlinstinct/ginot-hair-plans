@@ -34,6 +34,10 @@ jobs:
       actions: read
     if: ${{ vars.PERMIT_FEED_ENABLED != 'false' }}
     runs-on: ubuntu-24.04
+    outputs:
+      fetched_at: ${{ steps.coverage.outputs.fetched_at }}
+      notice_result: ${{ steps.coverage.outputs.notice_result }}
+      pending: ${{ steps.pending.outputs.pending }}
     timeout-minutes: 45
     steps:
       - name: Stop while a publication data PR awaits merge
@@ -101,10 +105,12 @@ jobs:
         run: sudo --preserve-env=VPN_L2TP_SERVER,VPN_L2TP_PSK,VPN_L2TP_USERNAME,VPN_L2TP_PASSWORD python3 scripts/vpn/l2tp.py up
 
       - name: Fetch active publications list (single request)
+        id: fetch
         if: ${{ steps.pending.outputs.pending != 'true' && (inputs.reuse_probe_run_id == '') }}
         run: |
           set -o pipefail
           sudo python3 scripts/vpn/rishui_publish.py fetch --out /tmp/publish-new.json 2>&1 | tee watch-output.txt
+          echo "fetched_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
       - name: Diff against baseline and write alert file
         if: ${{ steps.pending.outputs.pending != 'true' }}
@@ -117,6 +123,15 @@ jobs:
             --parcels data/ginot_hair_parcels.geojson \
             --out-active data/publications_active.json \
             --out-new data/publications_new_latest.json | tee -a watch-output.txt
+
+      - name: Record validated live coverage
+        id: coverage
+        # Summary still fails closed if coverage has no validated outputs.
+        continue-on-error: true
+        if: ${{ steps.fetch.outcome == 'success' && success() }}
+        env:
+          FETCHED_AT: ${{ steps.fetch.outputs.fetched_at }}
+        run: python3 scripts/ci/rishui_freshness.py record data/publications_new_latest.json
 
       - name: Stage publication data PR
         if: ${{ steps.pending.outputs.pending != 'true' }}
@@ -146,6 +161,7 @@ jobs:
     if: always()
     permissions:
       contents: read
+      actions: read
     needs: [rishui-publish-watch]
     runs-on: ubuntu-24.04
     steps:
@@ -158,3 +174,14 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/ci/run_summary.py
+      - name: Report and enforce daily source coverage
+        if: ${{ always() }}
+        env:
+          UPSTREAM_RESULT: ${{ needs.rishui-publish-watch.result }}
+          LIVE_FETCHED_AT: ${{ needs.rishui-publish-watch.outputs.fetched_at }}
+          NOTICE_RESULT: ${{ needs.rishui-publish-watch.outputs.notice_result }}
+          PUBLICATION_PR_PENDING: ${{ needs.rishui-publish-watch.outputs.pending }}
+          WATCH_DISABLED: ${{ vars.PERMIT_FEED_ENABLED == 'false' }}
+          REUSED_PROBE: ${{ inputs.reuse_probe_run_id != '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci/rishui_freshness.py report
