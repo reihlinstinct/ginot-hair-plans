@@ -14,6 +14,8 @@ from pathlib import Path
 
 FETCH = "Fetch active publications list (single request)"
 DIFF = "Diff against baseline and write alert file"
+RECORD = "Record validated live coverage"
+CONFIRM_RECORD = "Confirm live coverage was recorded"
 WORKFLOW = "rishui-publish-watch.yml"
 HISTORY_LIMIT = 10
 HISTORY_CALL_TIMEOUT = 4
@@ -40,6 +42,14 @@ def last_live_fetch(runs, get_jobs, current_run):
         for job in get_jobs(run_id):
             steps = {s.get("name"): s for s in job.get("steps", [])}
             fetch, diff = steps.get(FETCH, {}), steps.get(DIFF, {})
+            # Pre-recorder runs validated coverage with fetch and diff alone.
+            # The Jobs API conclusion can mask a tolerated recorder failure;
+            # confirmation runs only when the recorder's raw outcome succeeds.
+            if (RECORD in steps or CONFIRM_RECORD in steps) and any(
+                steps.get(name, {}).get("conclusion") != "success"
+                for name in (RECORD, CONFIRM_RECORD)
+            ):
+                continue
             if fetch.get("conclusion") == diff.get("conclusion") == "success":
                 at = timestamp(fetch.get("completed_at"))
                 if at and (latest is None or at > latest):

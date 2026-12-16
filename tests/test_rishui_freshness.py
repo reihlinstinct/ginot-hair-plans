@@ -114,6 +114,42 @@ def test_history_selects_newest_validated_timestamp_from_unsorted_runs():
     assert rf.last_live_fetch(runs, jobs, "3") == NOW
 
 
+@pytest.mark.parametrize(
+    ("record", "confirmation", "expected"),
+    [
+        ("success", "success", NOW),
+        ("failure", "success", PAST),
+        ("success", "skipped", PAST),  # A tolerated failure can look successful.
+        ("success", "failure", PAST),
+        ("success", "cancelled", PAST),
+        ("success", None, PAST),
+        ("skipped", "skipped", PAST),
+        (None, "success", PAST),
+    ],
+)
+def test_history_requires_confirmed_recorder_outcome(record, confirmation, expected):
+    def jobs(run_id):
+        steps = [
+            {
+                "name": rf.FETCH,
+                "conclusion": "success",
+                "completed_at": NOW if run_id == 2 else PAST,
+            },
+            {"name": rf.DIFF, "conclusion": "success"},
+        ]
+        if run_id == 2:
+            for name, result in (
+                (rf.RECORD, record),
+                (rf.CONFIRM_RECORD, confirmation),
+            ):
+                if result is not None:
+                    steps.append({"name": name, "conclusion": result})
+        return [{"steps": steps}]
+
+    runs = [{"id": i, "status": "completed"} for i in (2, 1)]
+    assert rf.last_live_fetch(runs, jobs, "3") == expected
+
+
 def test_history_has_small_bounded_lookup(monkeypatch):
     from types import SimpleNamespace
 
@@ -223,6 +259,14 @@ def test_coverage_record_failure_is_reported_without_gating_data_staging():
     coverage = next(s for s in steps if s.get("id") == "coverage")
     staging = next(s for s in steps if s.get("name") == "Stage publication data PR")
     assert coverage["continue-on-error"] is True
+    confirmation = next(s for s in steps if s.get("name") == rf.CONFIRM_RECORD)
+    assert coverage["name"] == rf.RECORD
+    assert "continue-on-error" not in confirmation
+    assert (
+        confirmation["if"]
+        == "${{ !cancelled() && steps.coverage.outcome == 'success' }}"
+    )
+    assert steps.index(confirmation) > steps.index(staging)
     assert staging["if"] == "${{ steps.pending.outputs.pending != 'true' }}"
     assert (
         workflow["jobs"]["rishui-publish-watch"]["outputs"]["coverage_record_outcome"]

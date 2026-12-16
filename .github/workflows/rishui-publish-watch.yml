@@ -160,6 +160,12 @@ jobs:
         if: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.pending != 'true' && (always() && inputs.reuse_probe_run_id == '') }}
         run: sudo python3 scripts/vpn/l2tp.py down
 
+      # Jobs REST metadata only exposes the conclusion, which may report a
+      # tolerated failure as success. This separate step proves the outcome.
+      - name: Confirm live coverage was recorded
+        if: ${{ !cancelled() && steps.coverage.outcome == 'success' }}
+        run: ':'
+
       - name: Look up last validated fetch in GitHub Actions history
         id: history
         if: ${{ !cancelled() && steps.watch_checkout.outcome == 'success' && steps.coverage.outputs.fetched_at == '' }}
