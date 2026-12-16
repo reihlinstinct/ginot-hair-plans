@@ -5,6 +5,7 @@ The workflow checks only order named steps; the transport guards and no-request
 assertions exercise mocked helpers, not hosted execution or live traffic.
 """
 
+import builtins
 import importlib.util
 import io
 import json
@@ -51,6 +52,7 @@ def no_network_or_commands(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect_ex", forbidden)
     monkeypatch.setattr(socket.socket, "sendto", forbidden)
     monkeypatch.setattr(subprocess, "Popen", forbidden)
+    monkeypatch.setattr(subprocess, "run", forbidden)
 
 
 class FakeTunnel:
@@ -82,15 +84,44 @@ class FakeTunnel:
             return self.sa
         if args == ("ip", "-json", "address", "show", "dev", "ppp43"):
             return json.dumps([{"addr_info": [{"family": self.ppp}]}])
-        assert args[0] in {
-            "ip",
-            "iptables",
-            "ip6tables",
-            "timeout",
-            "ipsec",
-            "systemctl",
+        static_commands = {
+            ("ip", "route", "add", VPN_IP + "/32", "via", "192.0.2.1", "dev", "eth0"),
+            ("ip", "route", "del", VPN_IP + "/32"),
+            ("iptables", "-A", "MAVATTLS", "-o", "ppp43", "-j", "RETURN"),
+            ("ipsec", "restart"),
+            ("timeout", "55", "ipsec", "up", "mavat-l2tp"),
+            ("systemctl", "restart", "xl2tpd"),
+            ("ipsec", "down", "mavat-l2tp"),
+            ("systemctl", "stop", "xl2tpd"),
+            ("ipsec", "stop"),
         }
+        split_routes = {
+            ("ip", "route", action, network, "dev", "ppp43")
+            for action in ("add", "del")
+            for network in ("0.0.0.0/1", "128.0.0.0/1")
+        }
+        chains = {
+            (family, action, "MAVATTLS")
+            for family in ("iptables", "ip6tables")
+            for action in ("-N", "-F", "-X")
+        }
+        hooks = {
+            (family, *prefix, "-p", "tcp", "--dport", "443", "-j", "MAVATTLS")
+            for family in ("iptables", "ip6tables")
+            for prefix in (("-I", "OUTPUT", "1"), ("-D", "OUTPUT"))
+        }
+        rejects = {
+            (family, "-A", "MAVATTLS", "-j", "REJECT")
+            for family in ("iptables", "ip6tables")
+        }
+        if args not in static_commands | split_routes | chains | hooks | rejects:
+            pytest.fail(f"unexpected tunnel command in offline fixture: {args!r}")
         return ""
+
+
+def test_tunnel_fixture_rejects_an_unmodelled_command():
+    with pytest.raises(pytest.fail.Exception, match="unexpected tunnel command"):
+        FakeTunnel().run("ip", "route", "show", "table", "unmodelled")
 
 
 @pytest.fixture
@@ -306,11 +337,12 @@ def test_municipal_permit_client_binds_curl_to_ppp(monkeypatch):
         assert path == "/tmp/permit_feed_body" and mode == "rb"
         return io.BytesIO(b"[]")
 
-    monkeypatch.setattr(module, "open", fake_open, raising=False)
-    monkeypatch.setattr(
-        module.subprocess, "run", lambda cmd, **kwargs: commands.append(cmd)
-    )
-    assert module.call(1, {}) == []
+    with monkeypatch.context() as guard:
+        guard.setattr(builtins, "open", fake_open)
+        guard.setattr(
+            module.subprocess, "run", lambda cmd, **kwargs: commands.append(cmd)
+        )
+        assert module.call(1, {}) == []
     (cmd,) = commands
     assert cmd[0] == "curl"
     assert cmd[cmd.index("--interface") + 1] == "ppp43"
@@ -350,6 +382,8 @@ def test_mavat_browser_refusal_is_not_a_challenge_or_valid_snapshot(
     monkeypatch.setitem(sys.modules, "playwright.sync_api", sync_api)
     monkeypatch.setattr(module, "TRACKED", tracked)
     monkeypatch.setattr(module, "OUT", output)
+    # Keep this contract test offline if passive navigation diagnostics are present.
+    monkeypatch.setattr(module, "_local_ppp_state", dict)
     monkeypatch.setattr(module.time, "sleep", lambda _seconds: None)
     assert module.main() == 1
     assert attempts == [module.SV4.format(mp_id=i) for i in range(4)]
