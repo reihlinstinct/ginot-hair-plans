@@ -18,6 +18,7 @@ RECORD = "Record validated live coverage"
 CONFIRM_RECORD = "Confirm live coverage was recorded"
 WORKFLOW = "rishui-publish-watch.yml"
 HISTORY_LIMIT = 10
+SUCCESS_HISTORY_LIMIT = 3
 HISTORY_CALL_TIMEOUT = 4
 
 
@@ -114,11 +115,24 @@ def history(env):
         return json.loads(completed.stdout)
 
     prefix = f"repos/{repo}/actions"
-    runs = api(f"{prefix}/workflows/{WORKFLOW}/runs?per_page={HISTORY_LIMIT}")
+    runs_path = f"{prefix}/workflows/{WORKFLOW}/runs"
+
+    def jobs(run_id):
+        return api(f"{prefix}/runs/{run_id}/jobs?per_page=30")["jobs"]
+
+    current = env["GITHUB_RUN_ID"]
+    recent = api(f"{runs_path}?per_page={HISTORY_LIMIT}")["workflow_runs"]
+    previous = last_live_fetch(recent, jobs, current)
+    if previous:
+        return previous
+    # Consecutive failures can fill the recent page. Ask GitHub for a small
+    # page of successful runs, but still verify their fetch and diff steps.
+    successes = api(f"{runs_path}?status=success&per_page={SUCCESS_HISTORY_LIMIT}")[
+        "workflow_runs"
+    ]
+    seen = {run.get("id") for run in recent}
     return last_live_fetch(
-        runs["workflow_runs"],
-        lambda run_id: api(f"{prefix}/runs/{run_id}/jobs?per_page=30")["jobs"],
-        env["GITHUB_RUN_ID"],
+        (run for run in successes if run.get("id") not in seen), jobs, current
     )
 
 

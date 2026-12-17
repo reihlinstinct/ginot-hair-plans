@@ -150,27 +150,63 @@ def test_history_requires_confirmed_recorder_outcome(record, confirmation, expec
     assert rf.last_live_fetch(runs, jobs, "3") == expected
 
 
-def test_history_has_small_bounded_lookup(monkeypatch):
+@pytest.mark.parametrize("recent_validated", [False, True])
+def test_history_has_small_bounded_lookup(monkeypatch, recent_validated):
+    import json
     from types import SimpleNamespace
 
     calls = []
 
     def fake_api(args, *, capture_output, check, timeout):
-        calls.append((args[-1], timeout))
-        if "/workflows/" in args[-1]:
-            assert args[-1].endswith("?per_page=10")
-            return SimpleNamespace(
-                stdout=b'{"workflow_runs": [{"id": 1, "status": "completed"}]}'
+        url = args[-1]
+        calls.append((url, timeout))
+        if "/workflows/" in url:
+            if url.endswith("?per_page=10"):
+                return payload({"workflow_runs": [{"id": 54, "status": "completed"}]})
+            assert url.endswith("?status=success&per_page=3")
+            return payload(
+                {
+                    "workflow_runs": [
+                        {"id": i, "status": "completed"} for i in (54, 43, 42)
+                    ]
+                }
             )
-        assert args[-1].endswith("/runs/1/jobs?per_page=30")
-        return SimpleNamespace(stdout=b'{"jobs": []}')
+        assert url.endswith("/jobs?per_page=30")
+        run_id = int(url.split("/runs/")[1].split("/")[0])
+        if run_id == 43:
+            # A green replay has no successful live fetch; reject it.
+            fetch, diff = "skipped", "success"
+        elif run_id == 54 and not recent_validated:
+            fetch, diff = "failure", "skipped"
+        else:
+            fetch = diff = "success"
+        return payload(
+            {
+                "jobs": [
+                    {
+                        "steps": [
+                            {
+                                "name": rf.FETCH,
+                                "conclusion": fetch,
+                                "completed_at": NOW if run_id == 54 else PAST,
+                            },
+                            {"name": rf.DIFF, "conclusion": diff},
+                        ]
+                    }
+                ]
+            }
+        )
+
+    def payload(data):
+        return SimpleNamespace(stdout=json.dumps(data).encode())
 
     monkeypatch.setattr(rf.shutil, "which", lambda _: "/fake/gh")
     monkeypatch.setattr(rf.subprocess, "run", fake_api)
-    assert (
-        rf.history({"GITHUB_REPOSITORY": "example/repo", "GITHUB_RUN_ID": "2"}) is None
+    assert rf.history({"GITHUB_REPOSITORY": "example/repo", "GITHUB_RUN_ID": "55"}) == (
+        NOW if recent_validated else PAST
     )
-    assert len(calls) == 2 and all(timeout == 4 for _, timeout in calls)
+    assert len(calls) == (2 if recent_validated else 5)
+    assert all(timeout == 4 for _, timeout in calls)
 
 
 def test_workflow_requires_checked_out_guard_before_vpn_or_fetch():
