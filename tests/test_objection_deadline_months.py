@@ -86,6 +86,21 @@ def test_row_without_publication_derives_nothing():
 # Section: 60d is NOT always the conservative side (pins the documented caveat)
 
 
+def test_last_deposit_date_does_not_override_newspaper_date():
+    row = outputs.row_from_feature(
+        {
+            "pl_number": "synthetic",
+            "pl_date_advertise": _ms("2026-10-09"),
+            "pl_last_deposit_date": _ms("2026-12-11"),
+        },
+        None,
+        None,
+    )
+    assert row["pl_last_deposit_date"] == "2026-12-11"
+    assert row["objection_deadline_derived_60d_from_publication"] == "2026-12-08"
+    assert row["objection_deadline_derived_2m_from_publication"] == "2026-12-09"
+
+
 def test_60d_can_land_after_the_statutory_2m_window():
     # Publication 15.01.2027 (non-leap year): +60d is 16.03, +2 months is the
     # statutory 15.03 - the 60d field is one day LATER, so it must not be
