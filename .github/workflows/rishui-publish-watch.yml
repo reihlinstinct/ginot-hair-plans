@@ -34,6 +34,12 @@ jobs:
       actions: read
     if: ${{ vars.PERMIT_FEED_ENABLED != 'false' }}
     runs-on: ubuntu-24.04
+    outputs:
+      fetched_at: ${{ steps.coverage.outputs.fetched_at }}
+      notice_result: ${{ steps.coverage.outputs.notice_result }}
+      coverage_record_outcome: ${{ steps.coverage.outcome }}
+      pending: ${{ steps.pending.outputs.pending }}
+      previous_fetch: ${{ steps.history.outputs.previous_fetch }}
     timeout-minutes: 45
     steps:
       - name: Stop while a publication data PR awaits merge
@@ -53,7 +59,9 @@ jobs:
           echo "pending=false" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        if: ${{ steps.pending.outputs.pending != 'true' }}
+        id: watch_checkout
+        # The offline history helper is also needed if collection is pending.
+        if: ${{ steps.pending.outcome == 'success' }}
         with:
           persist-credentials: false
 
@@ -86,13 +94,13 @@ jobs:
           cp /tmp/reused-probe/publish-api.json /tmp/publish-new.json
 
       - name: Install VPN transport packages
-        if: ${{ steps.pending.outputs.pending != 'true' && (inputs.reuse_probe_run_id == '') }}
+        if: ${{ success() && steps.pending.outcome == 'success' && steps.pending.outputs.pending == 'false' && steps.watch_checkout.outcome == 'success' && inputs.reuse_probe_run_id == '' }}
         run: |
           sudo apt-get update -qq > /dev/null 2>&1
           sudo apt-get install -y strongswan xl2tpd ppp curl > /dev/null 2>&1
 
       - name: Bring up owner-operated L2TP/IPsec tunnel
-        if: ${{ steps.pending.outputs.pending != 'true' && (inputs.reuse_probe_run_id == '') }}
+        if: ${{ success() && steps.pending.outcome == 'success' && steps.pending.outputs.pending == 'false' && steps.watch_checkout.outcome == 'success' && inputs.reuse_probe_run_id == '' }}
         env:
           VPN_L2TP_SERVER: ${{ secrets.VPN_L2TP_SERVER }}
           VPN_L2TP_PSK: ${{ secrets.VPN_L2TP_PSK }}
@@ -101,10 +109,12 @@ jobs:
         run: sudo --preserve-env=VPN_L2TP_SERVER,VPN_L2TP_PSK,VPN_L2TP_USERNAME,VPN_L2TP_PASSWORD python3 scripts/vpn/l2tp.py up
 
       - name: Fetch active publications list (single request)
-        if: ${{ steps.pending.outputs.pending != 'true' && (inputs.reuse_probe_run_id == '') }}
+        id: fetch
+        if: ${{ success() && steps.pending.outcome == 'success' && steps.pending.outputs.pending == 'false' && steps.watch_checkout.outcome == 'success' && inputs.reuse_probe_run_id == '' }}
         run: |
           set -o pipefail
           sudo python3 scripts/vpn/rishui_publish.py fetch --out /tmp/publish-new.json 2>&1 | tee watch-output.txt
+          echo "fetched_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
       - name: Diff against baseline and write alert file
         if: ${{ steps.pending.outputs.pending != 'true' }}
@@ -117,6 +127,15 @@ jobs:
             --parcels data/ginot_hair_parcels.geojson \
             --out-active data/publications_active.json \
             --out-new data/publications_new_latest.json | tee -a watch-output.txt
+
+      - name: Record validated live coverage
+        id: coverage
+        # Summary still fails closed if coverage has no validated outputs.
+        continue-on-error: true
+        if: ${{ steps.fetch.outcome == 'success' && success() }}
+        env:
+          FETCHED_AT: ${{ steps.fetch.outputs.fetched_at }}
+        run: python3 scripts/ci/rishui_freshness.py record data/publications_new_latest.json
 
       - name: Stage publication data PR
         if: ${{ steps.pending.outputs.pending != 'true' }}
@@ -141,6 +160,20 @@ jobs:
         if: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.pending != 'true' && (always() && inputs.reuse_probe_run_id == '') }}
         run: sudo python3 scripts/vpn/l2tp.py down
 
+      # Jobs REST metadata only exposes the conclusion, which may report a
+      # tolerated failure as success. This separate step proves the outcome.
+      - name: Confirm live coverage was recorded
+        if: ${{ !cancelled() && steps.coverage.outcome == 'success' }}
+        run: ':'
+
+      - name: Look up last validated fetch in GitHub Actions history
+        id: history
+        if: ${{ !cancelled() && steps.watch_checkout.outcome == 'success' && steps.coverage.outputs.fetched_at == '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci/rishui_freshness.py history
+
   summary:
     name: Run summary
     if: always()
@@ -158,3 +191,15 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/ci/run_summary.py
+      - name: Report and enforce daily source coverage
+        if: ${{ always() }}
+        env:
+          UPSTREAM_RESULT: ${{ needs.rishui-publish-watch.result }}
+          LIVE_FETCHED_AT: ${{ needs.rishui-publish-watch.outputs.fetched_at }}
+          NOTICE_RESULT: ${{ needs.rishui-publish-watch.outputs.notice_result }}
+          COVERAGE_RECORD_OUTCOME: ${{ needs.rishui-publish-watch.outputs.coverage_record_outcome }}
+          PUBLICATION_PR_PENDING: ${{ needs.rishui-publish-watch.outputs.pending }}
+          WATCH_DISABLED: ${{ vars.PERMIT_FEED_ENABLED == 'false' }}
+          REUSED_PROBE: ${{ inputs.reuse_probe_run_id != '' }}
+          LAST_VALIDATED_FETCH: ${{ needs.rishui-publish-watch.outputs.previous_fetch }}
+        run: python3 scripts/ci/rishui_freshness.py report
