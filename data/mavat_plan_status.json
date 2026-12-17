@@ -1,13 +1,29 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-17",
  "source": "Mavat SV4 plan pages via headless Chromium through the owner VPN",
- "changed_since_previous": [],
+ "changed_since_previous": [
+  {
+   "plan": "101-1386671",
+   "reasons": [
+    "טקסט העמוד השתנה",
+    "סטטוסי פרסום: +1/-0",
+    "התנגדויות: 3 -> 8"
+   ]
+  },
+  {
+   "plan": "101-1348069",
+   "reasons": [
+    "טקסט העמוד השתנה",
+    "סטטוסי פרסום: +1/-0"
+   ]
+  }
+ ],
  "plans": {
   "101-0775940": {
    "deadline_text": "",
    "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "ad7c5d60476cfad1",
-   "page_chars": 1340,
+   "fingerprint": "6039ae822b0297ca",
+   "page_chars": 1094,
    "api": {
     "docs": [
      "rsPlanDocsAdd|6000488667615|קבצי התכנית (SHP)|27/02/2020|",
@@ -277,7 +293,7 @@
   "101-1386671": {
    "deadline_text": "",
    "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "159d7fc052e9f883",
+   "fingerprint": "7c0765a9a427f765",
    "page_chars": 1290,
    "api": {
     "docs": [
@@ -361,6 +377,7 @@
      "בדיקת תנאי סף-קיום תנאי סף|31/08/2025|",
      "החלטה בדיון בהפקדה|30/11/2025|",
      "טיפול בתנאים להפקדה-התנאים מולאו|04/10/2026|",
+     "עיון שר האוצר-התכנית לא טעונה אישור השר|31/10/2026|",
      "פרסום להפקדה בעיתונים|16/10/2026|תאריך פרסום בעיתון: 15/10/2026. עיתון: מעריב הבוקר. תאריך פרסום בעיתון: 16/10/2026. עיתון: מעריב. תאריך פרסום בעיתון: 16/10/2026. עיתון: אל-סינארה.",
      "פרסום להפקדה ברשומות|06/10/2026|תאריך פרסום: 06/10/2026. מס' ילקוט פרסומים: 14995. עמוד: 618. שנה עברית: התשפז . ",
      "פרסום נוסח ההפקדה על גבי שלט בתחום התכנית|05/10/2026|",
@@ -373,16 +390,16 @@
      "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+50|DETAILED_PLAN=|ID=1001919109|IMPLEMENTATION=50|LAST_UPDATE=24/09/2026 13:55|LAST_UPDATER=jgshiraam|QUANTITY_CODE=80|QUANTITY_DESC=מבני ציבור (מ\"ר)|REMARK=|ROW_NUM=1|UNIT_DESC=מ\"ר",
      "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+95|DETAILED_PLAN=|ID=1001919107|IMPLEMENTATION=95|LAST_UPDATE=24/09/2026 13:55|LAST_UPDATER=jgshiraam|QUANTITY_CODE=75|QUANTITY_DESC=מסחר (מ\"ר)|REMARK=|ROW_NUM=4|UNIT_DESC=מ\"ר"
     ],
-    "oppositions_count": 3,
-    "fingerprint": "be96137c9ece5de5"
+    "oppositions_count": 8,
+    "fingerprint": "e035b10054058039"
    },
    "mp_id": "1005412538"
   },
   "101-1348069": {
    "deadline_text": "",
-   "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "f074356cafa5fa80",
-   "page_chars": 1223,
+   "station_text": "הכרעה בהתנגדויות",
+   "fingerprint": "3c19feba59e5c3bc",
+   "page_chars": 1230,
    "api": {
     "docs": [
      "rsPlanDocsAdd|1001136319981|תאי שטח|06/06/2024|",
@@ -428,6 +445,7 @@
     ],
     "internet": [
      "בדיקת תנאי סף-קיום תנאי סף|21/09/2025|",
+     "הוגשו התנגדויות|09/12/2026|",
      "החלטה בדיון בהפקדה|25/01/2026|",
      "טיפול בתנאים להפקדה-התנאים מולאו|05/10/2026|",
      "עיון שר האוצר-התכנית לא טעונה אישור השר|31/10/2026|",
@@ -442,7 +460,7 @@
      "AUTHORISED_QUANTITY=+915.56|AUTHORISED_QUANTITY_ADD=+118|DETAILED_PLAN=|ID=1001909005|IMPLEMENTATION=1,033.56|LAST_UPDATE=02/09/2026 09:12|LAST_UPDATER=barbaraa|QUANTITY_CODE=125|QUANTITY_DESC=מגורים (מ\"ר)|REMARK=|ROW_NUM=2|UNIT_DESC=מ\"ר"
     ],
     "oppositions_count": 6,
-    "fingerprint": "bedd0c27bf99e0f6"
+    "fingerprint": "91a8ca0c1d3b4fb8"
    },
    "mp_id": "1005388186"
   },
