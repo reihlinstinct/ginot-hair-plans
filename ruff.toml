@@ -14,7 +14,11 @@ extend-select = [
     # subprocess use (cwd-controlled, never shell=True); the rest are
     # grandfathered per file below and burn down like #111.
     "S",
+    "TID251",  # Keep Pillow ImageMath out of repository code (CVE-2026-137940).
 ]
+
+[lint.flake8-tidy-imports.banned-api]
+"PIL.ImageMath".msg = "Do not use Pillow ImageMath; keep existing image operations on Image, ImageDraw or ImageFont."
 
 [lint.mccabe]
 max-complexity = 10
