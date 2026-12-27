@@ -80,6 +80,8 @@ def report(env, previous):
         reason = "waiting for an existing publication PR"
     elif env.get("REUSED_PROBE") == "true":
         reason = "probe replay requested, not a fresh live observation"
+    elif env.get("BLOCKED") == "true":
+        reason = "the municipality challenged the automated request (blocked, no retry)"
     elif env.get("COVERAGE_RECORD_OUTCOME") == "failure":
         reason = "the live fetch and diff ran, but coverage could not be recorded"
     else:
@@ -92,7 +94,11 @@ def report(env, previous):
             "New notices and deadlines are unknown for the uncovered interval. "
             "A stored empty list is not evidence of no notices."
         ),
-        int(scheduled and env.get("WATCH_DISABLED") != "true"),
+        int(
+            scheduled
+            and env.get("WATCH_DISABLED") != "true"
+            and env.get("BLOCKED") != "true"
+        ),
     )
 
 

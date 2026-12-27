@@ -280,7 +280,7 @@ def test_fetch_hard_stops_on_redirect():
 
 
 def test_main_returns_2_on_challenge(tmp_path, capsys):
-    """Stop-on-challenge contract at the CLI boundary: exit 2, no output file."""
+    """Stop-on-challenge contract at the CLI boundary: exit 75, no output file."""
 
     def boom(*a, **k):
         raise rishui_publish.ChallengeError("HTTP 503")
@@ -291,7 +291,7 @@ def test_main_returns_2_on_challenge(tmp_path, capsys):
         rc = rishui_publish.main(["fetch", "--out", str(tmp_path / "o.json")])
     finally:
         rishui_publish.fetch_publish = orig
-    assert rc == 2
+    assert rc == 75
     assert not (tmp_path / "o.json").exists()
     assert "CHALLENGE" in capsys.readouterr().err
 
@@ -357,7 +357,7 @@ def test_hard_stop_status_does_not_read_error_body(
     monkeypatch.setattr(rishui_publish._OPENER, "open", fail)
     output = tmp_path / "baseline.json"
     output.write_text("preserved")
-    assert rishui_publish.main(["fetch", "--out", str(output)]) == 2
+    assert rishui_publish.main(["fetch", "--out", str(output)]) == 75
     assert output.read_text() == "preserved"
     assert "CHALLENGE" in capsys.readouterr().err
 

@@ -305,7 +305,7 @@ def test_named_workflow_steps_place_shared_vpn_before_the_source_client(
     "status, code, diagnostic",
     [
         (None, 1, "transport error"),
-        (403, 2, "CHALLENGE: HTTP 403"),
+        (403, 75, "CHALLENGE: HTTP 403"),
         (500, 1, "upstream HTTP 500"),
     ],
 )
