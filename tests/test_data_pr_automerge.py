@@ -475,3 +475,48 @@ def test_oversized_clean_html_passes_the_scan_gate(monkeypatch):
     _patch_check_pr(monkeypatch, entry, "<html>clean</html>")
     reasons = check_pr("o/r", _pr_stub(), BASE_FILES)
     assert not any("permits.html" in r for r in reasons)
+
+
+# Section: loud failure when nothing can merge
+
+
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "check CI still queued",
+        "no check runs at head",
+        "mergeable=None",
+    ],
+)
+def test_self_resolving_covers_waits(reason):
+    assert data_pr_automerge.self_resolving(reason)
+
+
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "mergeable=False",
+        "CHANGES_REQUESTED review at head",
+        "check site-browser = failure",
+        "guard error: boom",
+        "empty diff",
+        "data/notes.txt: path not in the data allowlist",
+    ],
+)
+def test_self_resolving_rejects_stuck_reasons(reason):
+    assert not data_pr_automerge.self_resolving(reason)
+
+
+def test_stuck_skips_reports_conflicts_when_nothing_merged():
+    skipped = {7: ["mergeable=False"], 8: ["check CI still queued"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0) == {7: ["mergeable=False"]}
+
+
+def test_stuck_skips_is_empty_when_a_pr_merged():
+    skipped = {7: ["mergeable=False"]}
+    assert data_pr_automerge.stuck_skips(skipped, 1) == {}
+
+
+def test_stuck_skips_ignores_prs_only_waiting_on_checks():
+    skipped = {7: ["check CI still queued", "mergeable=None"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0) == {}
