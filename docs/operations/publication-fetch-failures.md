@@ -19,6 +19,24 @@ Do not rerun a collector as a diagnostic workaround. Review the recorded run
 and preserve the last successful data; live recovery remains unverified until
 an already-authorized run succeeds. Tunnel cleanup runs on failure as before.
 
+Request headers (owner decision, 2026-12-27): the reader sends exactly the
+header set a Safari navigation sends - `User-Agent`, `Accept`,
+`Accept-Encoding: gzip, deflate, br`, `Accept-Language`, `Connection:
+keep-alive`, `Sec-Fetch-Dest`, `Sec-Fetch-Mode`, `Sec-Fetch-Site`; `Host` comes
+from the URL. The site answered our previous single-header request with HTTP
+403 while the same URL returned 200 to a browser from the owner's own line.
+That evidence does not prove the headers are the discriminator: a bare curl
+from the same line also returned 200, so the network path remains a live
+explanation. The change is the owner's instruction and the next scheduled run
+settles it; if the runner still receives a challenge, report the network path
+rather than iterating on headers.
+
+Because the request now advertises `br`, the client decodes gzip, deflate and
+brotli responses, and `brotli` is a locked dependency for that reason; an
+encoding it cannot decode exits 1 with a fixed diagnostic instead of parsing
+compressed bytes. Cookies are never sent and the single-GET, no-retry contract
+is unchanged.
+
 Known challenge and redirect statuses are classified before reading an error
 body (#663). An unreadable body cannot downgrade their hard stop. Other error
 statuses still use body-based challenge detection. Malformed or truncated HTTP

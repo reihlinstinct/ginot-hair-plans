@@ -10,19 +10,42 @@ house number, neighborhood, dates) - no personal data.
 from __future__ import annotations
 
 import argparse
+import gzip
 import http.client
 import json
 import re
 import sys
 import urllib.error
 import urllib.request
+import zlib
 from pathlib import Path
+
+import brotli
 
 PUBLISH_URL = (
     "https://jergisrishuimessages.jerusalem.muni.il"
     "/Rishui149/api/publish/?fromDate=&toDate=&tik_num=&streetcode=&schncode=&betokef=true"
 )
-USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) ginot-hair-plans/1.0"
+# Owner decision, 2026-12-27: the site answered our previous single-header
+# request with HTTP 403, while the same URL returned 200 to a browser from
+# his own line - and also to a bare curl from that line, which is why the
+# header set below is not a proven discriminator. He directed sending what a
+# Safari navigation sends and letting the next scheduled run settle it. If it
+# still refuses, the remaining variable is the network path, not the request.
+# Still one GET, no cookies, no retry, redirects not followed.
+REQUEST_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8",
+    "Connection": "keep-alive",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+}
 CHALLENGE_STATUSES = {403, 429, 503}
 # Distinct from argparse's usage-error exit 2: a caller that tolerates a
 # challenge must not also tolerate a malformed command line.
@@ -48,6 +71,10 @@ SCOPE_SCHN = frozenset(
         "נוה שאנן/ניות",
     }
 )
+
+
+class EncodingError(Exception):
+    """A response encoding we advertised but cannot decode."""
 
 
 class ChallengeError(Exception):
@@ -97,18 +124,49 @@ _MAX_KEY_LEN = 64
 # Section: Publication fetch
 
 
+def decode_body(raw: bytes, encoding: str | None) -> str:
+    """Decode a response body for the encodings we advertise.
+
+    We send `Accept-Encoding: gzip, deflate, br`, so all three must decode;
+    anything else is a hard failure rather than a parse error on compressed
+    bytes.
+    """
+    name = (encoding or "").strip().lower()
+    if name in {"", "identity"}:
+        return raw.decode("utf-8", errors="replace")
+    if name == "gzip":
+        return gzip.decompress(raw).decode("utf-8", errors="replace")
+    if name == "deflate":
+        try:
+            return zlib.decompress(raw).decode("utf-8", errors="replace")
+        except zlib.error:
+            return zlib.decompress(raw, -zlib.MAX_WBITS).decode(
+                "utf-8", errors="replace"
+            )
+    if name == "br":
+        try:
+            return brotli.decompress(raw).decode("utf-8", errors="replace")
+        except brotli.error as exc:
+            raise EncodingError(f"brotli decode failed: {exc}") from exc
+    raise EncodingError(f"unsupported response encoding: {name}")
+
+
 def fetch_publish(url: str = PUBLISH_URL, timeout: int = 40) -> list[dict]:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(url, headers=dict(REQUEST_HEADERS))
     try:
         with _OPENER.open(req, timeout=timeout) as resp:
             status = resp.status
-            body = resp.read().decode("utf-8", errors="replace")
+            body = decode_body(resp.read(), resp.headers.get("Content-Encoding"))
     except urllib.error.HTTPError as exc:
         if 300 <= exc.code < 400:
             raise ChallengeError(f"HTTP {exc.code} redirect (not followed)") from exc
         if exc.code in CHALLENGE_STATUSES:
             raise ChallengeError(f"HTTP {exc.code}") from exc
-        body = exc.read().decode("utf-8", errors="replace") if exc.fp else ""
+        body = (
+            decode_body(exc.read(), exc.headers.get("Content-Encoding"))
+            if exc.fp
+            else ""
+        )
         if is_challenge(exc.code, body):
             raise ChallengeError(f"HTTP {exc.code}") from exc
         raise
@@ -323,6 +381,12 @@ def main(argv: list[str] | None = None) -> int:
         except ChallengeError as exc:
             print(f"CHALLENGE: {exc}; hard stop, no retry", file=sys.stderr)
             return CHALLENGE_EXIT
+        except EncodingError as exc:
+            print(
+                f"FETCH_FAILED: {exc}; no retry; output unchanged",
+                file=sys.stderr,
+            )
+            return 1
         except urllib.error.HTTPError as exc:
             print(
                 f"FETCH_FAILED: upstream HTTP {exc.code}; no retry; output unchanged",
