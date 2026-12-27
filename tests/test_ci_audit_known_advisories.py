@@ -88,3 +88,55 @@ def test_workflow_tolerates_only_the_classified_lane():
     assert "continue-on-error" not in classifier
     assert steps.index(classifier) > steps.index(audit_step)
     assert "pip-audit" in workflow["jobs"]["summary"]["needs"]
+
+
+def test_payload_without_dependencies_fails_closed(tmp_path, capsys):
+    # A changed or truncated shape must not read as "no advisories" (#1266).
+    path = write(tmp_path, {"metadata": {"tool": "other"}})
+    assert audit.main([str(path)]) == 1
+    assert "not a pip-audit report" in capsys.readouterr().out
+
+
+def test_dependency_entry_without_a_name_fails_closed(tmp_path, capsys):
+    path = write(tmp_path, {"dependencies": [{"version": "1.0", "vulns": []}]})
+    assert audit.main([str(path)]) == 1
+    assert "has no name" in capsys.readouterr().out
+
+
+def test_non_list_vulns_fails_closed(tmp_path, capsys):
+    path = write(tmp_path, {"dependencies": [{"name": "pillow", "vulns": {}}]})
+    assert audit.main([str(path)]) == 1
+    assert "non-list vulns" in capsys.readouterr().out
+
+
+def test_tolerated_advisory_is_matched_through_an_alias(tmp_path, capsys):
+    # pip-audit may print a third-party id and carry the accepted one in aliases (#1266).
+    data = {
+        "dependencies": [
+            {
+                "name": "pillow",
+                "version": "13.0.0",
+                "vulns": [
+                    {"id": "PYSEC-2026-9999", "aliases": ["GHSA-rr9w-vmjp-9cg9"]}
+                ],
+            }
+        ]
+    }
+    path = write(tmp_path, data)
+    assert audit.main([str(path)]) == 0
+    assert "::warning" in capsys.readouterr().out
+
+
+def test_untolerated_advisory_with_aliases_still_fails(tmp_path, capsys):
+    data = {
+        "dependencies": [
+            {
+                "name": "requests",
+                "version": "2.0.0",
+                "vulns": [{"id": "PYSEC-2026-1", "aliases": ["CVE-2026-999999"]}],
+            }
+        ]
+    }
+    path = write(tmp_path, data)
+    assert audit.main([str(path)]) == 1
+    assert "::error" in capsys.readouterr().out
