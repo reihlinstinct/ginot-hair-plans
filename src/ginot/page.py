@@ -381,14 +381,15 @@ def _objection_cell(
     so it must actually be drawn). _date_cell takes the extra attributes and
     marker directly (#1097): no string surgery on its markup."""
     if r.get("objection_deadline_verified"):
-        return _date_cell(
+        date = _date_cell(
             _objection_deadline_iso(r),
             pre_attrs=f"title='{verified_tooltip}' aria-label='{verified_tooltip}'",
             marker="✓ ",
-        ) + _forum_claim_note(r, claim_text)
-    date = _date_cell(_objection_deadline_iso(r))
-    if date and estimate_label:
-        date = f"<span class='plan-date-detail'>{date}<small>{_e(estimate_label)}</small></span>"
+        )
+    else:
+        date = _date_cell(_objection_deadline_iso(r))
+        if date and estimate_label:
+            date = f"<span class='plan-date-detail'>{date}<small>{_e(estimate_label)}</small></span>"
     return date + _forum_claim_note(r, claim_text)
 
 
