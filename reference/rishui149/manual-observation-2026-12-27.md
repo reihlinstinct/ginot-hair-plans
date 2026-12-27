@@ -17,7 +17,7 @@ Four rows carry a publication date of 2026-12-27. No objection cutoff is shown f
 
 ## Scope check for the four new rows
 
-Scope is the one the user confirmed on 2026-10-26 (issue #527): the publication's neighborhood label must be one of the seven council neighborhoods - המושבה הגרמנית, המושבה היוונית, רחביה, טלביה, קטמון הישנה, קרית שמואל, ניות - **and** its case number must resolve through the tracker's permit data to a parcel in `data/ginot_hair_parcels.geojson`.
+Scope is the one the user confirmed on 2026-10-26 (issue #527): the publication's neighborhood label must be one of the seven council neighborhoods - המושבה הגרמנית, המושבה היוונית, רחביה, טלביה, קטמון הישנה, קרית שמואל, ניות - **and** its case number must resolve through the tracker's permit data to a parcel in `data/ginot_hair_parcels.geojson`. `SCOPE_SCHN` in `scripts/vpn/rishui_publish.py` carries the municipal label forms the code matches on, and three of the seven differ in spelling from the council names above: מושבה גרמנית for המושבה הגרמנית, קריית שמואל for קרית שמואל, and נוה שאנן/ניות for ניות; טלביה also has the municipal form טלביה/המוגרבים. Where the two lists disagree, the municipal forms are the ones a scope verdict is decided on.
 
 - 1982/0072.06 (שד ש"י עגנון 15, גבעת הורדים): the tracker's permit data resolves it to parcel 30006/130, which is in the parcel set, but גבעת הורדים is not one of the seven. Out of scope.
 - 2007/0356.01 (יפו 31, מרכז העיר): מרכז העיר is not one of the seven. Out of scope, and no parcel lookup is needed to say so.

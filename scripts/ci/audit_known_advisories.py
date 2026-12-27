@@ -18,14 +18,61 @@ from pathlib import Path
 TOLERATED_ADVISORIES = frozenset({"CVE-2026-137940", "GHSA-rr9w-vmjp-9cg9"})
 
 
+def shape_error(payload):
+    """Why this payload is not a pip-audit report, or None when it is.
+
+    A readable JSON that simply lacks the report shape - a changed output
+    format, a truncated write, another tool's output - must fail the lane
+    rather than read as "no advisories" (#1266).
+    """
+    dependencies = payload.get("dependencies")
+    if not isinstance(dependencies, list):
+        return "audit output has no dependencies list"
+    for index, dependency in enumerate(dependencies):
+        if not isinstance(dependency, dict):
+            return f"dependency {index} is not an object"
+        if not isinstance(dependency.get("name"), str):
+            return f"dependency {index} has no name"
+        vulns = dependency.get("vulns", [])
+        if not isinstance(vulns, list):
+            return f"dependency {index} has a non-list vulns field"
+        for position, vuln in enumerate(vulns):
+            if not isinstance(vuln, dict):
+                return f"dependency {index} vuln {position} is not an object"
+    return None
+
+
+def advisory_ids(vuln):
+    """Every identifier the advisory was reported under.
+
+    pip-audit prints one primary id, and which one it picks is not stable
+    (GHSA today, CVE tomorrow). The tolerated set names both, so an accepted
+    advisory stays accepted when the auditor switches spelling (#1266).
+    """
+    identifiers = []
+    primary = vuln.get("id")
+    if isinstance(primary, str):
+        identifiers.append(primary)
+    aliases = vuln.get("aliases")
+    if isinstance(aliases, list):
+        identifiers.extend(alias for alias in aliases if isinstance(alias, str))
+    return identifiers
+
+
 def findings(payload):
-    """(package, version, advisory id) for every reported vulnerability."""
+    """(package, version, primary id, tolerated) for every reported vulnerability."""
     rows = []
     for dependency in payload.get("dependencies") or []:
         name = dependency.get("name")
         version = dependency.get("version")
         for vuln in dependency.get("vulns") or []:
-            rows.append((name, version, vuln.get("id")))
+            identifiers = advisory_ids(vuln)
+            tolerated = any(
+                identifier in TOLERATED_ADVISORIES for identifier in identifiers
+            )
+            rows.append(
+                (name, version, identifiers[0] if identifiers else None, tolerated)
+            )
     return rows
 
 
@@ -42,10 +89,14 @@ def main(argv=None):
     if not isinstance(payload, dict):
         print("audit output is not a JSON object")
         return 1
+    problem = shape_error(payload)
+    if problem:
+        print(f"audit output is not a pip-audit report: {problem}")
+        return 1
     found = findings(payload)
-    unexpected = [row for row in found if row[2] not in TOLERATED_ADVISORIES]
-    for name, version, advisory in sorted(found, key=str):
-        level = "warning" if advisory in TOLERATED_ADVISORIES else "error"
+    unexpected = [row for row in found if not row[3]]
+    for name, version, advisory, tolerated in sorted(found, key=str):
+        level = "warning" if tolerated else "error"
         print(f"::{level} title=Dependency audit::{name} {version} {advisory}")
     if unexpected:
         print(f"advisories outside the tolerated set: {unexpected}")

@@ -520,3 +520,55 @@ def test_stuck_skips_is_empty_when_a_pr_merged():
 def test_stuck_skips_ignores_prs_only_waiting_on_checks():
     skipped = {7: ["check CI still queued", "mergeable=None"]}
     assert data_pr_automerge.stuck_skips(skipped, 0) == {}
+
+
+# Section: bounded waits and guard-failure visibility (#1269)
+
+
+def test_a_wait_past_one_cycle_is_no_longer_self_resolving():
+    assert data_pr_automerge.self_resolving("no check runs at head", 5)
+    assert data_pr_automerge.self_resolving("no check runs at head", 20)
+    assert not data_pr_automerge.self_resolving(
+        "no check runs at head", data_pr_automerge.WAIT_CYCLE_MINUTES + 1
+    )
+    assert not data_pr_automerge.self_resolving("mergeable=None", 240)
+
+
+def test_stuck_skips_reports_a_stale_wait():
+    skipped = {7: ["no check runs at head"], 8: ["mergeable=None"]}
+    waited = {7: 5, 8: 200}
+    assert data_pr_automerge.stuck_skips(skipped, 0, waited) == {8: ["mergeable=None"]}
+
+
+def test_stuck_skips_treats_an_unknown_age_as_fresh():
+    skipped = {7: ["no check runs at head"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0, {}) == {}
+
+
+def test_head_age_minutes_reads_the_commit_timestamp(monkeypatch):
+    monkeypatch.setattr(
+        data_pr_automerge,
+        "gh_api",
+        lambda path: {"commit": {"committer": {"date": "2026-12-27T10:00:00Z"}}},
+    )
+    now = data_pr_automerge.datetime(
+        2026, 12, 27, 11, 0, tzinfo=data_pr_automerge.timezone.utc
+    )
+    assert data_pr_automerge.head_age_minutes("o/r", "abc", now) == 60
+
+
+def test_head_age_minutes_is_none_when_the_commit_is_unreadable(monkeypatch):
+    def boom(path):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(data_pr_automerge, "gh_api", boom)
+    assert data_pr_automerge.head_age_minutes("o/r", "abc") is None
+
+
+def test_a_failed_audit_comment_is_recorded_as_stuck():
+    # The guard passed but could not post its audit comment: nothing merged and
+    # nothing recorded used to exit 0 (#1269).
+    skipped = {7: ["audit comment failed: 500"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0, {}) == {
+        7: ["audit comment failed: 500"]
+    }

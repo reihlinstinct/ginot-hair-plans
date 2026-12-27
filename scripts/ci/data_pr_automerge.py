@@ -35,8 +35,14 @@ tests/test_no_review_bypass.py) so no ci script can merge on its own.
 Usage: data_pr_automerge.py --repo OWNER/NAME [--max-merges N] [--dry-run]
 Env: GH_TOKEN with contents+pull-requests write (the refresh PAT).
 Writes merge_pr/merge_sha/merge_title to $GITHUB_OUTPUT for the merge
-step when the first eligible PR is found. Exit 0 with a per-PR report;
-exit 1 only on internal/API failure.
+step when the first eligible PR is found.
+
+Exit 0 with a per-PR report. Exit 1 when the sweep itself fails, and also
+when nothing merged and at least one candidate is blocked by something a
+scheduled run will not clear - a conflict, a changes-requested review, a
+failed check, a path outside the allowlist, or a wait that has outlived one
+scheduling cycle. That second exit is the loud failure: an automated data PR
+must never sit at "0 eligible" indefinitely without the job going red.
 """
 
 from __future__ import annotations
@@ -49,6 +55,7 @@ import re
 import subprocess
 import sys
 import urllib.parse
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
@@ -324,14 +331,19 @@ def check_pr(repo: str, pr: dict, base_files: set[str]) -> list[str]:
     return reasons
 
 
-def self_resolving(reason: str) -> bool:
-    """True when a later run clears this skip on its own.
+# One scheduling cycle of data-automerge.yml (cron 7,27,47). A wait older than
+# this is not "not yet" any more: nothing is coming to clear it, so it has to
+# reach the fail block (#1269).
+WAIT_CYCLE_MINUTES = 20
+
+
+def wait_reason(reason: str) -> bool:
+    """True for the skip reasons a later run can clear on its own.
 
     A check that is still running, a head with no check runs yet and an
-    unknown mergeable state are all "not yet", not "stuck". Everything else
-    - conflicts, a changes-requested review at the head, a path outside the
-    allowlist, an empty diff, a failed check, a guard error - needs a human
-    or a new push, so a scheduled run will never clear it.
+    unknown mergeable state are all "not yet". Everything else - conflicts, a
+    changes-requested review at the head, a path outside the allowlist, an
+    empty diff, a failed check, a guard error - needs a human or a new push.
     """
     return (
         (reason.startswith("check ") and " still " in reason)
@@ -340,15 +352,48 @@ def self_resolving(reason: str) -> bool:
     )
 
 
-def stuck_skips(skipped: dict[int, list[str]], merged: int) -> dict[int, list[str]]:
+def self_resolving(reason: str, waited_minutes: int | None = None) -> bool:
+    """True when a later run clears this skip on its own.
+
+    A wait is self-resolving only while it is fresh. Past one scheduling cycle
+    the same reason means nothing is going to produce the checks or resolve the
+    mergeable state, and the PR would sit at "0 eligible" with exit 0 forever -
+    the silent stall the fail block exists to remove (#1269). An unknown age is
+    treated as fresh, so a missing timestamp never turns a healthy queue red.
+    """
+    if not wait_reason(reason):
+        return False
+    if waited_minutes is None:
+        return True
+    return waited_minutes <= WAIT_CYCLE_MINUTES
+
+
+def stuck_skips(
+    skipped: dict[int, list[str]],
+    merged: int,
+    waited: dict[int, int] | None = None,
+) -> dict[int, list[str]]:
     """Skipped PRs that a scheduled run will not clear, when nothing merged."""
     if merged:
         return {}
+    waited = waited or {}
     return {
         number: reasons
         for number, reasons in skipped.items()
-        if any(not self_resolving(reason) for reason in reasons)
+        if any(not self_resolving(reason, waited.get(number)) for reason in reasons)
     }
+
+
+def head_age_minutes(repo: str, sha: str, now: datetime | None = None) -> int | None:
+    """Minutes since the head commit was committed, or None when unknown."""
+    try:
+        commit = gh_api(f"repos/{repo}/commits/{sha}")
+        stamp = commit["commit"]["committer"]["date"]
+        committed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    except (RuntimeError, KeyError, TypeError, ValueError):
+        return None
+    now = now or datetime.now(timezone.utc)
+    return int((now - committed).total_seconds() // 60)
 
 
 def main() -> int:
@@ -384,6 +429,7 @@ def main() -> int:
 
     merged = 0
     skipped: dict[int, list[str]] = {}
+    waited: dict[int, int] = {}
     for pr in sorted(pulls, key=lambda item: item["number"]):
         number, head_sha = pr["number"], pr["head"]["sha"]
         try:
@@ -395,6 +441,10 @@ def main() -> int:
             reasons = [f"guard error: {error}"]
         if reasons:
             skipped[number] = reasons
+            if any(wait_reason(reason) for reason in reasons):
+                age = head_age_minutes(args.repo, head_sha)
+                if age is not None:
+                    waited[number] = age
             print(f"PR #{number}: SKIP - " + "; ".join(reasons))
             continue
         if merged >= args.max_merges:
@@ -417,6 +467,10 @@ def main() -> int:
                 payload={"body": summary},
             )
         except RuntimeError as error:
+            # The guard passed but could not say so. Nothing merged and nothing
+            # was recorded, so an empty skip map would exit 0 - the one case
+            # where the failure is the guard's own (#1269).
+            skipped[number] = [f"audit comment failed: {error}"]
             print(f"PR #{number}: audit comment failed: {error}")
             continue
         output_path = os.environ.get("GITHUB_OUTPUT")
@@ -432,7 +486,7 @@ def main() -> int:
         if merged >= args.max_merges:
             break
     print(f"done: {merged} eligible, {len(pulls)} candidate(s)")
-    stuck = stuck_skips(skipped, merged)
+    stuck = stuck_skips(skipped, merged, waited)
     if stuck:
         print(
             "FAIL: nothing merged and at least one data PR is blocked by something "
