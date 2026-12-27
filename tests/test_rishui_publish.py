@@ -4,10 +4,13 @@ No network: parsing, normalization, new-publication detection, tracked-area
 filtering and the stop-on-challenge contract are tested on fixtures.
 """
 
+import gzip
 import importlib.util
 import json
+import zlib
 from pathlib import Path
 
+import brotli
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -246,6 +249,90 @@ def test_parse_rows_rejects_null_or_container_keys():
     )
 
 
+EXPECTED_HEADERS = {
+    "user-agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15"
+    ),
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "accept-encoding": "gzip, deflate, br",
+    "accept-language": "en-GB,en-US;q=0.9,en;q=0.8",
+    "connection": "keep-alive",
+    "sec-fetch-dest": "document",
+    "sec-fetch-mode": "navigate",
+    "sec-fetch-site": "none",
+}
+
+
+class _Response:
+    status = 200
+
+    def __init__(self, body=b"[]", encoding=None):
+        self._body = body
+        self.headers = {"Content-Encoding": encoding} if encoding else {}
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def test_fetch_sends_the_exact_browser_header_set(monkeypatch, tmp_path):
+    seen = {}
+
+    def fake_open(request, timeout=40):
+        seen.update({k.lower(): v for k, v in request.headers.items()})
+        return _Response()
+
+    monkeypatch.setattr(rishui_publish._OPENER, "open", fake_open)
+    assert rishui_publish.main(["fetch", "--out", str(tmp_path / "out.json")]) == 0
+    # Host is added by the transport from the URL, not by this client.
+    assert seen == EXPECTED_HEADERS
+
+
+def _raw_deflate(data: bytes) -> bytes:
+    compressor = zlib.compressobj(wbits=-zlib.MAX_WBITS)
+    return compressor.compress(data) + compressor.flush()
+
+
+@pytest.mark.parametrize(
+    ("encoding", "compress"),
+    [
+        ("gzip", gzip.compress),
+        ("deflate", zlib.compress),
+        ("deflate", _raw_deflate),
+        ("br", brotli.compress),
+    ],
+)
+def test_fetch_decodes_every_advertised_encoding(encoding, compress, monkeypatch):
+    payload = json.dumps([{"myIndex": 7, "tik_num": "2026/0001.00"}]).encode()
+    monkeypatch.setattr(
+        rishui_publish._OPENER,
+        "open",
+        lambda request, timeout=40: _Response(compress(payload), encoding),
+    )
+    rows = rishui_publish.fetch_publish()
+    assert [row["tik_num"] for row in rows] == ["2026/0001.00"]
+
+
+def test_fetch_fails_closed_on_an_encoding_it_cannot_decode(
+    monkeypatch, capsys, tmp_path
+):
+    monkeypatch.setattr(
+        rishui_publish._OPENER,
+        "open",
+        lambda request, timeout=40: _Response(b"{}", "zstd"),
+    )
+    out = tmp_path / "out.json"
+    assert rishui_publish.main(["fetch", "--out", str(out)]) == 1
+    assert "unsupported response encoding: zstd" in capsys.readouterr().err
+    assert not out.exists()
+
+
 def test_fetch_hard_stops_on_redirect():
     """Single-GET contract: a redirect must not be followed (CodeRabbit #528)."""
     import urllib.error
@@ -279,7 +366,7 @@ def test_fetch_hard_stops_on_redirect():
     assert calls == ["https://example/x"]  # exactly one attempt, no follow
 
 
-def test_main_returns_2_on_challenge(tmp_path, capsys):
+def test_main_returns_challenge_exit_on_challenge(tmp_path, capsys):
     """Stop-on-challenge contract at the CLI boundary: exit 75, no output file."""
 
     def boom(*a, **k):
@@ -393,3 +480,8 @@ def test_truncated_http500_has_fixed_diagnostic(tmp_path, capsys, monkeypatch):
         capsys.readouterr().err
         == "FETCH_FAILED: malformed or incomplete HTTP response; no retry; output unchanged\n"
     )
+
+
+def test_decode_body_routes_corrupt_brotli_to_encoding_error():
+    with pytest.raises(rishui_publish.EncodingError):
+        rishui_publish.decode_body(b"not brotli at all", "br")
