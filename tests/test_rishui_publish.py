@@ -175,6 +175,20 @@ def test_resolve_in_polygon_requires_neighborhood_and_parcel():
     assert [r["in_polygon"] for r in rows] == [True, False, False, None]
 
 
+def test_out_of_scope_label_is_false_even_when_the_case_number_is_unknown():
+    # Scope is an AND: a label outside the seven is out of area on its own, so an
+    # unresolved case number must not turn it into an UNRESOLVED alert (#1262).
+    rows = [
+        {"tik_num": "unknown", "neighborhood": "רמות"},
+        {"tik_num": "unknown", "neighborhood": "מרכז העיר"},
+        {"tik_num": "unknown", "neighborhood": "בית הכרם"},
+        {"tik_num": "unknown", "neighborhood": "רחביה"},
+        {"tik_num": "unknown", "neighborhood": None},
+    ]
+    rishui_publish.resolve_in_polygon(rows, {}, set())
+    assert [r["in_polygon"] for r in rows] == [False, False, False, None, None]
+
+
 def test_scope_schn_is_the_seven_council_neighborhoods():
     assert "גבעת מרדכי" not in rishui_publish.SCOPE_SCHN
     assert "ימין משה" not in rishui_publish.SCOPE_SCHN
