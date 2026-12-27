@@ -294,7 +294,7 @@ def test_workflow_tolerates_only_the_challenge_exit_code():
     )
     assert "steps.fetch.outcome == 'failure'" in blocked["if"]
     assert blocked["env"]["FETCH_EXIT"] == "${{ steps.fetch.outputs.exit_code }}"
-    assert '!= "2"' in blocked["run"]
+    assert '!= "75"' in blocked["run"]
     for name in (rf.DIFF, "Stage publication data PR"):
         condition = next(s for s in steps if s.get("name") == name)["if"]
         assert guard in condition
@@ -312,7 +312,7 @@ def _blocked_step_run():
 
 @pytest.mark.parametrize(
     ("exit_code", "expected"),
-    [("2", 0), ("0", 1), ("1", 1), ("137", 1), ("", 1)],
+    [("75", 0), ("2", 1), ("0", 1), ("1", 1), ("137", 1), ("", 1)],
 )
 def test_blocked_step_only_tolerates_the_challenge_exit(tmp_path, exit_code, expected):
     output = tmp_path / "out"

@@ -1,8 +1,9 @@
 """Active s.149 publications list from the municipality's Rishui149 API (issue #519).
 
 One GET through the owner-operated L2TP tunnel. Stop-on-challenge contract:
-HTTP 403/429/503 or a challenge-shaped body exits 2 with no retry and no
-workaround. The payload carries only public notice fields (tik number, street,
+HTTP 403/429/503 or a challenge-shaped body exits 75 with no retry and no
+workaround; argparse usage errors keep their own exit 2, so a caller can
+never mistake a malformed invocation for a municipal block. The payload carries only public notice fields (tik number, street,
 house number, neighborhood, dates) - no personal data.
 """
 
@@ -23,6 +24,9 @@ PUBLISH_URL = (
 )
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) ginot-hair-plans/1.0"
 CHALLENGE_STATUSES = {403, 429, 503}
+# Distinct from argparse's usage-error exit 2: a caller that tolerates a
+# challenge must not also tolerate a malformed command line.
+CHALLENGE_EXIT = 75
 CHALLENGE_MARKERS = ("access denied", "akamai", "captcha", "challenge")
 
 # Scope (issue #527, user-confirmed 2026-10-26): the Ginot HaIr council area is
@@ -318,7 +322,7 @@ def main(argv: list[str] | None = None) -> int:
             rows = fetch_publish()
         except ChallengeError as exc:
             print(f"CHALLENGE: {exc}; hard stop, no retry", file=sys.stderr)
-            return 2
+            return CHALLENGE_EXIT
         except urllib.error.HTTPError as exc:
             print(
                 f"FETCH_FAILED: upstream HTTP {exc.code}; no retry; output unchanged",

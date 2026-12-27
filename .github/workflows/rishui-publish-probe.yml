@@ -2,7 +2,7 @@ name: Rishui149 active-publications probe (VPN)
 
 # One-shot manual probe (issue #519): fetch the municipality's active s.149
 # publications list through the owner-operated L2TP tunnel - a single GET,
-# stop-on-challenge (exit 2, no retry, no workaround). Verifies the endpoint
+# stop-on-challenge (exit 75, no retry, no workaround). Verifies the endpoint
 # and field semantics before a daily ingest is wired up (issue #527).
 # The payload holds only public notice fields (tik, street, house number,
 # neighborhood, dates) - no personal data.

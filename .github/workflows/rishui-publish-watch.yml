@@ -2,7 +2,7 @@ name: Rishui149 active-publications watch (VPN)
 
 # Daily ingest of the municipality's active s.149 publications list (issue
 # #527) through the owner-operated L2TP tunnel: one GET per run, stop on
-# challenge (exit 2, no retry, no workaround). A challenge is recorded as a
+# challenge (exit 75, no retry, no workaround). A challenge is recorded as a
 # blocked run so the daily schedule does not fail red, while coverage stays
 # unvalidated. Rewrites the committed baseline
 # data/publications_active.json and writes new publications in the tracked
@@ -139,11 +139,11 @@ jobs:
           FETCH_EXIT: ${{ steps.fetch.outputs.exit_code }}
         run: |
           set -euo pipefail
-          # Exit 2 is the documented hard stop for a municipal challenge:
+          # Exit 75 is the documented hard stop for a municipal challenge:
           # HTTP 403/429/503, a 3xx redirect that is not followed, or a
-          # challenge-shaped body. Anything else is a real failure and must
-          # still fail this job.
-          if [ "${FETCH_EXIT:-}" != "2" ]; then
+          # challenge-shaped body. Exit 2 is argparse's usage error and every
+          # other code is a real failure: both must still fail this job.
+          if [ "${FETCH_EXIT:-}" != "75" ]; then
             echo "fetch exited ${FETCH_EXIT:-unknown}: not a municipal challenge"
             exit 1
           fi
