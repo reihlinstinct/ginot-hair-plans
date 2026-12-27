@@ -324,6 +324,33 @@ def check_pr(repo: str, pr: dict, base_files: set[str]) -> list[str]:
     return reasons
 
 
+def self_resolving(reason: str) -> bool:
+    """True when a later run clears this skip on its own.
+
+    A check that is still running, a head with no check runs yet and an
+    unknown mergeable state are all "not yet", not "stuck". Everything else
+    - conflicts, a changes-requested review at the head, a path outside the
+    allowlist, an empty diff, a failed check, a guard error - needs a human
+    or a new push, so a scheduled run will never clear it.
+    """
+    return (
+        (reason.startswith("check ") and " still " in reason)
+        or reason == "no check runs at head"
+        or reason == "mergeable=None"
+    )
+
+
+def stuck_skips(skipped: dict[int, list[str]], merged: int) -> dict[int, list[str]]:
+    """Skipped PRs that a scheduled run will not clear, when nothing merged."""
+    if merged:
+        return {}
+    return {
+        number: reasons
+        for number, reasons in skipped.items()
+        if any(not self_resolving(reason) for reason in reasons)
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo", required=True)
@@ -356,6 +383,7 @@ def main() -> int:
         return 1
 
     merged = 0
+    skipped: dict[int, list[str]] = {}
     for pr in sorted(pulls, key=lambda item: item["number"]):
         number, head_sha = pr["number"], pr["head"]["sha"]
         try:
@@ -366,6 +394,7 @@ def main() -> int:
         except (RuntimeError, KeyError, ValueError) as error:
             reasons = [f"guard error: {error}"]
         if reasons:
+            skipped[number] = reasons
             print(f"PR #{number}: SKIP - " + "; ".join(reasons))
             continue
         if merged >= args.max_merges:
@@ -403,6 +432,19 @@ def main() -> int:
         if merged >= args.max_merges:
             break
     print(f"done: {merged} eligible, {len(pulls)} candidate(s)")
+    stuck = stuck_skips(skipped, merged)
+    if stuck:
+        print(
+            "FAIL: nothing merged and at least one data PR is blocked by something "
+            "a scheduled run will not clear:"
+        )
+        for number, reasons in sorted(stuck.items()):
+            print(f"  PR #{number}: " + "; ".join(reasons))
+        print(
+            "Fix or close the PRs above. While they sit, the producer's next batch "
+            "queues behind them and the site data stops refreshing."
+        )
+        return 1
     return 0
 
 
