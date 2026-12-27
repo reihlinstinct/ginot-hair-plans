@@ -3309,6 +3309,14 @@
    "ru": "По итогам форума {forum}: {date} (не проверено; отличается от расчётной)",
    "am": "በፎረም ማጠቃለያ {forum} መሠረት፡ {date} (ያልተረጋገጠ፤ ከተሰላው ይለያል)",
    "fr": "Selon le compte rendu du forum {forum} : {date} (non vérifié ; diffère du calcul)"
+  },
+  "permitsug.72": {
+   "he": "פיצול יח\"ד קיימות",
+   "en": "Splitting existing housing units",
+   "ar": "تقسيم وحدات سكنية قائمة",
+   "ru": "Разделение существующих жилых единиц",
+   "am": "ነባር የመኖሪያ ክፍሎችን መከፋፈል",
+   "fr": "Division de logements existants"
   }
  }
 }
