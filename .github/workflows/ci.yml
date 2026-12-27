@@ -254,7 +254,11 @@ jobs:
     # boundary. Complements the dependency-review workflow,
     # which gates the PR diff side. Gating through the Run summary needs
     # list: a newly published CVE in an installed version fails visibly
-    # until bumped or explicitly ignored with justification.
+    # until bumped or explicitly ignored with justification. Owner ruling,
+    # 2026-12-27: the Pillow 13.0.0 advisory (CVE-2026-137940) has no
+    # published fix and must not block merges, so it is tolerated by
+    # scripts/ci/audit_known_advisories.py; every other advisory still fails
+    # this job. Remove the tolerated id when a patched Pillow is pinned.
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -280,10 +284,20 @@ jobs:
           /tmp/appenv/bin/pip install --require-hashes -r requirements-pages.txt
       - run: pip install --require-hashes -r requirements-pip-audit.txt
       - name: Audit the installed dependency versions
+        id: audit
         # Freeze keeps the auditor's own dependency tree out of scope.
+        # Owner ruling, 2026-12-27: while the Pillow 13.0.0 advisory has no
+        # published fix, a finding must not block merges, so this command is
+        # tolerated and the next step decides what may pass.
+        continue-on-error: true
         run: |
           /tmp/appenv/bin/pip freeze > /tmp/frozen-requirements.txt
-          pip-audit --strict --requirement /tmp/frozen-requirements.txt
+          pip-audit --strict --requirement /tmp/frozen-requirements.txt --format json > /tmp/audit.json || true
+      - name: Fail only on advisories outside the tolerated set
+        # The classifier decides the lane, not the audit command: the Pillow
+        # advisory warns, and any other advisory - or an audit that produced no
+        # readable JSON - still fails the job.
+        run: python3 scripts/ci/audit_known_advisories.py /tmp/audit.json
   summary:
     name: Run summary
     if: always()
