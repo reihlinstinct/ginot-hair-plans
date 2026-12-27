@@ -288,16 +288,24 @@ def resolve_in_polygon(
     parcel_keys: set[tuple[int, int]],
 ) -> list[dict]:
     """Stamp each row: in_polygon True (neighborhood in the 7 AND parcel inside
-    the polygon), False otherwise, or None when the tik is unknown (not yet in
-    the tracker) and must not be silently dropped."""
+    the polygon), False otherwise, or None when the neighborhood is in scope but
+    the tik is unknown (not yet in the tracker) and must not be silently dropped.
+
+    Scope is an AND, so a label that is present and outside the seven decides the
+    verdict on its own: the row is out of area whatever the case number resolves
+    to, and stamping it None would surface an out-of-area publication as
+    UNRESOLVED (#1262). A row with no label at all stays unresolved: nothing in
+    it can be tested against the scope list."""
     for row in rows:
+        label = row.get("neighborhood")
+        if label and label not in SCOPE_SCHN:
+            row["in_polygon"] = False
+            continue
         parcel = tik_parcels.get(row["tik_num"])
-        if parcel is None:
+        if not label or parcel is None:
             row["in_polygon"] = None
         else:
-            row["in_polygon"] = (
-                parcel in parcel_keys and row.get("neighborhood") in SCOPE_SCHN
-            )
+            row["in_polygon"] = parcel in parcel_keys
     return rows
 
 
