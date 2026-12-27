@@ -2,7 +2,9 @@ name: Rishui149 active-publications watch (VPN)
 
 # Daily ingest of the municipality's active s.149 publications list (issue
 # #527) through the owner-operated L2TP tunnel: one GET per run, stop on
-# challenge (exit 2, no retry, no workaround). Rewrites the committed baseline
+# challenge (exit 2, no retry, no workaround). A challenge is recorded as a
+# blocked run so the daily schedule does not fail red, while coverage stays
+# unvalidated. Rewrites the committed baseline
 # data/publications_active.json and writes new publications in the tracked
 # council neighborhoods (with PD900 objection deadlines) to
 # data/publications_new_latest.json for the alert path. Data staged as a PR via
@@ -40,6 +42,7 @@ jobs:
       coverage_record_outcome: ${{ steps.coverage.outcome }}
       pending: ${{ steps.pending.outputs.pending }}
       previous_fetch: ${{ steps.history.outputs.previous_fetch }}
+      blocked: ${{ steps.blocked.outputs.blocked }}
     timeout-minutes: 45
     steps:
       - name: Stop while a publication data PR awaits merge
@@ -110,14 +113,41 @@ jobs:
 
       - name: Fetch active publications list (single request)
         id: fetch
+        continue-on-error: true
         if: ${{ success() && steps.pending.outcome == 'success' && steps.pending.outputs.pending == 'false' && steps.watch_checkout.outcome == 'success' && inputs.reuse_probe_run_id == '' }}
         run: |
           set -o pipefail
-          sudo python3 scripts/vpn/rishui_publish.py fetch --out /tmp/publish-new.json 2>&1 | tee watch-output.txt
-          echo "fetched_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          rc=0
+          sudo python3 scripts/vpn/rishui_publish.py fetch --out /tmp/publish-new.json 2>&1 | tee watch-output.txt || rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -eq 0 ]; then
+            echo "fetched_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$rc"
+
+      # A municipal challenge is a blocked state, not a defect in this repo:
+      # it is recorded and the run does not fail red (owner decision
+      # 2026-12-27). Any other fetch failure still fails this job, and the
+      # coverage summary keeps reporting STALE until a validated fetch lands.
+      - name: Record a municipal challenge as a blocked run
+        id: blocked
+        if: ${{ !cancelled() && steps.fetch.outcome == 'failure' }}
+        env:
+          FETCH_EXIT: ${{ steps.fetch.outputs.exit_code }}
+        run: |
+          set -euo pipefail
+          # Exit 2 is the documented hard stop for a municipal challenge
+          # (HTTP 403/429/503 or a challenge-shaped body). Anything else is a
+          # real failure and must still fail this job.
+          if [ "${FETCH_EXIT:-}" != "2" ]; then
+            echo "fetch exited ${FETCH_EXIT:-unknown}: not a municipal challenge"
+            exit 1
+          fi
+          echo "blocked=true" >> "$GITHUB_OUTPUT"
+          echo "::warning title=Rishui149 blocked by the municipality::No validated live fetch: the municipal endpoint returned a challenge (HTTP 403/429/503 or a challenge-shaped body). Hard stop, no retry; the coverage summary stays STALE."
 
       - name: Diff against baseline and write alert file
-        if: ${{ steps.pending.outputs.pending != 'true' }}
+        if: ${{ steps.pending.outputs.pending != 'true' && steps.fetch.outcome == 'success' }}
         run: |
           set -o pipefail
           python3 scripts/vpn/rishui_publish_watch.py \
@@ -138,7 +168,7 @@ jobs:
         run: python3 scripts/ci/rishui_freshness.py record data/publications_new_latest.json
 
       - name: Stage publication data PR
-        if: ${{ steps.pending.outputs.pending != 'true' }}
+        if: ${{ steps.pending.outputs.pending != 'true' && steps.fetch.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ secrets.REFRESH_DISPATCH_TOKEN }}
         run: python3 scripts/ci/publish_publications.py
@@ -199,6 +229,7 @@ jobs:
           NOTICE_RESULT: ${{ needs.rishui-publish-watch.outputs.notice_result }}
           COVERAGE_RECORD_OUTCOME: ${{ needs.rishui-publish-watch.outputs.coverage_record_outcome }}
           PUBLICATION_PR_PENDING: ${{ needs.rishui-publish-watch.outputs.pending }}
+          BLOCKED: ${{ needs.rishui-publish-watch.outputs.blocked }}
           WATCH_DISABLED: ${{ vars.PERMIT_FEED_ENABLED == 'false' }}
           REUSED_PROBE: ${{ inputs.reuse_probe_run_id != '' }}
           LAST_VALIDATED_FETCH: ${{ needs.rishui-publish-watch.outputs.previous_fetch }}

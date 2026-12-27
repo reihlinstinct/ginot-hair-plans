@@ -268,6 +268,40 @@ def test_record_publishes_timestamp_and_payload_class(tmp_path, payload, expecte
     assert dest.read_text() == f"fetched_at={NOW}\nnotice_result={expected}\n"
 
 
+def test_blocked_municipal_challenge_is_stale_without_daily_failure():
+    status, last, detail, code = rf.report({**DAILY, "BLOCKED": "true"}, PAST)
+    assert status.startswith("STALE") and last == PAST and code == 0
+    assert "blocked" in status and "not evidence" in detail
+
+
+def test_workflow_tolerates_only_the_challenge_exit_code():
+    workflow = yaml.safe_load(
+        (ROOT / ".github/workflows/rishui-publish-watch.yml").read_text()
+    )
+    watch = workflow["jobs"]["rishui-publish-watch"]
+    steps = watch["steps"]
+    fetch = next(s for s in steps if s.get("id") == "fetch")
+    blocked = next(s for s in steps if s.get("id") == "blocked")
+    assert fetch["continue-on-error"] is True
+    assert "steps.fetch.outcome == 'failure'" in blocked["if"]
+    assert blocked["env"]["FETCH_EXIT"] == "${{ steps.fetch.outputs.exit_code }}"
+    assert '!= "2"' in blocked["run"]
+    for name in (rf.DIFF, "Stage publication data PR"):
+        assert (
+            "steps.fetch.outcome == 'success'"
+            in next(s for s in steps if s.get("name") == name)["if"]
+        )
+    assert watch["outputs"]["blocked"] == "${{ steps.blocked.outputs.blocked }}"
+
+
+def test_summary_receives_the_blocked_state():
+    workflow = yaml.safe_load(
+        (ROOT / ".github/workflows/rishui-publish-watch.yml").read_text()
+    )
+    env = workflow["jobs"]["summary"]["steps"][-1]["env"]
+    assert env["BLOCKED"] == "${{ needs.rishui-publish-watch.outputs.blocked }}"
+
+
 def test_cli_marks_scheduled_miss_red_and_writes_summary(tmp_path, monkeypatch, capsys):
     summary = tmp_path / "summary"
     for key, value in DAILY.items():
@@ -303,7 +337,11 @@ def test_coverage_record_failure_is_reported_without_gating_data_staging():
         == "${{ !cancelled() && steps.coverage.outcome == 'success' }}"
     )
     assert steps.index(confirmation) > steps.index(staging)
-    assert staging["if"] == "${{ steps.pending.outputs.pending != 'true' }}"
+    # A blocked fetch leaves no fresh payload: never stage a PR from it.
+    assert (
+        staging["if"]
+        == "${{ steps.pending.outputs.pending != 'true' && steps.fetch.outcome == 'success' }}"
+    )
     assert (
         workflow["jobs"]["rishui-publish-watch"]["outputs"]["coverage_record_outcome"]
         == "${{ steps.coverage.outcome }}"
