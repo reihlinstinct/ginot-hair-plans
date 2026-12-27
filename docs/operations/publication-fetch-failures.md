@@ -9,7 +9,8 @@ The workflow therefore never diffs or stages a failed response as a baseline.
 Challenge/denial/redirect handling stays a hard stop with exit 2 and no retry.
 A challenge is recorded as a blocked run rather than a failed one (owner
 decision, 2026-12-27): the fetch step is tolerated, a following step proves the
-exit code was the challenge stop and still fails the job for any other code,
+exit code was the challenge stop (403/429/503, an unfollowed redirect, or a
+challenge-shaped body) and still fails the job for any other code,
 and the coverage summary keeps reporting STALE with the last validated fetch.
 Nothing is retried, dispatched, or written to the baseline on a blocked run.
 Do not rerun a collector as a diagnostic workaround. Review the recorded run

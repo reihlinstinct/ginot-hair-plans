@@ -85,6 +85,7 @@ jobs:
         run: python3 scripts/render_permits_page.py --check-dependencies
 
       - name: Reuse verified probe output without fetching
+        id: reuse
         if: ${{ steps.pending.outputs.pending != 'true' && (inputs.reuse_probe_run_id != '') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -95,6 +96,7 @@ jobs:
           python3 -c 'import json; r=json.load(open("/tmp/probe-run.json")); assert r["status"] == "completed" and r["conclusion"] == "success" and r["path"].split("@", 1)[0] == ".github/workflows/rishui-publish-probe.yml", "not a successful completed publications probe"'
           gh run download "$PROBE_RUN_ID" --repo "$GITHUB_REPOSITORY" -n publish-api -D /tmp/reused-probe
           cp /tmp/reused-probe/publish-api.json /tmp/publish-new.json
+          echo "payload_ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Install VPN transport packages
         if: ${{ success() && steps.pending.outcome == 'success' && steps.pending.outputs.pending == 'false' && steps.watch_checkout.outcome == 'success' && inputs.reuse_probe_run_id == '' }}
@@ -121,6 +123,7 @@ jobs:
           sudo python3 scripts/vpn/rishui_publish.py fetch --out /tmp/publish-new.json 2>&1 | tee watch-output.txt || rc=$?
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" -eq 0 ]; then
+            echo "payload_ready=true" >> "$GITHUB_OUTPUT"
             echo "fetched_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           fi
           exit "$rc"
@@ -136,18 +139,19 @@ jobs:
           FETCH_EXIT: ${{ steps.fetch.outputs.exit_code }}
         run: |
           set -euo pipefail
-          # Exit 2 is the documented hard stop for a municipal challenge
-          # (HTTP 403/429/503 or a challenge-shaped body). Anything else is a
-          # real failure and must still fail this job.
+          # Exit 2 is the documented hard stop for a municipal challenge:
+          # HTTP 403/429/503, a 3xx redirect that is not followed, or a
+          # challenge-shaped body. Anything else is a real failure and must
+          # still fail this job.
           if [ "${FETCH_EXIT:-}" != "2" ]; then
             echo "fetch exited ${FETCH_EXIT:-unknown}: not a municipal challenge"
             exit 1
           fi
           echo "blocked=true" >> "$GITHUB_OUTPUT"
-          echo "::warning title=Rishui149 blocked by the municipality::No validated live fetch: the municipal endpoint returned a challenge (HTTP 403/429/503 or a challenge-shaped body). Hard stop, no retry; the coverage summary stays STALE."
+          echo "::warning title=Rishui149 blocked by the municipality::No validated live fetch: the municipal endpoint returned a challenge (HTTP 403/429/503, an unfollowed redirect, or a challenge-shaped body). Hard stop, no retry; the coverage summary stays STALE."
 
       - name: Diff against baseline and write alert file
-        if: ${{ steps.pending.outputs.pending != 'true' && steps.fetch.outcome == 'success' }}
+        if: ${{ steps.pending.outputs.pending != 'true' && (steps.fetch.outputs.payload_ready == 'true' || steps.reuse.outputs.payload_ready == 'true') }}
         run: |
           set -o pipefail
           python3 scripts/vpn/rishui_publish_watch.py \
@@ -168,7 +172,7 @@ jobs:
         run: python3 scripts/ci/rishui_freshness.py record data/publications_new_latest.json
 
       - name: Stage publication data PR
-        if: ${{ steps.pending.outputs.pending != 'true' && steps.fetch.outcome == 'success' }}
+        if: ${{ steps.pending.outputs.pending != 'true' && (steps.fetch.outputs.payload_ready == 'true' || steps.reuse.outputs.payload_ready == 'true') }}
         env:
           GH_TOKEN: ${{ secrets.REFRESH_DISPATCH_TOKEN }}
         run: python3 scripts/ci/publish_publications.py

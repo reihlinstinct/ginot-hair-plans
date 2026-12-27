@@ -1,6 +1,8 @@
 """Source-free regression tests for the Rishui149 coverage signal."""
 
 import importlib.util
+import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -283,15 +285,47 @@ def test_workflow_tolerates_only_the_challenge_exit_code():
     fetch = next(s for s in steps if s.get("id") == "fetch")
     blocked = next(s for s in steps if s.get("id") == "blocked")
     assert fetch["continue-on-error"] is True
+    assert "payload_ready=true" in fetch["run"]
+    reuse = next(s for s in steps if s.get("id") == "reuse")
+    assert "payload_ready=true" in reuse["run"]
+    guard = (
+        "steps.fetch.outputs.payload_ready == 'true'"
+        " || steps.reuse.outputs.payload_ready == 'true'"
+    )
     assert "steps.fetch.outcome == 'failure'" in blocked["if"]
     assert blocked["env"]["FETCH_EXIT"] == "${{ steps.fetch.outputs.exit_code }}"
     assert '!= "2"' in blocked["run"]
     for name in (rf.DIFF, "Stage publication data PR"):
-        assert (
-            "steps.fetch.outcome == 'success'"
-            in next(s for s in steps if s.get("name") == name)["if"]
-        )
+        condition = next(s for s in steps if s.get("name") == name)["if"]
+        assert guard in condition
+        assert "steps.pending.outputs.pending != 'true'" in condition
     assert watch["outputs"]["blocked"] == "${{ steps.blocked.outputs.blocked }}"
+
+
+def _blocked_step_run():
+    workflow = yaml.safe_load(
+        (ROOT / ".github/workflows/rishui-publish-watch.yml").read_text()
+    )
+    steps = workflow["jobs"]["rishui-publish-watch"]["steps"]
+    return next(s for s in steps if s.get("id") == "blocked")["run"]
+
+
+@pytest.mark.parametrize(
+    ("exit_code", "expected"),
+    [("2", 0), ("0", 1), ("1", 1), ("137", 1), ("", 1)],
+)
+def test_blocked_step_only_tolerates_the_challenge_exit(tmp_path, exit_code, expected):
+    output = tmp_path / "out"
+    output.write_text("")
+    result = subprocess.run(
+        ["bash", "-e", "-c", _blocked_step_run()],
+        env={**os.environ, "FETCH_EXIT": exit_code, "GITHUB_OUTPUT": str(output)},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == expected
+    assert ("blocked=true" in output.read_text()) == (expected == 0)
 
 
 def test_summary_receives_the_blocked_state():
@@ -337,10 +371,11 @@ def test_coverage_record_failure_is_reported_without_gating_data_staging():
         == "${{ !cancelled() && steps.coverage.outcome == 'success' }}"
     )
     assert steps.index(confirmation) > steps.index(staging)
-    # A blocked fetch leaves no fresh payload: never stage a PR from it.
+    # A blocked fetch leaves no payload: never stage a PR from one.
     assert (
-        staging["if"]
-        == "${{ steps.pending.outputs.pending != 'true' && steps.fetch.outcome == 'success' }}"
+        staging["if"] == "${{ steps.pending.outputs.pending != 'true' && "
+        "(steps.fetch.outputs.payload_ready == 'true' || "
+        "steps.reuse.outputs.payload_ready == 'true') }}"
     )
     assert (
         workflow["jobs"]["rishui-publish-watch"]["outputs"]["coverage_record_outcome"]
