@@ -120,7 +120,10 @@ jobs:
         run: |
           set -o pipefail
           rc=0
-          sudo python3 scripts/vpn/rishui_publish.py fetch --out /tmp/publish-new.json 2>&1 | tee watch-output.txt || rc=$?
+          # sudo resolves python3 through its own secure_path, which is the
+          # system interpreter without our pinned packages; run the fetch with
+          # the interpreter that has requirements-lock.txt installed.
+          sudo "$(command -v python3)" scripts/vpn/rishui_publish.py fetch --out /tmp/publish-new.json 2>&1 | tee watch-output.txt || rc=$?
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" -eq 0 ]; then
             echo "payload_ready=true" >> "$GITHUB_OUTPUT"

@@ -20,8 +20,6 @@ import urllib.request
 import zlib
 from pathlib import Path
 
-import brotli
-
 PUBLISH_URL = (
     "https://jergisrishuimessages.jerusalem.muni.il"
     "/Rishui149/api/publish/?fromDate=&toDate=&tik_num=&streetcode=&schncode=&betokef=true"
@@ -144,6 +142,14 @@ def decode_body(raw: bytes, encoding: str | None) -> str:
                 "utf-8", errors="replace"
             )
     if name == "br":
+        # Imported here so the module loads on an interpreter that has no
+        # brotli: the fetch step runs under sudo, which can resolve python3 to
+        # a system interpreter without our pinned packages. A missing decoder
+        # is an encoding error, never a municipal challenge.
+        try:
+            import brotli
+        except ModuleNotFoundError as exc:
+            raise EncodingError("brotli is not installed on this interpreter") from exc
         try:
             return brotli.decompress(raw).decode("utf-8", errors="replace")
         except brotli.error as exc:

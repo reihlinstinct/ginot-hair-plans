@@ -499,3 +499,33 @@ def test_truncated_http500_has_fixed_diagnostic(tmp_path, capsys, monkeypatch):
 def test_decode_body_routes_corrupt_brotli_to_encoding_error():
     with pytest.raises(rishui_publish.EncodingError):
         rishui_publish.decode_body(b"not brotli at all", "br")
+
+
+def test_decode_body_reports_missing_brotli_as_encoding_error(monkeypatch):
+    import builtins
+
+    real_import = builtins.__import__
+
+    def fake_import(name, *args, **kwargs):
+        if name == "brotli":
+            raise ModuleNotFoundError("No module named 'brotli'")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+    with pytest.raises(rishui_publish.EncodingError):
+        rishui_publish.decode_body(b"payload", "br")
+
+
+def test_watch_workflow_fetches_with_the_interpreter_that_has_the_lock():
+    """sudo resolves python3 through secure_path, which is the system
+    interpreter without requirements-lock.txt (2026-12-28: the fetch died on
+    a missing brotli module before it ever made the request)."""
+    workflow = (
+        Path(__file__).resolve().parents[1]
+        / ".github/workflows/rishui-publish-watch.yml"
+    ).read_text()
+    fetch = [
+        line for line in workflow.splitlines() if "rishui_publish.py fetch" in line
+    ]
+    assert fetch, "fetch command not found in the watch workflow"
+    assert all('sudo "$(command -v python3)"' in line for line in fetch), fetch
