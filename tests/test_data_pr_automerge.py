@@ -572,3 +572,27 @@ def test_a_failed_audit_comment_is_recorded_as_stuck():
     assert data_pr_automerge.stuck_skips(skipped, 0, {}) == {
         7: ["audit comment failed: 500"]
     }
+
+
+def test_stuck_skips_waits_while_a_check_is_in_flight():
+    skipped = {
+        7: [
+            "check site-browser (webkit) still in_progress",
+            "check gemini-review = failure",
+        ]
+    }
+    assert data_pr_automerge.stuck_skips(skipped, 0, {7: 600}) == {}
+
+
+def test_stuck_skips_reports_settled_failures():
+    skipped = {7: ["check gemini-review = failure", "check test (3.12) = failure"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0, {7: 5}) == {
+        7: ["check gemini-review = failure", "check test (3.12) = failure"]
+    }
+
+
+def test_stuck_skips_keeps_the_age_rule_for_non_check_waits():
+    skipped = {7: ["no check runs at head"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0, {7: 600}) == {
+        7: ["no check runs at head"]
+    }

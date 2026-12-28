@@ -352,6 +352,17 @@ def wait_reason(reason: str) -> bool:
     )
 
 
+def in_flight(reason: str) -> bool:
+    """True while a check at the head has not finished.
+
+    A running check is live state, not a guess: workflow_run re-evaluates the
+    guard the moment it completes. So a PR that is still building is waiting,
+    however old its head is, even if another check at that head already
+    failed - the failure is looked at again once everything has settled.
+    """
+    return reason.startswith("check ") and " still " in reason
+
+
 def self_resolving(reason: str, waited_minutes: int | None = None) -> bool:
     """True when a later run clears this skip on its own.
 
@@ -373,15 +384,24 @@ def stuck_skips(
     merged: int,
     waited: dict[int, int] | None = None,
 ) -> dict[int, list[str]]:
-    """Skipped PRs that a scheduled run will not clear, when nothing merged."""
+    """Skipped PRs that a scheduled run will not clear, when nothing merged.
+
+    A PR is waiting, not stuck, while any check at its head is still running,
+    and while any other wait reason is still fresh. Failing the sweep during
+    an ordinary CI run would turn every data PR into a red auto-merge run.
+    """
     if merged:
         return {}
     waited = waited or {}
-    return {
-        number: reasons
-        for number, reasons in skipped.items()
-        if any(not self_resolving(reason, waited.get(number)) for reason in reasons)
-    }
+    stuck: dict[int, list[str]] = {}
+    for number, reasons in skipped.items():
+        if any(
+            in_flight(reason) or self_resolving(reason, waited.get(number))
+            for reason in reasons
+        ):
+            continue
+        stuck[number] = reasons
+    return stuck
 
 
 def head_age_minutes(repo: str, sha: str, now: datetime | None = None) -> int | None:
