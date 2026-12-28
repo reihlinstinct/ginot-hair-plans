@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "source": "Jerusalem municipality public permit viewer API (ykpubdata)",
  "batch": {
   "offset": 4600,
@@ -612,7 +612,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1910/1362.05",
@@ -657,7 +657,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 26",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1910/1436.05",
@@ -1121,7 +1121,7 @@
    "address": "הסדנא 1",
    "rehovName": "הסדנא",
    "mispBait": "1",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1910/2091.04",
@@ -1244,7 +1244,7 @@
    "address": "הסדנא 1",
    "rehovName": "הסדנא",
    "mispBait": "1",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1911/0017.04",
@@ -1428,7 +1428,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1946/0603.00",
@@ -4698,7 +4698,7 @@
    "mispBait": "",
    "schunaName": "גבעת הורדים",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1953/0225.00",
@@ -5019,7 +5019,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1953/0605.00",
@@ -5377,7 +5377,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 22 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1953/0744.00",
@@ -5611,7 +5611,7 @@
    "mispBait": "",
    "schunaName": "גבעת הורדים",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1954/0369.00",
@@ -9497,7 +9497,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רחל אמנו קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1957/0407.01",
@@ -9516,7 +9516,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רחל אמנו קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1957/0407.02",
@@ -9535,7 +9535,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רחל אמנו קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1957/0423.00",
@@ -9580,7 +9580,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יד מרדכי קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1957/0482.00",
@@ -14671,7 +14671,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 11 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1961/0146.01",
@@ -14690,7 +14690,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 11 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1961/0146.02",
@@ -14709,7 +14709,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 11 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1961/0146.03",
@@ -14728,7 +14728,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 11 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1961/0174.00",
@@ -17521,7 +17521,7 @@
    "rehovName": "הפלמח",
    "mispBait": "59",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0041.01",
@@ -17543,7 +17543,7 @@
    "rehovName": "הפלמח",
    "mispBait": "59",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0050.00",
@@ -18029,7 +18029,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0226.01",
@@ -18048,7 +18048,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 37 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0226.02",
@@ -18067,7 +18067,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0226.03",
@@ -18086,7 +18086,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0226.04",
@@ -18105,7 +18105,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0227.00",
@@ -18724,7 +18724,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0527.01",
@@ -18743,7 +18743,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0527.02",
@@ -18762,7 +18762,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1963/0540.00",
@@ -22848,7 +22848,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1966/0134.00",
@@ -24644,7 +24644,7 @@
    "rehovName": "הפלמח",
    "mispBait": "71",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1967/0554.01",
@@ -24666,7 +24666,7 @@
    "rehovName": "הפלמח",
    "mispBait": "71",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1967/0554.02",
@@ -24688,7 +24688,7 @@
    "rehovName": "הפלמח",
    "mispBait": "71",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1967/0555.00",
@@ -29045,7 +29045,7 @@
    "rehovName": "הפלמח",
    "mispBait": "63",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1969/0716.01",
@@ -29067,7 +29067,7 @@
    "rehovName": "הפלמח",
    "mispBait": "63",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1969/0716.02",
@@ -29089,7 +29089,7 @@
    "rehovName": "הפלמח",
    "mispBait": "63",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1969/0716.03",
@@ -29111,7 +29111,7 @@
    "rehovName": "הפלמח",
    "mispBait": "63",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1969/0720.00",
@@ -29317,7 +29317,7 @@
    "rehovName": "הפלמח",
    "mispBait": "68",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1969/0856.01",
@@ -29339,7 +29339,7 @@
    "rehovName": "הפלמח",
    "mispBait": "68",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1969/0856.02",
@@ -29361,7 +29361,7 @@
    "rehovName": "הפלמח",
    "mispBait": "68",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1969/0862.00",
@@ -30055,7 +30055,7 @@
    "address": "המעפילים",
    "rehovName": "המעפילים",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1969/1172.00",
@@ -30881,7 +30881,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "38",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1970/0292.01",
@@ -30903,7 +30903,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "38",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1970/0295.00",
@@ -34131,7 +34131,7 @@
    "rehovName": "הפלמח",
    "mispBait": "73",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1971/0588.00",
@@ -36803,7 +36803,7 @@
    "rehovName": "המעפילים",
    "mispBait": "14",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1972/0687.01",
@@ -36825,7 +36825,7 @@
    "rehovName": "המעפילים",
    "mispBait": "14",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1972/0687.02",
@@ -36847,7 +36847,7 @@
    "rehovName": "המעפילים",
    "mispBait": "14",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1972/0687.03",
@@ -36869,7 +36869,7 @@
    "rehovName": "המעפילים",
    "mispBait": "14",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1972/0687.04",
@@ -36891,7 +36891,7 @@
    "rehovName": "המעפילים",
    "mispBait": "14",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1972/0692.00",
@@ -38230,7 +38230,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שייך גראח",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1972/1495.00",
@@ -39966,7 +39966,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1973/0580.01",
@@ -39985,7 +39985,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1973/0581.00",
@@ -41765,7 +41765,7 @@
    "rehovName": "פיכמן",
    "mispBait": "8",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1974/0361.01",
@@ -41787,7 +41787,7 @@
    "rehovName": "פיכמן",
    "mispBait": "8",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1974/0361.02",
@@ -41809,7 +41809,7 @@
    "rehovName": "פיכמן",
    "mispBait": "8",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1974/0361.03",
@@ -41831,7 +41831,7 @@
    "rehovName": "פיכמן",
    "mispBait": "8",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1974/0361.04",
@@ -41853,7 +41853,7 @@
    "rehovName": "פיכמן",
    "mispBait": "8",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1974/0361.05",
@@ -41875,7 +41875,7 @@
    "rehovName": "פיכמן",
    "mispBait": "8",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1974/0361.06",
@@ -41897,7 +41897,7 @@
    "rehovName": "פיכמן",
    "mispBait": "8",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1974/0412.00",
@@ -42781,7 +42781,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1974/0695.00",
@@ -46246,7 +46246,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 22 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1976/0420.01",
@@ -46265,7 +46265,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 22 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1976/0425.00",
@@ -48592,7 +48592,7 @@
    "address": "דוד שמעוני",
    "rehovName": "דוד שמעוני",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1977/0256.01",
@@ -48613,7 +48613,7 @@
    "address": "דוד שמעוני",
    "rehovName": "דוד שמעוני",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1977/0256.02",
@@ -48634,7 +48634,7 @@
    "address": "דוד שמעוני",
    "rehovName": "דוד שמעוני",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1977/0256.03",
@@ -48656,7 +48656,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "20",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1977/0258.00",
@@ -50000,7 +50000,7 @@
    "rehovName": "הפלמח",
    "mispBait": "73",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1977/0550.01",
@@ -50022,7 +50022,7 @@
    "rehovName": "הפלמח",
    "mispBait": "73",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1977/0550.02",
@@ -50044,7 +50044,7 @@
    "rehovName": "הפלמח",
    "mispBait": "73",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1977/0550.03",
@@ -50066,7 +50066,7 @@
    "rehovName": "הפלמח",
    "mispBait": "73",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1977/0555.00",
@@ -51509,7 +51509,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.01",
@@ -51531,7 +51531,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.02",
@@ -51553,7 +51553,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.03",
@@ -51575,7 +51575,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.04",
@@ -51597,7 +51597,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.05",
@@ -51619,7 +51619,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.06",
@@ -51641,7 +51641,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.07",
@@ -51663,7 +51663,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.08",
@@ -51685,7 +51685,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.09",
@@ -51707,7 +51707,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.10",
@@ -51729,7 +51729,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0122.11",
@@ -51751,7 +51751,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0129.00",
@@ -52313,7 +52313,7 @@
    "rehovName": "המעפילים",
    "mispBait": "19",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0356.04",
@@ -52335,7 +52335,7 @@
    "rehovName": "המעפילים",
    "mispBait": "19",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0356.05",
@@ -52357,7 +52357,7 @@
    "rehovName": "המעפילים",
    "mispBait": "19",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0379.00",
@@ -54363,7 +54363,7 @@
    "rehovName": "המעפילים",
    "mispBait": "8",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0737.01",
@@ -54385,7 +54385,7 @@
    "rehovName": "המעפילים",
    "mispBait": "8",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0737.02",
@@ -54407,7 +54407,7 @@
    "rehovName": "המעפילים",
    "mispBait": "8",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0737.03",
@@ -54428,7 +54428,7 @@
    "address": "המעפילים",
    "rehovName": "המעפילים",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1978/0760.00",
@@ -55516,7 +55516,7 @@
    "rehovName": "המעפילים",
    "mispBait": "16",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1979/0167.02",
@@ -55538,7 +55538,7 @@
    "rehovName": "המעפילים",
    "mispBait": "16",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1979/0169.00",
@@ -63223,7 +63223,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מבצע קדש 3 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0082.00",
@@ -63242,7 +63242,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מבצע קדש 3 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0083.00",
@@ -63261,7 +63261,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מבצע קדש 3 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0084.00",
@@ -63866,7 +63866,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 26 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0299.00",
@@ -65161,7 +65161,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "כובשי קטמון 2 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0530.04",
@@ -65425,7 +65425,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "כובשי קטמון 5 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0559.01",
@@ -65444,7 +65444,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "כובשי קטמון 2 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0572.00",
@@ -65874,7 +65874,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 30 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0696.01",
@@ -65893,7 +65893,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 30 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0696.02",
@@ -65912,7 +65912,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 30 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0696.03",
@@ -65931,7 +65931,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 41 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/0712.00",
@@ -66805,7 +66805,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 12 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/1047.01",
@@ -66824,7 +66824,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 12 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/1047.02",
@@ -66843,7 +66843,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-11-24",
    "address": "קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1981/1048.00",
@@ -67642,7 +67642,7 @@
    "rehovName": "הפלמח",
    "mispBait": "71",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1982/0148.00",
@@ -73371,7 +73371,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0051.01",
@@ -73390,7 +73390,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0051.02",
@@ -73409,7 +73409,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0071.00",
@@ -76376,7 +76376,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.01",
@@ -76395,7 +76395,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.02",
@@ -76414,7 +76414,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.03",
@@ -76433,7 +76433,7 @@
    "publication_start": "",
    "publication_end_planned": "1996-01-04",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.04",
@@ -76452,7 +76452,7 @@
    "publication_start": "",
    "publication_end_planned": "1996-08-15",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.05",
@@ -76471,7 +76471,7 @@
    "publication_start": "",
    "publication_end_planned": "1997-01-15",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.06",
@@ -76490,7 +76490,7 @@
    "publication_start": "",
    "publication_end_planned": "1997-03-02",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.07",
@@ -76509,7 +76509,7 @@
    "publication_start": "",
    "publication_end_planned": "1997-10-30",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.08",
@@ -76528,7 +76528,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.09",
@@ -76547,7 +76547,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0606.10",
@@ -76566,7 +76566,7 @@
    "publication_start": "2022-02-14",
    "publication_end_planned": "2022-02-21",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1984/0609.00",
@@ -78107,7 +78107,7 @@
    "rehovName": "יצחק קצנלסון",
    "mispBait": "1",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1985/0032.01",
@@ -78129,7 +78129,7 @@
    "rehovName": "יצחק קצנלסון",
    "mispBait": "1",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1985/0032.02",
@@ -78151,7 +78151,7 @@
    "rehovName": "יצחק קצנלסון",
    "mispBait": "1",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1985/0049.00",
@@ -87024,7 +87024,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.01",
@@ -87046,7 +87046,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.02",
@@ -87068,7 +87068,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.03",
@@ -87090,7 +87090,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.04",
@@ -87112,7 +87112,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.05",
@@ -87134,7 +87134,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.06",
@@ -87156,7 +87156,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.07",
@@ -87178,7 +87178,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.08",
@@ -87200,7 +87200,7 @@
    "mispBait": "",
    "schunaName": "תלפיות תעשיה",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.09",
@@ -87222,7 +87222,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0362.10",
@@ -87244,7 +87244,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0372.06",
@@ -87912,7 +87912,7 @@
    "address": "יד חרוצים",
    "rehovName": "יד חרוצים",
    "schunaName": "תלפיות",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1987/0536.00",
@@ -104266,7 +104266,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "38",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1990/0145.01",
@@ -104288,7 +104288,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "38",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1990/0145.02",
@@ -104309,7 +104309,7 @@
    "address": "דוד שמעוני 38",
    "rehovName": "דוד שמעוני",
    "mispBait": "38",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1990/0145.03",
@@ -104331,7 +104331,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "38",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1990/0145.04",
@@ -104353,7 +104353,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "38",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1990/0146.00",
@@ -111800,7 +111800,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 24 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1990/1155.00",
@@ -112133,7 +112133,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 24 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0058.00",
@@ -115635,7 +115635,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0567.01",
@@ -115657,7 +115657,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0567.03",
@@ -115679,7 +115679,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0567.04",
@@ -115701,7 +115701,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0567.05",
@@ -115723,7 +115723,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0567.06",
@@ -115745,7 +115745,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0567.07",
@@ -115767,7 +115767,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0567.08",
@@ -115789,7 +115789,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0567.09",
@@ -115811,7 +115811,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0567.10",
@@ -115833,7 +115833,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0581.00",
@@ -116110,7 +116110,7 @@
    "rehovName": "שד ש\"י עגנון",
    "mispBait": "10",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0585.01",
@@ -116132,7 +116132,7 @@
    "rehovName": "שד ש\"י עגנון",
    "mispBait": "10",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/0587.00",
@@ -118334,7 +118334,7 @@
    "address": "ישראל אהרוני",
    "rehovName": "ישראל אהרוני",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/1020.01",
@@ -118355,7 +118355,7 @@
    "address": "ישראל אהרוני",
    "rehovName": "ישראל אהרוני",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/1020.02",
@@ -118376,7 +118376,7 @@
    "address": "ישראל אהרוני",
    "rehovName": "ישראל אהרוני",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/1020.03",
@@ -118398,7 +118398,7 @@
    "rehovName": "ישראל אהרוני",
    "mispBait": "14",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/1020.04",
@@ -118420,7 +118420,7 @@
    "rehovName": "ישראל אהרוני",
    "mispBait": "14",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1991/1044.00",
@@ -128496,7 +128496,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1995/0490.00",
@@ -129285,7 +129285,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 29 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1995/0651.00",
@@ -129346,7 +129346,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "59",
    "schunaName": "גבעת הפורצים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1995/0696.00",
@@ -130758,7 +130758,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רחל אמנו 46 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1995/0971.00",
@@ -130796,7 +130796,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הגדנע 14 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1995/0990.01",
@@ -130815,7 +130815,7 @@
    "publication_start": "",
    "publication_end_planned": "1998-06-16",
    "address": "הגדנע 14 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1995/0990.02",
@@ -130834,7 +130834,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "השיירות 1 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1995/0990.03",
@@ -130853,7 +130853,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "השיירות 1 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1995/0990.04",
@@ -130872,7 +130872,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "השיירות 11 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1995/1001.00",
@@ -131405,7 +131405,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רחל אמנו 46 מושבה גרמנית",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1996/0127.00",
@@ -131427,7 +131427,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "55",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1996/0155.00",
@@ -134683,7 +134683,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "58",
    "schunaName": "סן סימון",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1996/1066.00",
@@ -134832,7 +134832,7 @@
    "publication_start": "",
    "publication_end_planned": "1997-02-27",
    "address": "הפורצים 28 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1996/1072.01",
@@ -137127,7 +137127,7 @@
    "rehovName": "התעשיה",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1997/0739.00",
@@ -142692,7 +142692,7 @@
    "publication_start": "",
    "publication_end_planned": "2000-01-02",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1999/0858.01",
@@ -142711,7 +142711,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1999/0858.02",
@@ -142730,7 +142730,7 @@
    "publication_start": "",
    "publication_end_planned": "2007-09-06",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1999/0858.03",
@@ -142749,7 +142749,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1999/0858.04",
@@ -142768,7 +142768,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1999/0858.05",
@@ -142787,7 +142787,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1999/0858.06",
@@ -142806,13 +142806,13 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1999/0858.07",
-   "mahut": "תוספת מרפסות זיז",
+   "mahut": "תוספת מרפסת זיז",
    "sugbakasha": "",
-   "status": "נדונה בועדת ערר",
+   "status": "הוכנה טיוטת היתר בניה",
    "status_date": "",
    "gush": 30007,
    "helka": 27,
@@ -142825,7 +142825,7 @@
    "publication_start": "2023-01-15",
    "publication_end_planned": "2023-02-16",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "1999/0867.00",
@@ -143563,7 +143563,7 @@
    "publication_start": "",
    "publication_end_planned": "2000-08-22",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2000/0459.01",
@@ -143582,7 +143582,7 @@
    "publication_start": "",
    "publication_end_planned": "2000-07-13",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2000/0459.02",
@@ -143601,7 +143601,7 @@
    "publication_start": "",
    "publication_end_planned": "2001-06-13",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2000/0459.03",
@@ -143620,7 +143620,7 @@
    "publication_start": "",
    "publication_end_planned": "2003-06-30",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2000/0459.04",
@@ -143639,7 +143639,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-04-09",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2000/0459.05",
@@ -143658,7 +143658,7 @@
    "publication_start": "2021-12-13",
    "publication_end_planned": "2021-12-13",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2000/0495.00",
@@ -147379,7 +147379,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2001/0529.00",
@@ -150505,7 +150505,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 13 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2003/0347.00",
@@ -150595,7 +150595,7 @@
    "publication_start": "",
    "publication_end_planned": "2004-03-28",
    "address": "הלה 13 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2003/0392.00",
@@ -152798,7 +152798,7 @@
    "publication_start": "",
    "publication_end_planned": "2004-07-08",
    "address": "הפלמח 37 גבעת הפורצים",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2004/0313.01",
@@ -152817,7 +152817,7 @@
    "publication_start": "2025-12-10",
    "publication_end_planned": "",
    "address": "הפלמח 37 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2004/0316.00",
@@ -154532,7 +154532,7 @@
    "rehovName": "דרך בית לחם",
    "mispBait": "7",
    "schunaName": "טלביה/המוגרבים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2005/0032.04",
@@ -154554,7 +154554,7 @@
    "rehovName": "דרך בית לחם",
    "mispBait": "7",
    "schunaName": "טלביה/המוגרבים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2005/0032.06",
@@ -154576,7 +154576,7 @@
    "rehovName": "דרך בית לחם",
    "mispBait": "7",
    "schunaName": "טלביה/המוגרבים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2005/0043.00",
@@ -155064,7 +155064,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2005/0352.01",
@@ -155086,7 +155086,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2005/0352.02",
@@ -155108,7 +155108,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2005/0352.03",
@@ -155130,7 +155130,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2005/0378.00",
@@ -155409,7 +155409,7 @@
    "rehovName": "המעפילים",
    "mispBait": "14",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2005/0431.00",
@@ -157522,7 +157522,7 @@
    "rehovName": "מעשה חושב",
    "mispBait": "5",
    "schunaName": "תלפיות",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2006/0007.00",
@@ -158837,7 +158837,7 @@
    "rehovName": "הפלמח",
    "mispBait": "68",
    "schunaName": "גוננים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2006/0534.00",
@@ -164338,7 +164338,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מחלקי המים 16 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2009/0185.01",
@@ -164357,7 +164357,7 @@
    "publication_start": "",
    "publication_end_planned": "2015-05-21",
    "address": "מחלקי המים 16 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2009/0185.02",
@@ -164376,7 +164376,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מחלקי המים 16 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2009/0198.00",
@@ -165666,7 +165666,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "19",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2009/0767.00",
@@ -166382,7 +166382,7 @@
    "address": "הסדנא 1",
    "rehovName": "הסדנא",
    "mispBait": "1",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2010/0068.01",
@@ -166404,7 +166404,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2010/0068.02",
@@ -166426,7 +166426,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2010/0070.00",
@@ -166969,7 +166969,7 @@
    "address": "הסדנא 1",
    "rehovName": "הסדנא",
    "mispBait": "1",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2010/0306.01",
@@ -166990,7 +166990,7 @@
    "address": "הסדנא 1",
    "rehovName": "הסדנא",
    "mispBait": "1",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2010/0334.00",
@@ -169325,7 +169325,7 @@
    "mispBait": "1",
    "schunaName": "",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0111.00",
@@ -169422,7 +169422,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "58",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0143.01",
@@ -169444,7 +169444,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "58",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0143.02",
@@ -169466,7 +169466,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "58",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0143.03",
@@ -169488,7 +169488,7 @@
    "mispBait": "",
    "schunaName": "גבעת הורדים",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0143.04",
@@ -169510,7 +169510,7 @@
    "mispBait": "",
    "schunaName": "גבעת הורדים",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0143.05",
@@ -169532,7 +169532,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "58",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0147.00",
@@ -169789,7 +169789,7 @@
    "rehovName": "דרך בית לחם",
    "mispBait": "999",
    "schunaName": "טלביה/המוגרבים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0246.00",
@@ -169862,7 +169862,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0280.01",
@@ -169884,7 +169884,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0280.02",
@@ -169906,7 +169906,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0281.01",
@@ -170445,7 +170445,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0457.01",
@@ -170464,7 +170464,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-09-24",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0457.02",
@@ -170483,7 +170483,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0470.00",
@@ -170700,7 +170700,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0565.00",
@@ -171385,7 +171385,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "77",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2011/0772.00",
@@ -173027,7 +173027,7 @@
    "rehovName": "יד חרוצים",
    "mispBait": "9",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2012/0200.00",
@@ -173431,7 +173431,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2012/0355.00",
@@ -174536,7 +174536,7 @@
    "rehovName": "מבוא העולה",
    "mispBait": "2",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2012/0809.00",
@@ -175631,7 +175631,7 @@
    "publication_start": "",
    "publication_end_planned": "2013-08-28",
    "address": "הפורצים 24 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2013/0262.01",
@@ -175650,7 +175650,7 @@
    "publication_start": "2018-11-05",
    "publication_end_planned": "2018-11-20",
    "address": "הפורצים 24 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2013/0278.00",
@@ -176081,7 +176081,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מרכז העיר",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2013/0459.00",
@@ -176473,7 +176473,7 @@
    "rehovName": "פיכמן",
    "mispBait": "8",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2013/0555.01",
@@ -176495,7 +176495,7 @@
    "rehovName": "פיכמן",
    "mispBait": "8",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2013/0559.00",
@@ -177502,7 +177502,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "79",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2013/0945.01",
@@ -177524,7 +177524,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "79",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2013/0945.02",
@@ -177546,7 +177546,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "79",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2013/0982.00",
@@ -177629,7 +177629,7 @@
    "rehovName": "הפלמח",
    "mispBait": "63",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2013/1007.00",
@@ -181190,7 +181190,7 @@
    "rehovName": "הסדנא",
    "mispBait": "1",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2015/0305.00",
@@ -183188,7 +183188,7 @@
    "mispBait": "",
    "schunaName": "גבעת הורדים",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/0121.01",
@@ -183210,7 +183210,7 @@
    "mispBait": "",
    "schunaName": "גבעת הורדים",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/0133.00",
@@ -183353,7 +183353,7 @@
    "rehovName": "מבוא העולה",
    "mispBait": "2",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/0212.00",
@@ -184547,7 +184547,7 @@
    "mispBait": "",
    "schunaName": "גבעת הורדים",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/0704.00",
@@ -184999,7 +184999,7 @@
    "mispBait": "",
    "schunaName": "קטמון הישנה",
    "address": "",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/0908.00",
@@ -185484,7 +185484,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "77",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1105.01",
@@ -185506,7 +185506,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "77",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1105.02",
@@ -185528,7 +185528,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "77",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1105.03",
@@ -185550,7 +185550,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "77",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1106.00",
@@ -185572,7 +185572,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "81",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1106.01",
@@ -185594,7 +185594,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "81",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1107.00",
@@ -185616,7 +185616,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "79",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1107.01",
@@ -185638,7 +185638,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "79",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1107.02",
@@ -185660,7 +185660,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "79",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1107.03",
@@ -185682,7 +185682,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "79",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1110.00",
@@ -185991,7 +185991,7 @@
    "address": "ש. טשרניחובסקי",
    "rehovName": "ש. טשרניחובסקי",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2016/1260.00",
@@ -186532,7 +186532,7 @@
    "rehovName": "המעפילים",
    "mispBait": "19",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2017/0158.00",
@@ -186663,7 +186663,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "החי\"מ 10 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2017/0177.01",
@@ -186682,7 +186682,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "השיירות 23 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2017/0191.00",
@@ -186737,7 +186737,7 @@
    "publication_start": "2017-06-22",
    "publication_end_planned": "2017-07-11",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2017/0205.00",
@@ -186955,7 +186955,7 @@
    "rehovName": "מבוא העולה",
    "mispBait": "10",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2017/0277.00",
@@ -189562,13 +189562,13 @@
    "rehovName": "המעפילים",
    "mispBait": "17",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2018/0428.01",
    "mahut": "ריצוף גינה והוספת מרפסת זיז",
    "sugbakasha": "",
-   "status": "תחילת פרסום הבקשה להקלה",
+   "status": "נפתח תיק רישוי",
    "status_date": "",
    "gush": 30185,
    "helka": 181,
@@ -189579,12 +189579,12 @@
     ]
    ],
    "publication_start": "2026-11-09",
-   "publication_end_planned": "2026-12-16",
+   "publication_end_planned": "",
    "address": "המעפילים 17",
    "rehovName": "המעפילים",
    "mispBait": "17",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2018/0463.00",
@@ -190015,7 +190015,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "החי\"ש 11 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2018/0717.01",
@@ -190034,7 +190034,7 @@
    "publication_start": "2019-03-26",
    "publication_end_planned": "2019-04-09",
    "address": "החי\"ש 11 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2018/0738.00",
@@ -190056,7 +190056,7 @@
    "rehovName": "מבוא העולה",
    "mispBait": "2",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2018/0752.00",
@@ -190345,7 +190345,7 @@
    "publication_start": "2023-06-18",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2019/0084.01",
@@ -190364,7 +190364,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2019/0086.00",
@@ -190761,7 +190761,7 @@
    "rehovName": "הפלמח",
    "mispBait": "58",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2019/0438.01",
@@ -190783,7 +190783,7 @@
    "rehovName": "הפלמח",
    "mispBait": "58",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2019/0438.02",
@@ -190805,7 +190805,7 @@
    "rehovName": "הפלמח",
    "mispBait": "58",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2019/0451.00",
@@ -191396,7 +191396,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2020/0140.00",
@@ -193040,7 +193040,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "75",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2021/0064.00",
@@ -193355,12 +193355,12 @@
    "helka": 7,
    "parcels_observed": [
     [
-     30140,
-     7
-    ],
-    [
      30187,
      17
+    ],
+    [
+     30140,
+     7
     ]
    ],
    "publication_start": "",
@@ -193368,7 +193368,7 @@
    "address": "התנופה",
    "rehovName": "התנופה",
    "schunaName": "תלפיות",
-   "details_checked_on": "2026-11-26"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2021/0209.00",
@@ -194263,7 +194263,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "בצלאל בזק",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2022/0115.00",
@@ -194773,7 +194773,7 @@
    "rehovName": "ישראל אהרוני",
    "mispBait": "4",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2022/0361.00",
@@ -195317,7 +195317,7 @@
    "rehovName": "מעשה חושב",
    "mispBait": "7",
    "schunaName": "תלפיות",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2023/0051.00",
@@ -195641,6 +195641,10 @@
    "helka": 7,
    "parcels_observed": [
     [
+     30197,
+     68
+    ],
+    [
      30004,
      90
     ],
@@ -195667,16 +195671,12 @@
     [
      30008,
      7
-    ],
-    [
-     30197,
-     68
     ]
    ],
    "publication_start": "",
    "publication_end_planned": "",
    "address": "עמק רפאים 0 מושבה גרמנית",
-   "details_checked_on": "2026-12-02"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2023/0267.00",
@@ -195937,11 +195937,11 @@
    "parcels_observed": [
     [
      30197,
-     161
+     68
     ],
     [
      30197,
-     68
+     161
     ],
     [
      30197,
@@ -195954,7 +195954,7 @@
    "mispBait": "",
    "schunaName": "גאולים - בקעה",
    "address": "",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2023/0369.00",
@@ -196492,7 +196492,7 @@
    "publication_start": "2024-01-09",
    "publication_end_planned": "",
    "address": "המשורינים 5 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2023/0587.00",
@@ -196540,7 +196540,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "48",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2023/0606.00",
@@ -196680,7 +196680,7 @@
    "rehovName": "הפלמח",
    "mispBait": "71",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2024/0060.00",
@@ -196846,7 +196846,7 @@
    "rehovName": "הרב הרצוג",
    "mispBait": "83",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2024/0152.00",
@@ -197736,7 +197736,7 @@
    "rehovName": "הטייסים",
    "mispBait": "41",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2024/0509.00",
@@ -198139,7 +198139,7 @@
    "tik_num": "2025/0005.00",
    "mahut": "במסגרת התחדשות עירונית - לפינוי בינוי מבוקשת הריסת 2 מבנים קיימים ובניית 2 מבני מגורים בני 106 יח\"ד,",
    "sugbakasha": "",
-   "status": "נדונה ברשות הרישוי",
+   "status": "הוכנה טיוטת היתר בניה",
    "status_date": "",
    "gush": 30185,
    "helka": 210,
@@ -198155,7 +198155,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "51",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2025/0037.00",
@@ -198329,7 +198329,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "37",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2025/0111.00",
@@ -198564,7 +198564,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "דוד המלך 1",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2025/0159.00",
@@ -199615,7 +199615,7 @@
    "rehovName": "הסדנא",
    "mispBait": "2",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0060.01",
@@ -199637,7 +199637,7 @@
    "rehovName": "הסדנא",
    "mispBait": "2",
    "schunaName": "תלפיות תעשיה",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0069.00",
@@ -199761,7 +199761,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רחל אמנו 46-48 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0119.00",
@@ -199946,7 +199946,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "52,54",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0189.01",
@@ -199968,7 +199968,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "52,54",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0190.00",
@@ -200009,7 +200009,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "55",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0202.01",
@@ -200031,7 +200031,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "55",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-11-24"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0208.00",
@@ -200177,7 +200177,7 @@
    "publication_start": "2026-06-10",
    "publication_end_planned": "",
    "address": "הלה 13 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0259.00",
@@ -200606,7 +200606,7 @@
    "publication_start": "2026-10-18",
    "publication_end_planned": "",
    "address": "הפלמח 41 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0449.00",
@@ -200644,7 +200644,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מבצע קדש 3 קטמון הישנה",
-   "details_checked_on": "2026-11-25"
+   "details_checked_on": "2026-12-28"
   },
   {
    "tik_num": "2026/0452.00",
