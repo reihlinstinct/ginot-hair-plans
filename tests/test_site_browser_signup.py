@@ -5,8 +5,10 @@ route, so no mail is sent and no network is used.
 """
 
 import pytest
-from playwright.sync_api import Error as PlaywrightError
 from test_site_browser import TODAY  # noqa: F401  (fixtures need the module)
+
+sync_api = pytest.importorskip("playwright.sync_api")
+PlaywrightError = sync_api.Error
 
 
 def _wait_for_document_lang(page, lang, attempts=60):
@@ -25,6 +27,7 @@ def _wait_for_document_lang(page, lang, attempts=60):
             pass
         page.wait_for_timeout(100)
     raise AssertionError(f"document did not commit with lang={lang}")
+
 
 pytest_plugins = ["test_site_browser"]
 
