@@ -5,9 +5,8 @@ route, so no mail is sent and no network is used.
 """
 
 import pytest
-from test_site_browser import TODAY  # noqa: F401  (fixtures need the module)
-
 from playwright.sync_api import Error as PlaywrightError
+from test_site_browser import TODAY  # noqa: F401  (fixtures need the module)
 
 
 def _wait_for_document_lang(page, lang, attempts=60):
