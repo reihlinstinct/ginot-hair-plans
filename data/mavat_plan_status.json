@@ -1,7 +1,21 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-28",
  "source": "Mavat SV4 plan pages via headless Chromium through the owner VPN",
- "changed_since_previous": [],
+ "changed_since_previous": [
+  {
+   "plan": "101-1095330",
+   "reasons": [
+    "טקסט העמוד השתנה",
+    "התנגדויות: 0 -> 12"
+   ]
+  },
+  {
+   "plan": "101-1386671",
+   "reasons": [
+    "סטטוסי פרסום: +1/-0"
+   ]
+  }
+ ],
  "plans": {
   "101-0775940": {
    "deadline_text": "",
@@ -52,8 +66,8 @@
   "101-1095330": {
    "deadline_text": "",
    "station_text": "הפקדה להתנגדויות/השגות",
-   "fingerprint": "627b035cc51d01d4",
-   "page_chars": 1297,
+   "fingerprint": "780aa730af7d3d18",
+   "page_chars": 1327,
    "api": {
     "docs": [
      "rsPlanDocsAdd|1001133529713|תכתובות|04/09/2025|החלטה בבקשה להארכה",
@@ -171,8 +185,8 @@
      "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+8,916|DETAILED_PLAN=|ID=1001921951|IMPLEMENTATION=8,916|LAST_UPDATE=06/10/2026 13:15|LAST_UPDATER=aminadavha|QUANTITY_CODE=206|QUANTITY_DESC=* פרוגרמה - בתי ספר (מ\"ר)|REMARK=|ROW_NUM=2|UNIT_DESC=מ\"ר",
      "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+800|DETAILED_PLAN=|ID=1001921961|IMPLEMENTATION=800|LAST_UPDATE=06/10/2026 13:15|LAST_UPDATER=aminadavha|QUANTITY_CODE=211|QUANTITY_DESC=* פרוגרמה - בתי כנסת (מ\"ר)|REMARK=|ROW_NUM=1|UNIT_DESC=מ\"ר"
     ],
-    "oppositions_count": 0,
-    "fingerprint": "5360cfd87924603f"
+    "oppositions_count": 12,
+    "fingerprint": "b1056eaf4edd7ae8"
    },
    "mp_id": "1005228636"
   },
@@ -360,6 +374,7 @@
     ],
     "internet": [
      "בדיקת תנאי סף-קיום תנאי סף|31/08/2025|",
+     "הוגשו התנגדויות|15/12/2026|",
      "החלטה בדיון בהפקדה|30/11/2025|",
      "טיפול בתנאים להפקדה-התנאים מולאו|04/10/2026|",
      "עיון שר האוצר-התכנית לא טעונה אישור השר|31/10/2026|",
@@ -376,7 +391,7 @@
      "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+95|DETAILED_PLAN=|ID=1001919107|IMPLEMENTATION=95|LAST_UPDATE=24/09/2026 13:55|LAST_UPDATER=jgshiraam|QUANTITY_CODE=75|QUANTITY_DESC=מסחר (מ\"ר)|REMARK=|ROW_NUM=4|UNIT_DESC=מ\"ר"
     ],
     "oppositions_count": 8,
-    "fingerprint": "e035b10054058039"
+    "fingerprint": "78659f8131f4f0ac"
    },
    "mp_id": "1005412538"
   },
@@ -1493,6 +1508,91 @@
     "fingerprint": "3a06d67ca7be5e6d"
    },
    "mp_id": "1005536258"
+  },
+  "101-1297548": {
+   "deadline_text": "",
+   "station_text": "הפקדה להתנגדויות/השגות",
+   "fingerprint": "b9bdb4adb8afb60e",
+   "page_chars": 1296,
+   "api": {
+    "docs": [
+     "rsPlanDocsAdd|1001137425033|גבול התכנית תלת מימד (KML)|25/01/2025|",
+     "rsPlanDocsAdd|1001137425037|ניהול מי נגר|01/02/2026|נספח מס' 4ב: נגר-גרפי",
+     "rsPlanDocsAdd|1001137425039|בינוי ופיתוח|28/06/2026|נספח מס' 2: בינוי ופיתוח",
+     "rsPlanDocsAdd|1001137425043|קו כחול|04/12/2025|",
+     "rsPlanDocsAdd|1001137425045|דרכים תנועה וחניה|17/11/2026|נספח מס' 3: דרכים תנועה וחניה",
+     "rsPlanDocsAdd|1001137425047|תאי שטח|04/12/2025|",
+     "rsPlanDocsAdd|1001137425049|ישויות פוליגונליות, קוויות ונקודתיות|11/08/2026|",
+     "rsPlanDocsAdd|1001137425055|מצב מאושר|12/01/2026|נספח מס' 1: מצב מאושר",
+     "rsPlanDocsAdd|1001137425059|ניהול מי נגר|01/08/2025|נספח מס' 4: נגר",
+     "rsPlanDocsAdd|77000005196262|נספח סביבה|26/08/2025|נספח מס' 5 -  נספח סביבה",
+     "rsPlanDocsAdd|77000005196272|זכויות והוראות בניה XLS|10/12/2026|זכויות והוראות בניה XLS",
+     "rsPlanDocsAdd|77001137425071|קבצי התכנית (SHP)|09/12/2026|",
+     "rsPlanDocsAdd|77001137425075|דוח תאי שטח לתכנית (XLS)|09/12/2026|",
+     "rsPlanDocsAdd|77001137425081|גבול התכנית(KML)\n לצפיה ב google earth|09/12/2026|",
+     "rsPlanDocsGen|1001137425033|גבול התכנית תלת מימד (KML)|25/01/2025|",
+     "rsPlanDocsGen|1001137425035|שמירה על עצים בוגרים|22/08/2026|",
+     "rsPlanDocsGen|1001137425037|ניהול מי נגר|01/02/2026|נספח מס' 4ב: נגר-גרפי",
+     "rsPlanDocsGen|1001137425039|בינוי ופיתוח|28/06/2026|נספח מס' 2: בינוי ופיתוח",
+     "rsPlanDocsGen|1001137425041|שמירה על עצים בוגרים|29/09/2026|",
+     "rsPlanDocsGen|1001137425043|קו כחול|04/12/2025|",
+     "rsPlanDocsGen|1001137425045|דרכים תנועה וחניה|17/11/2026|נספח מס' 3: דרכים תנועה וחניה",
+     "rsPlanDocsGen|1001137425047|תאי שטח|04/12/2025|",
+     "rsPlanDocsGen|1001137425049|ישויות פוליגונליות, קוויות ונקודתיות|11/08/2026|",
+     "rsPlanDocsGen|1001137425053|שמירה על עצים בוגרים|09/08/2026|",
+     "rsPlanDocsGen|1001137425055|מצב מאושר|12/01/2026|נספח מס' 1: מצב מאושר",
+     "rsPlanDocsGen|1001137425059|ניהול מי נגר|01/08/2025|נספח מס' 4: נגר",
+     "rsPlanDocsGen|1001137480651|נוסח פרסום|14/12/2026|פרסום נוסח ההפקדה על גבי שלט/ים בתחום התכנית",
+     "rsPlanDocsGen|1001137480655|PDF נוסח פרסום|14/12/2026|פרסום נוסח ההפקדה על גבי שלט/ים בתחום התכנית",
+     "rsPlanDocsGen|1001137480717|נוסח פרסום|14/12/2026|נוסח הודעה על הפקדת תכנית / בקשה",
+     "rsPlanDocsGen|1001137480739|PDF נוסח פרסום|14/12/2026|נוסח הודעה על הפקדת תכנית / בקשה",
+     "rsPlanDocsGen|77000005196262|נספח סביבה|26/08/2025|נספח מס' 5 -  נספח סביבה",
+     "rsPlanDocsGen|77000005196272|זכויות והוראות בניה XLS|10/12/2026|זכויות והוראות בניה XLS",
+     "rsPlanDocsGen|77001137425071|קבצי התכנית (SHP)|09/12/2026|",
+     "rsPlanDocsGen|77001137425075|דוח תאי שטח לתכנית (XLS)|09/12/2026|",
+     "rsPlanDocsGen|77001137425079|תוצאות חיתוך מול תמ\"א (DXF)|09/12/2026|",
+     "rsPlanDocsGen|77001137425081|גבול התכנית(KML)\n לצפיה ב google earth|09/12/2026|",
+     "rsPlanDocsGen|77001137426395|הוראות התכנית|09/12/2026|",
+     "rsPlanDocsGen|77001137452311|תשריט מצב מוצע|09/12/2026|תשריט מצב מוצע",
+     "rsPlanDocs|1001137425035|שמירה על עצים בוגרים|22/08/2026|",
+     "rsPlanDocs|1001137425041|שמירה על עצים בוגרים|29/09/2026|",
+     "rsPlanDocs|1001137425053|שמירה על עצים בוגרים|09/08/2026|",
+     "rsPlanDocs|77001137426395|הוראות התכנית|09/12/2026|",
+     "rsPlanDocs|77001137452311|תשריט מצב מוצע|09/12/2026|תשריט מצב מוצע",
+     "rsPubDocs||נוסח הודעה על הפקדת תכנית / בקשה|20261214|",
+     "rsPubDocs||פרסום נוסח ההפקדה על גבי שלט/ים בתחום התכנית|20261214|"
+    ],
+    "decisions": [
+     "2025010|18/05/2025|ועדה מחוזית לתכנון ולבניה מחוז ירושלים - ועדת משנה נקודתית|ועדה מחוזית לתכנון ולבניה מחוז ירושלים|ועדת משנה נקודתית",
+     "2025012|15/06/2025|ועדה מחוזית לתכנון ולבניה מחוז ירושלים - ועדת משנה נקודתית|ועדה מחוזית לתכנון ולבניה מחוז ירושלים|ועדת משנה נקודתית",
+     "2025013|29/06/2025|ועדה מחוזית לתכנון ולבניה מחוז ירושלים - ועדת משנה נקודתית|ועדה מחוזית לתכנון ולבניה מחוז ירושלים|ועדת משנה נקודתית"
+    ],
+    "internet": [
+     "בדיקת תנאי סף-קיום תנאי סף|05/03/2025|",
+     "החלטה בדיון בהפקדה|29/06/2025|",
+     "טיפול בתנאים להפקדה-התנאים מולאו|14/12/2026|",
+     "פרסום להפקדה בעיתונים|18/12/2026|תאריך פרסום בעיתון: 17/12/2026. עיתון: מעריב הבוקר. תאריך פרסום בעיתון: 18/12/2026. עיתון: מעריב. תאריך פרסום בעיתון: 18/12/2026. עיתון: אל-סינארה.",
+     "פרסום להפקדה ברשומות|20/12/2026|תאריך פרסום: 20/12/2026. מס' ילקוט פרסומים: 15234. עמוד: 2997. שנה עברית: התשפז . ",
+     "פרסום נוסח ההפקדה על גבי שלט בתחום התכנית|14/12/2026|",
+     "פרסום נוסח הודעה בדבר הפקדת תכנית באתר אינטרנט|14/12/2026|",
+     "קבלת תכנית|23/01/2025|"
+    ],
+    "quantities": [
+     "AUTHORISED_QUANTITY=+24|AUTHORISED_QUANTITY_ADD=|DETAILED_PLAN=|ID=1001983939|IMPLEMENTATION=24|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=205|QUANTITY_DESC=* פרוגרמה - בתי ספר (מ. כיתות)|REMARK=|ROW_NUM=3|UNIT_DESC=מספר כיתות",
+     "AUTHORISED_QUANTITY=+5,528|AUTHORISED_QUANTITY_ADD=+6,822|DETAILED_PLAN=|ID=1001983941|IMPLEMENTATION=12,350|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=206|QUANTITY_DESC=* פרוגרמה - בתי ספר (מ\"ר)|REMARK=השטח היחסי עבור בית הספר|ROW_NUM=2|UNIT_DESC=מ\"ר",
+     "AUTHORISED_QUANTITY=+6,308|AUTHORISED_QUANTITY_ADD=+7,092|DETAILED_PLAN=|ID=1001983937|IMPLEMENTATION=13,400|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=80|QUANTITY_DESC=מבני ציבור (מ\"ר)|REMARK=לפי 100% זכויות מכח תכנית מתאר 62|ROW_NUM=9|UNIT_DESC=מ\"ר",
+     "AUTHORISED_QUANTITY=+6|AUTHORISED_QUANTITY_ADD=+2|DETAILED_PLAN=|ID=1001983943|IMPLEMENTATION=8|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=207|QUANTITY_DESC=* פרוגרמה - גני ילדים (מ. כיתות)|REMARK=|ROW_NUM=5|UNIT_DESC=מספר כיתות",
+     "AUTHORISED_QUANTITY=+780|AUTHORISED_QUANTITY_ADD=+260|DETAILED_PLAN=|ID=1001983945|IMPLEMENTATION=1,040|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=208|QUANTITY_DESC=* פרוגרמה - גני ילדים (מ\"ר)|REMARK=|ROW_NUM=4|UNIT_DESC=מ\"ר",
+     "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+250|DETAILED_PLAN=|ID=1001983935|IMPLEMENTATION=250|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=75|QUANTITY_DESC=מסחר (מ\"ר)|REMARK=|ROW_NUM=10|UNIT_DESC=מ\"ר",
+     "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+250|DETAILED_PLAN=|ID=1001983953|IMPLEMENTATION=250|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=212|QUANTITY_DESC=* פרוגרמה - רווחה ובריאות (מ\"ר)|REMARK=|ROW_NUM=8|UNIT_DESC=מ\"ר",
+     "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+350|DETAILED_PLAN=|ID=1001983951|IMPLEMENTATION=350|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=211|QUANTITY_DESC=* פרוגרמה - בתי כנסת (מ\"ר)|REMARK=|ROW_NUM=1|UNIT_DESC=מ\"ר",
+     "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+3|DETAILED_PLAN=|ID=1001983947|IMPLEMENTATION=3|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=209|QUANTITY_DESC=* פרוגרמה - מעונות יום (מ. כיתות)|REMARK=|ROW_NUM=7|UNIT_DESC=מספר כיתות",
+     "AUTHORISED_QUANTITY=|AUTHORISED_QUANTITY_ADD=+440|DETAILED_PLAN=|ID=1001983949|IMPLEMENTATION=440|LAST_UPDATE=13/12/2026 10:59|LAST_UPDATER=shamiram|QUANTITY_CODE=210|QUANTITY_DESC=* פרוגרמה - מעונות יום (מ\"ר)|REMARK=|ROW_NUM=6|UNIT_DESC=מ\"ר"
+    ],
+    "oppositions_count": 0,
+    "fingerprint": "930c4cdd7a2ae5a5"
+   },
+   "mp_id": "1005356704"
   }
  }
 }
