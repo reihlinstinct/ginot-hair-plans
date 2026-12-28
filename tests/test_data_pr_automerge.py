@@ -532,6 +532,12 @@ def test_a_wait_past_one_cycle_is_no_longer_self_resolving():
         "no check runs at head", data_pr_automerge.WAIT_CYCLE_MINUTES + 1
     )
     assert not data_pr_automerge.self_resolving("mergeable=None", 240)
+    assert data_pr_automerge.self_resolving(
+        "check site-browser (webkit) still in_progress", 5
+    )
+    assert not data_pr_automerge.self_resolving(
+        "check site-browser (webkit) still in_progress", 240
+    )
 
 
 def test_stuck_skips_reports_a_stale_wait():
@@ -571,4 +577,38 @@ def test_a_failed_audit_comment_is_recorded_as_stuck():
     skipped = {7: ["audit comment failed: 500"]}
     assert data_pr_automerge.stuck_skips(skipped, 0, {}) == {
         7: ["audit comment failed: 500"]
+    }
+
+
+def test_stuck_skips_waits_while_a_check_is_in_flight():
+    skipped = {
+        7: [
+            "check site-browser (webkit) still in_progress",
+            "check gemini-review = failure",
+        ]
+    }
+    assert data_pr_automerge.stuck_skips(skipped, 0, {7: 5}) == {}
+
+
+def test_stuck_skips_reports_a_check_still_running_past_the_cycle():
+    # workflow_run never fires for a check held by a required approval, a
+    # runner outage or a run that never reports, so past one cycle the sweep
+    # has to say so instead of sitting at "0 eligible" (#1269).
+    skipped = {7: ["check site-browser (webkit) still in_progress"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0, {7: 600}) == {
+        7: ["check site-browser (webkit) still in_progress"]
+    }
+
+
+def test_stuck_skips_reports_settled_failures():
+    skipped = {7: ["check gemini-review = failure", "check test (3.12) = failure"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0, {7: 5}) == {
+        7: ["check gemini-review = failure", "check test (3.12) = failure"]
+    }
+
+
+def test_stuck_skips_keeps_the_age_rule_for_non_check_waits():
+    skipped = {7: ["mergeable=None"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0, {7: 600}) == {
+        7: ["mergeable=None"]
     }
