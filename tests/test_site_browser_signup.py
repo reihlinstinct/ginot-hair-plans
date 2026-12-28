@@ -7,6 +7,28 @@ route, so no mail is sent and no network is used.
 import pytest
 from test_site_browser import TODAY  # noqa: F401  (fixtures need the module)
 
+sync_api = pytest.importorskip("playwright.sync_api")
+PlaywrightError = sync_api.Error
+
+
+def _wait_for_document_lang(page, lang, attempts=60):
+    """Wait until the committed document carries the target lang.
+
+    select_option can return before the navigation it triggers commits, and a
+    bare evaluate then dies with "Execution context was destroyed, most likely
+    because of a navigation" (seen on WebKit, 2026-12-28). Retry the read
+    instead of racing it; the loop is bounded so a real failure still fails.
+    """
+    for _ in range(attempts):
+        try:
+            if page.evaluate("() => document.documentElement.lang") == lang:
+                return
+        except PlaywrightError:
+            pass
+        page.wait_for_timeout(100)
+    raise AssertionError(f"document did not commit with lang={lang}")
+
+
 pytest_plugins = ["test_site_browser"]
 
 ENDPOINT = "https://ginot-hair-plans.vercel.app/api/send_plan_email"
@@ -157,9 +179,7 @@ def test_language_select_lists_document_languages_and_navigates(page, served):
         page.wait_for_selector("#lang-select")
         # The select navigates; wait for the target document before reading
         # dir (WebKit could still expose the previous page's attributes).
-        page.wait_for_function(
-            "l => document.documentElement.getAttribute('lang') === l", arg=m["lang"]
-        )
+        _wait_for_document_lang(page, m["lang"])
         assert page.locator("html").get_attribute("dir") == m["dir"]
         assert page.locator("html").get_attribute("lang") == m["lang"]
         assert page.locator("#lang").get_attribute("value") == code
