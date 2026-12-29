@@ -1,0 +1,37 @@
+name: Site freshness watch
+
+# The weekly refresh can end without refreshing: while an earlier data PR
+# still awaits merge it skips its refresh job and reports success (#564), and
+# a scheduled fire can be dropped entirely. Neither leaves any red check, so
+# between 2026-12-15 and 2026-12-28 the site kept serving data stamped
+# 2026-12-15 while every run was green.
+#
+# This watch reads the stamp the site itself shows once a day and fails when
+# it is older than one refresh cycle plus a day of slack. It only reads: no
+# fetch, no PR, no merge, no dispatch. Public repo, so its runs are free.
+
+on:
+  schedule:
+    # daily 05:17 UTC, after the Tuesday refresh window has had time to merge
+    - cron: "17 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fail when the published data is older than one refresh cycle
+        run: python3 scripts/ci/check_site_freshness.py --path docs/data.json --max-age-days 8
