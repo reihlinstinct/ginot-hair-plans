@@ -50,6 +50,7 @@
   "tik_num"
  ],
  "changes": [
+  "date",
   "from",
   "kind",
   "mavat_url",

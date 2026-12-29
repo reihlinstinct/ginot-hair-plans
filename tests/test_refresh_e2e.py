@@ -159,9 +159,14 @@ def test_second_refresh_reports_only_real_changes(workdir, monkeypatch):
     ]
     kinds = {(c["pl_number"], c["kind"]) for c in changes}
     assert ("101-4", "new") in kinds
-    assert not any(
-        c["pl_number"] == "101-3" for c in changes
-    )  # unchanged plan is silent
+    # 30-day history (owner decision 2026-12-29): the first run's events are
+    # carried forward, so an unchanged plan keeps exactly its original event -
+    # the second run must not add another one for it.
+    events_101_3 = [c for c in changes if c["pl_number"] == "101-3"]
+    assert len(events_101_3) == 1
+    assert events_101_3[0]["date"] < changes[0]["date"] or all(
+        c["date"] <= events_101_3[0]["date"] for c in changes
+    )
     assert any(c["pl_number"] == "101-2" for c in changes)  # status moved
 
 
