@@ -14,14 +14,18 @@ fail closed: data-only paths, JSON sanity, a secrets/PII scan and exact-head
 green CI. Code and workflow changes keep the normal independent review.
 
 The data-only allowlist covers what the refresh itself writes: the generated
-pages (`docs/*.html`, the locale `about/accessibility/email/rows` pages,
-`feed.xml`, `open.json`, `og.png`, `plan-points.json`), the status badges,
+pages (`docs/about.html`, `accessibility.html`, `email.html`, `rows.html`,
+`feed.xml`, `open.json`, `og.png`, `plan-points.json`, and the same four pages
+for every non-default locale), the status badges (`status_conditions`,
+`status_deposit`, `status_review`, `updated`),
 `docs/reviews/` previews and talking points, `plans/<plan>/plan.json`,
 `out/` and `snapshots/latest.json`, plus the generated JSON already listed.
 Anything else still stops the merge. JSON list bounds keep a 0.5x-3x ratio for
 lists of ten or more; a shorter rolling window such as
-`docs/api/v1/changes.json` is bounded by ten entries instead, because a ratio
-means nothing at that size (1 -> 4 after the 2026-12-15 to 2026-12-29 gap).
+`docs/api/v1/changes.json` may grow by at most ten entries instead, because a
+ratio means nothing at that size (1 -> 4 after the 2026-12-15 to 2026-12-29
+gap), while shrinking still has to stay above half - a non-empty list may not
+empty out.
 
 After the merge is confirmed, verify the deployed site's data and dates.
 Once the owner flips the Pages source to GitHub Actions and sets the
