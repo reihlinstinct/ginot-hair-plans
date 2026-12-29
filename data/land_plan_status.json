@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-29",
  "source": "Israel Land Authority TabaSearch public API",
  "plans": {
   "101-0049056": {
@@ -825,6 +825,13 @@
    "land_status": "פרסום להפקדה בעיתונים",
    "land_status_date": "2025-09-19",
    "land_plan_id": 1056505,
+   "land_city": "ירושלים",
+   "is_deposit_publication": true
+  },
+  "101-1297548": {
+   "land_status": "פרסום הפקדה ברשומות",
+   "land_status_date": "2026-12-20",
+   "land_plan_id": 1057359,
    "land_city": "ירושלים",
    "is_deposit_publication": true
   },

@@ -3663,14 +3663,14 @@
  {
   "pl_number": "101-1370881",
   "pl_name": "בנין מגורים חדש ברח' כובשי קטמון, ירושלים",
-  "station_desc": "הכרעה בהתנגדויות / אישור",
-  "internet_short_status": "בתהליך הפקדה",
+  "station_desc": "הפקדה להתנגדויות/השגות",
+  "internet_short_status": "רישום התנגדויות  לפי 106ב'",
   "entity_subtype_desc": "תכנית מתאר מקומית",
   "receiving_date": "2024-12-01",
   "open_date": "",
   "date_saf": "2025-01-06",
   "depositing_date": "2025-03-23",
-  "pl_last_deposit_date": "2026-01-27",
+  "pl_last_deposit_date": "2027-01-06",
   "pl_date_advertise": "2025-11-28",
   "pl_date_8_approval": "",
   "objection_deadline_derived_60d_from_publication": "2026-01-27",
@@ -3683,7 +3683,7 @@
   "mavat_url": "https://mavat.iplan.gov.il/SV4/1/1005403082/310",
   "mp_id": 1005403082.0,
   "jurstiction_area_name": "ירושלים",
-  "last_update_date": "2026-02-01",
+  "last_update_date": "2026-12-23",
   "land_status": "פרסום להפקדה בעיתונים",
   "land_status_date": "2025-11-28",
   "land_plan_id": 1056640,
@@ -3712,7 +3712,7 @@
   "mavat_url": "https://mavat.iplan.gov.il/SV4/1/1005399858/310",
   "mp_id": 1005399858.0,
   "jurstiction_area_name": null,
-  "last_update_date": "2026-12-10",
+  "last_update_date": "2026-12-28",
   "land_status": "החלטת אישור",
   "land_status_date": "2026-11-11",
   "land_plan_id": 1056055,
@@ -3834,14 +3834,14 @@
  {
   "pl_number": "101-1386671",
   "pl_name": "התחדשות עירונית - לינקולן 13",
-  "station_desc": "הפקדה להתנגדויות/השגות",
+  "station_desc": "הכרעה בהתנגדויות / אישור",
   "internet_short_status": "בתהליך הפקדה",
   "entity_subtype_desc": "תכנית מתאר מקומית",
   "receiving_date": "2025-01-15",
   "open_date": "",
   "date_saf": "2025-08-31",
   "depositing_date": "2025-11-30",
-  "pl_last_deposit_date": "2026-12-18",
+  "pl_last_deposit_date": "2026-12-15",
   "pl_date_advertise": "2026-10-16",
   "pl_date_8_approval": "",
   "objection_deadline_derived_60d_from_publication": "2026-12-15",
@@ -3854,11 +3854,11 @@
   "mavat_url": "https://mavat.iplan.gov.il/SV4/1/1005412538/310",
   "mp_id": 1005412538.0,
   "jurstiction_area_name": "ירושלים",
-  "last_update_date": "2026-11-26",
+  "last_update_date": "2026-12-24",
   "land_status": "פרסום להפקדה בעיתונים",
   "land_status_date": "2026-10-16",
   "land_plan_id": 1057219,
-  "advisory_urgent": true
+  "advisory_urgent": false
  },
  {
   "pl_number": "101-1377753",
@@ -4034,13 +4034,13 @@
  {
   "pl_number": "101-1404177",
   "pl_name": "הרצוג 33-37 /  טשרניחובסקי 4,6,10 - התחדשות עירונית",
-  "station_desc": "בבדיקה תכנונית",
-  "internet_short_status": "קיום תנאי סף",
+  "station_desc": "במילוי תנאים להפקדה",
+  "internet_short_status": "החלטה בדיון",
   "entity_subtype_desc": "תכנית מתאר מקומית",
   "receiving_date": "2025-04-08",
   "open_date": "",
   "date_saf": "2026-05-10",
-  "depositing_date": "",
+  "depositing_date": "2026-12-14",
   "pl_last_deposit_date": "",
   "pl_date_advertise": "",
   "pl_date_8_approval": "",
@@ -4054,7 +4054,7 @@
   "mavat_url": "https://mavat.iplan.gov.il/SV4/1/1005423182/310",
   "mp_id": 1005423182.0,
   "jurstiction_area_name": "ירושלים",
-  "last_update_date": "2026-05-10",
+  "last_update_date": "2026-12-15",
   "advisory_urgent": false
  },
  {
@@ -4357,7 +4357,7 @@
   "mavat_url": "https://mavat.iplan.gov.il/SV4/1/1005491736/310",
   "mp_id": 1005491736.0,
   "jurstiction_area_name": "ירושלים",
-  "last_update_date": "2026-05-12",
+  "last_update_date": "2026-12-17",
   "advisory_urgent": false
  },
  {
@@ -4414,7 +4414,7 @@
   "land_status_date": "2026-11-27",
   "land_plan_id": 1057322,
   "deadline_source_note": "max(iplan, land.gov.il) publication + 60d / +2 months",
-  "advisory_urgent": false
+  "advisory_urgent": true
  },
  {
   "pl_number": "101-1500909",
@@ -4496,9 +4496,9 @@
  },
  {
   "pl_number": "101-1523851",
-  "pl_name": "תוספות בניה לשם הרחבות יח\"ד ברחוב המצור 5, ירושלים",
-  "station_desc": "בבדיקה תכנונית",
-  "internet_short_status": "קיום תנאי סף",
+  "pl_name": "שינויים בבינוי, תוספות והשלמת קומת גג לשם הרחבות יח\"ד, המצור 5",
+  "station_desc": "הפקדה להתנגדויות/השגות",
+  "internet_short_status": "פרסום הפקדה",
   "entity_subtype_desc": "תכנית מתאר מקומית",
   "receiving_date": "2026-02-05",
   "open_date": "",
@@ -4517,7 +4517,7 @@
   "mavat_url": "https://mavat.iplan.gov.il/SV4/1/1005496000/310",
   "mp_id": 1005496000.0,
   "jurstiction_area_name": "ירושלים",
-  "last_update_date": "2026-02-05",
+  "last_update_date": "2026-12-28",
   "advisory_urgent": false
  },
  {
@@ -4763,7 +4763,7 @@
   "land_status_date": "2026-11-15",
   "land_plan_id": 1057273,
   "deadline_source_note": "max(iplan, land.gov.il) publication + 60d / +2 months",
-  "advisory_urgent": false
+  "advisory_urgent": true
  },
  {
   "pl_number": "101-1600048",

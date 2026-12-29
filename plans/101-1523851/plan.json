@@ -1,8 +1,8 @@
 {
  "pl_number": "101-1523851",
- "pl_name": "תוספות בניה לשם הרחבות יח\"ד ברחוב המצור 5, ירושלים",
- "station_desc": "בבדיקה תכנונית",
- "internet_short_status": "קיום תנאי סף",
+ "pl_name": "שינויים בבינוי, תוספות והשלמת קומת גג לשם הרחבות יח\"ד, המצור 5",
+ "station_desc": "הפקדה להתנגדויות/השגות",
+ "internet_short_status": "פרסום הפקדה",
  "entity_subtype_desc": "תכנית מתאר מקומית",
  "receiving_date": "2026-02-05",
  "open_date": "",
@@ -21,6 +21,6 @@
  "mavat_url": "https://mavat.iplan.gov.il/SV4/1/1005496000/310",
  "mp_id": 1005496000.0,
  "jurstiction_area_name": "ירושלים",
- "last_update_date": "2026-02-05",
+ "last_update_date": "2026-12-28",
  "advisory_urgent": false
 }
