@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Fail when the published site's data stamp is older than one refresh cycle.
 
 The weekly refresh can end without refreshing: while a previous data PR still
