@@ -221,6 +221,10 @@ def site(tmp_path_factory):
         json.dumps({"rows": old_rows}, ensure_ascii=False), encoding="utf-8"
     )
     shutil.copytree(ROOT / "docs", tmp / "docs", ignore=shutil.ignore_patterns("badge"))
+    # The published changes feed is the 30-day history (owner decision
+    # 2026-12-29), so a fixture that inherited the repository's live feed would
+    # carry its events into the rendered list. Start from an empty one.
+    (tmp / "docs" / "api" / "v1" / "changes.json").write_text("[]", encoding="utf-8")
     mp = pytest.MonkeyPatch()
     mp.chdir(tmp)
     mp.setattr(
