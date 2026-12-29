@@ -36,6 +36,40 @@ def write_json(path: Path, payload: object) -> None:
     )
 
 
+def dropped_rows(
+    old_rows: list[dict], in_scope: list[dict], new_rows: list[dict]
+) -> list[dict]:
+    """Baseline rows that left because the resolver placed them outside.
+
+    A row leaves the baseline legitimately only when it was unresolved and its
+    tik then resolved to out-of-polygon (#527). A row that simply vanished from
+    the source, and a row that was already in scope, are not explained this
+    way: the data-automerge guard reads this list to tell a correction from a
+    bad scrape, so silence here must keep refusing the shrink.
+    """
+    kept = {r.get("myIndex") for r in in_scope}
+    current = {r.get("myIndex"): r for r in new_rows}
+    dropped = []
+    for row in old_rows:
+        index = row.get("myIndex")
+        if index in kept or row.get("in_polygon") is not None:
+            continue
+        now = current.get(index)
+        if not now or now.get("in_polygon") is not False:
+            continue
+        dropped.append(
+            {
+                "myIndex": index,
+                "tik_num": row.get("tik_num"),
+                "street": row.get("street"),
+                "house_number": row.get("house_number"),
+                "neighborhood": row.get("neighborhood"),
+                "in_polygon": False,
+            }
+        )
+    return dropped
+
+
 def update(
     old_rows: list[dict] | None, new_rows: list[dict]
 ) -> tuple[list[dict], dict, bool]:
@@ -47,7 +81,15 @@ def update(
     """
     in_scope = [r for r in new_rows if r["in_polygon"] is not False]
     if old_rows is None:
-        return in_scope, {"new_in_polygon": [], "unresolved_new": []}, True
+        return (
+            in_scope,
+            {
+                "new_in_polygon": [],
+                "unresolved_new": [],
+                "dropped_out_of_polygon": [],
+            },
+            True,
+        )
     fresh = detect_new(old_rows, new_rows)
     # A baseline row whose tik later resolves (the tracker learns its parcel)
     # is not "new" by myIndex, but entering the polygon IS alertable.
@@ -62,6 +104,7 @@ def update(
     payload = {
         "new_in_polygon": [r for r in fresh if r["in_polygon"] is True] + resolved,
         "unresolved_new": [r for r in fresh if r["in_polygon"] is None],
+        "dropped_out_of_polygon": dropped_rows(old_rows, in_scope, new_rows),
     }
     return in_scope, payload, False
 

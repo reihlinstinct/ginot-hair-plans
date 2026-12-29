@@ -219,6 +219,324 @@ def test_json_sane_rejects_mass_shrink():
     assert json_sane("data/x.json", base, head) is not None
 
 
+PUBLICATIONS_BASE = [
+    {"myIndex": 100 + i, "tik_num": f"2026/{i:04d}.00", "in_polygon": None}
+    for i in range(116)
+] + [
+    {"myIndex": 900 + i, "tik_num": f"2026/9{i:03d}.00", "in_polygon": True}
+    for i in range(10)
+]
+
+
+def _resolved_alert(base_rows):
+    return json.dumps(
+        {
+            "new_in_polygon": [],
+            "unresolved_new": [],
+            "dropped_out_of_polygon": [
+                {**row, "in_polygon": False}
+                for row in base_rows
+                if row["in_polygon"] is None
+            ],
+        }
+    )
+
+
+def test_publications_shrink_explained_by_resolution_is_sane():
+    """126 -> 10 on 2026-12-29: 116 unresolved tiks finally resolved out."""
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    head += [{"myIndex": 1000, "tik_num": "2026/1000.00", "in_polygon": None}]
+    for path in sorted(data_pr_automerge.PUBLICATIONS_ACTIVE_PATHS):
+        explain = data_pr_automerge.partial(
+            data_pr_automerge.publications_shrink_unexplained,
+            alert_text=_resolved_alert(PUBLICATIONS_BASE),
+        )
+        assert (
+            json_sane(path, json.dumps(PUBLICATIONS_BASE), json.dumps(head), explain)
+            is None
+        )
+
+
+PUBLICATIONS_PROJECTION_BASE = [
+    {
+        "tik_num": row["tik_num"],
+        "objection_deadline": None,
+        "in_polygon": row["in_polygon"],
+        "publication_date": "2026-12-13",
+    }
+    for row in PUBLICATIONS_BASE
+]
+
+
+def _projection(rows):
+    """The published copy: PUBLIC_FIELDS only, so no myIndex (#1302 review)."""
+    return [
+        {
+            "tik_num": row["tik_num"],
+            "objection_deadline": None,
+            "in_polygon": row["in_polygon"],
+            "publication_date": "2026-12-13",
+        }
+        for row in rows
+    ]
+
+
+def test_publications_shrink_explained_for_the_projection():
+    """The docs copy carries no myIndex, so rows must match on tik_num."""
+    head = _projection([row for row in PUBLICATIONS_BASE if row["in_polygon"] is True])
+    assert all("myIndex" not in row for row in head)
+    explain = data_pr_automerge.partial(
+        data_pr_automerge.publications_shrink_unexplained,
+        alert_text=_resolved_alert(PUBLICATIONS_BASE),
+    )
+    assert (
+        json_sane(
+            "docs/publications_active.json",
+            json.dumps(PUBLICATIONS_PROJECTION_BASE),
+            json.dumps(head),
+            explain,
+        )
+        is None
+    )
+
+
+def test_projection_shrink_refused_when_a_tik_is_not_in_the_payload():
+    head = _projection([row for row in PUBLICATIONS_BASE if row["in_polygon"] is True])
+    alert = json.loads(_resolved_alert(PUBLICATIONS_BASE))
+    alert["dropped_out_of_polygon"] = [
+        row
+        for row in alert["dropped_out_of_polygon"]
+        if row["tik_num"] != PUBLICATIONS_PROJECTION_BASE[0]["tik_num"]
+    ]
+    reason = data_pr_automerge.publications_shrink_unexplained(
+        PUBLICATIONS_PROJECTION_BASE, head, json.dumps(alert)
+    )
+    assert reason is not None and "not listed" in reason
+
+
+def test_alert_payload_may_add_the_explanation_key():
+    """The producer adds dropped_out_of_polygon; json_sane must allow it here."""
+    base = json.dumps({"new_in_polygon": [], "unresolved_new": []})
+    head = _resolved_alert(PUBLICATIONS_BASE)
+    assert (
+        json_sane(
+            "data/publications_new_latest.json",
+            base,
+            head,
+            allow_added_keys=data_pr_automerge.PUBLICATIONS_ALERT_NEW_KEYS,
+        )
+        is None
+    )
+    # Without the allowance the same change is still a key-set change.
+    assert json_sane("data/publications_new_latest.json", base, head) is not None
+
+
+def test_alert_payload_may_not_add_any_other_key():
+    base = json.dumps({"new_in_polygon": [], "unresolved_new": []})
+    head = json.dumps({"new_in_polygon": [], "unresolved_new": [], "surprise": []})
+    assert (
+        json_sane(
+            "data/publications_new_latest.json",
+            base,
+            head,
+            allow_added_keys=data_pr_automerge.PUBLICATIONS_ALERT_NEW_KEYS,
+        )
+        is not None
+    )
+
+
+def test_alert_payload_may_not_drop_a_key():
+    base = json.dumps({"new_in_polygon": [], "unresolved_new": []})
+    head = json.dumps({"unresolved_new": [], "dropped_out_of_polygon": []})
+    assert (
+        json_sane(
+            "data/publications_new_latest.json",
+            base,
+            head,
+            allow_added_keys=data_pr_automerge.PUBLICATIONS_ALERT_NEW_KEYS,
+        )
+        is not None
+    )
+
+
+def test_check_pr_accepts_a_realistic_publications_shrink(monkeypatch):
+    """End to end: one whole sweep over a producer output like #1300's.
+
+    Base 126 rows (116 unresolved, 10 in scope) -> head 10 in scope plus the
+    alert payload that explains the drop, in both the data and docs copies.
+    """
+    head_rows = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    texts = {
+        ("data/publications_active.json", "main"): json.dumps(PUBLICATIONS_BASE),
+        ("data/publications_active.json", "headsha"): json.dumps(head_rows),
+        ("docs/publications_active.json", "main"): json.dumps(
+            PUBLICATIONS_PROJECTION_BASE
+        ),
+        ("docs/publications_active.json", "headsha"): json.dumps(
+            _projection(head_rows)
+        ),
+        ("data/publications_new_latest.json", "main"): json.dumps(
+            {"new_in_polygon": [], "unresolved_new": []}
+        ),
+        ("data/publications_new_latest.json", "headsha"): _resolved_alert(
+            PUBLICATIONS_BASE
+        ),
+    }
+    files = [
+        {"filename": name, "status": "modified", "patch": None}
+        for name in (
+            "data/publications_active.json",
+            "docs/publications_active.json",
+            "data/publications_new_latest.json",
+        )
+    ]
+    pr = {
+        "number": 1300,
+        "draft": False,
+        "labels": [],
+        "user": {"login": "reihlinstinct"},
+        "head": {
+            "ref": "publications/52525778435-1",
+            "sha": "headsha",
+            "repo": {"full_name": "reihlinstinct/ginot-hair-plans"},
+        },
+        "base": {"ref": "main"},
+    }
+
+    def fake_gh_api(path, method="GET", payload=None):
+        if path.endswith("/check-runs?per_page=100"):
+            return {
+                "check_runs": [
+                    {
+                        "name": "test (3.11)",
+                        "status": "completed",
+                        "conclusion": "success",
+                    }
+                ]
+            }
+        return {"mergeable": True}
+
+    def fake_paginated(path):
+        return files if path.endswith("/files") else []
+
+    monkeypatch.setattr(data_pr_automerge, "gh_api", fake_gh_api)
+    monkeypatch.setattr(data_pr_automerge, "gh_api_paginated", fake_paginated)
+    monkeypatch.setattr(
+        data_pr_automerge,
+        "file_text_at_ref",
+        lambda repo, filename, ref: texts[(filename, ref)],
+    )
+    base_files = BASE_FILES | {"data/publications_new_latest.json"}
+    assert check_pr("reihlinstinct/ginot-hair-plans", pr, base_files) == []
+
+
+def test_check_pr_still_refuses_the_same_shrink_without_the_payload(monkeypatch):
+    """Same sweep, but the producer wrote no explanation: the PR is refused."""
+    head_rows = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    texts = {
+        ("data/publications_active.json", "main"): json.dumps(PUBLICATIONS_BASE),
+        ("data/publications_active.json", "headsha"): json.dumps(head_rows),
+        ("data/publications_new_latest.json", "main"): json.dumps(
+            {"new_in_polygon": [], "unresolved_new": []}
+        ),
+        ("data/publications_new_latest.json", "headsha"): json.dumps(
+            {"new_in_polygon": [], "unresolved_new": [], "dropped_out_of_polygon": []}
+        ),
+    }
+    files = [
+        {"filename": name, "status": "modified", "patch": None}
+        for name in (
+            "data/publications_active.json",
+            "data/publications_new_latest.json",
+        )
+    ]
+    pr = {
+        "number": 1300,
+        "draft": False,
+        "labels": [],
+        "user": {"login": "reihlinstinct"},
+        "head": {
+            "ref": "publications/52525778435-1",
+            "sha": "headsha",
+            "repo": {"full_name": "reihlinstinct/ginot-hair-plans"},
+        },
+        "base": {"ref": "main"},
+    }
+
+    def fake_gh_api(path, method="GET", payload=None):
+        if path.endswith("/check-runs?per_page=100"):
+            return {
+                "check_runs": [
+                    {
+                        "name": "test (3.11)",
+                        "status": "completed",
+                        "conclusion": "success",
+                    }
+                ]
+            }
+        return {"mergeable": True}
+
+    monkeypatch.setattr(data_pr_automerge, "gh_api", fake_gh_api)
+    monkeypatch.setattr(
+        data_pr_automerge,
+        "gh_api_paginated",
+        lambda path: files if path.endswith("/files") else [],
+    )
+    monkeypatch.setattr(
+        data_pr_automerge,
+        "file_text_at_ref",
+        lambda repo, filename, ref: texts[(filename, ref)],
+    )
+    base_files = BASE_FILES | {"data/publications_new_latest.json"}
+    reasons = check_pr("reihlinstinct/ginot-hair-plans", pr, base_files)
+    assert any("out of bounds" in reason for reason in reasons)
+
+
+def test_publications_shrink_still_refused_without_the_explainer():
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    reason = json_sane(
+        "data/publications_active.json", json.dumps(PUBLICATIONS_BASE), json.dumps(head)
+    )
+    assert reason is not None and "out of bounds" in reason
+
+
+def test_publications_shrink_refused_without_an_alert_payload():
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    reason = data_pr_automerge.publications_shrink_unexplained(
+        PUBLICATIONS_BASE, head, None
+    )
+    assert reason is not None and "no alert payload" in reason
+
+
+def test_publications_shrink_refused_when_a_row_was_already_resolved():
+    """Dropping a row that was already in scope is not a resolution."""
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True][:9]
+    reason = data_pr_automerge.publications_shrink_unexplained(
+        PUBLICATIONS_BASE, head, _resolved_alert(PUBLICATIONS_BASE)
+    )
+    assert reason is not None and "already resolved" in reason
+
+
+def test_publications_shrink_refused_when_a_row_vanished_unexplained():
+    """A row missing from the alert payload keeps the shrink refused."""
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    alert = json.loads(_resolved_alert(PUBLICATIONS_BASE))
+    alert["dropped_out_of_polygon"] = alert["dropped_out_of_polygon"][:-1]
+    reason = data_pr_automerge.publications_shrink_unexplained(
+        PUBLICATIONS_BASE, head, json.dumps(alert)
+    )
+    assert reason is not None and "not listed" in reason
+
+
+def test_publications_shrink_refused_when_alert_shape_is_wrong():
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    for alert in ("not json", "[]", '{"new_in_polygon": []}'):
+        reason = data_pr_automerge.publications_shrink_unexplained(
+            PUBLICATIONS_BASE, head, alert
+        )
+        assert reason is not None
+
+
 def test_json_sane_rejects_key_set_change():
     base = json.dumps({"a": 1, "b": 2})
     head = json.dumps({"a": 1, "c": 3})

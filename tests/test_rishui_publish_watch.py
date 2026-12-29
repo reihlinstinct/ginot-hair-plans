@@ -42,7 +42,11 @@ def test_seed_writes_baseline_without_alerts():
     baseline, payload, seeded = watch.update(None, [IN_ROW, OUT_ROW])
     assert seeded
     assert baseline == [IN_ROW]  # out-of-polygon row dropped even at seed
-    assert payload == {"new_in_polygon": [], "unresolved_new": []}
+    assert payload == {
+        "new_in_polygon": [],
+        "unresolved_new": [],
+        "dropped_out_of_polygon": [],
+    }
 
 
 def test_new_in_polygon_row_is_reported_and_outside_ignored():
@@ -59,7 +63,11 @@ def test_new_in_polygon_row_is_reported_and_outside_ignored():
 def test_unresolved_row_not_reflagged_daily():
     baseline, _payload, _ = watch.update(OLD, OLD + [UNRESOLVED_ROW])
     _, payload2, _ = watch.update(baseline, baseline)
-    assert payload2 == {"new_in_polygon": [], "unresolved_new": []}
+    assert payload2 == {
+        "new_in_polygon": [],
+        "unresolved_new": [],
+        "dropped_out_of_polygon": [],
+    }
 
 
 def test_fallback_marker_survives_into_payload_and_baseline():
@@ -131,6 +139,7 @@ def test_main_roundtrip(tmp_path):
     assert json.loads(out_new.read_text(encoding="utf-8")) == {
         "new_in_polygon": [],
         "unresolved_new": [],
+        "dropped_out_of_polygon": [],
     }
 
 
@@ -277,6 +286,44 @@ def test_main_logs_regressed_point_rows(tmp_path, capsys):
     active = json.loads(out_active.read_text(encoding="utf-8"))
     assert len(active) == 1 and active[0]["in_polygon"] is None
     payload = json.loads(out_new.read_text(encoding="utf-8"))
-    assert payload == {"new_in_polygon": [], "unresolved_new": []}
+    assert payload == {
+        "new_in_polygon": [],
+        "unresolved_new": [],
+        "dropped_out_of_polygon": [],
+    }
     out = capsys.readouterr().out
     assert "REGRESSED" in out and "2026/0001.00" in out
+
+
+def test_update_records_rows_the_resolver_placed_outside():
+    """A row that leaves because its tik resolved outside is recorded (#527).
+
+    The data-automerge guard reads this list to tell a legitimate baseline
+    correction from a bad scrape (126 -> 10 on 2026-12-29).
+    """
+    old = [dict(UNRESOLVED_ROW), dict(OLD[0])]
+    resolved_out = dict(UNRESOLVED_ROW, in_polygon=False)
+    baseline, payload, seeded = watch.update(old, [resolved_out, dict(OLD[0])])
+    assert not seeded
+    assert baseline == [OLD[0]]
+    dropped = payload["dropped_out_of_polygon"]
+    assert [row["myIndex"] for row in dropped] == [UNRESOLVED_ROW["myIndex"]]
+    assert dropped[0]["in_polygon"] is False
+    assert dropped[0]["tik_num"] == UNRESOLVED_ROW["tik_num"]
+
+
+def test_update_does_not_explain_a_row_that_vanished_from_the_source():
+    """A row that disappears upstream is not a resolution, so it stays silent."""
+    old = [dict(UNRESOLVED_ROW), dict(OLD[0])]
+    baseline, payload, _ = watch.update(old, [dict(OLD[0])])
+    assert baseline == [OLD[0]]
+    assert payload["dropped_out_of_polygon"] == []
+
+
+def test_update_does_not_explain_a_row_that_was_already_in_scope():
+    """Only unresolved rows can be explained by a later resolution."""
+    old = [dict(IN_ROW), dict(UNRESOLVED_ROW)]
+    now_out = dict(IN_ROW, in_polygon=False)
+    baseline, payload, _ = watch.update(old, [now_out, dict(UNRESOLVED_ROW)])
+    assert [row["myIndex"] for row in baseline] == [UNRESOLVED_ROW["myIndex"]]
+    assert payload["dropped_out_of_polygon"] == []
