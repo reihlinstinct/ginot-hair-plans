@@ -1,14 +1,14 @@
 {
  "pl_number": "101-1386671",
  "pl_name": "התחדשות עירונית - לינקולן 13",
- "station_desc": "הפקדה להתנגדויות/השגות",
+ "station_desc": "הכרעה בהתנגדויות / אישור",
  "internet_short_status": "בתהליך הפקדה",
  "entity_subtype_desc": "תכנית מתאר מקומית",
  "receiving_date": "2025-01-15",
  "open_date": "",
  "date_saf": "2025-08-31",
  "depositing_date": "2025-11-30",
- "pl_last_deposit_date": "2026-12-18",
+ "pl_last_deposit_date": "2026-12-15",
  "pl_date_advertise": "2026-10-16",
  "pl_date_8_approval": "",
  "objection_deadline_derived_60d_from_publication": "2026-12-15",
@@ -21,12 +21,12 @@
  "mavat_url": "https://mavat.iplan.gov.il/SV4/1/1005412538/310",
  "mp_id": 1005412538.0,
  "jurstiction_area_name": "ירושלים",
- "last_update_date": "2026-11-26",
+ "last_update_date": "2026-12-24",
  "land_status": "פרסום להפקדה בעיתונים",
  "land_status_date": "2026-10-16",
  "land_plan_id": 1057219,
  "forum_deadline_claim": "2026-12-04",
  "forum_deadline_claim_forum_date": "2026-11-18",
  "forum_deadline_claim_source": "reviews/forum-2026-11-18-source/summary-redacted.pdf",
- "advisory_urgent": true
+ "advisory_urgent": false
 }
