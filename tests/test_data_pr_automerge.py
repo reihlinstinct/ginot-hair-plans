@@ -219,6 +219,89 @@ def test_json_sane_rejects_mass_shrink():
     assert json_sane("data/x.json", base, head) is not None
 
 
+PUBLICATIONS_BASE = [
+    {"myIndex": 100 + i, "tik_num": f"2026/{i:04d}.00", "in_polygon": None}
+    for i in range(116)
+] + [
+    {"myIndex": 900 + i, "tik_num": f"2026/9{i:03d}.00", "in_polygon": True}
+    for i in range(10)
+]
+
+
+def _resolved_alert(base_rows):
+    return json.dumps(
+        {
+            "new_in_polygon": [],
+            "unresolved_new": [],
+            "dropped_out_of_polygon": [
+                {**row, "in_polygon": False}
+                for row in base_rows
+                if row["in_polygon"] is None
+            ],
+        }
+    )
+
+
+def test_publications_shrink_explained_by_resolution_is_sane():
+    """126 -> 10 on 2026-12-29: 116 unresolved tiks finally resolved out."""
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    head += [{"myIndex": 1000, "tik_num": "2026/1000.00", "in_polygon": None}]
+    for path in sorted(data_pr_automerge.PUBLICATIONS_ACTIVE_PATHS):
+        explain = data_pr_automerge.partial(
+            data_pr_automerge.publications_shrink_unexplained,
+            alert_text=_resolved_alert(PUBLICATIONS_BASE),
+        )
+        assert (
+            json_sane(path, json.dumps(PUBLICATIONS_BASE), json.dumps(head), explain)
+            is None
+        )
+
+
+def test_publications_shrink_still_refused_without_the_explainer():
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    reason = json_sane(
+        "data/publications_active.json", json.dumps(PUBLICATIONS_BASE), json.dumps(head)
+    )
+    assert reason is not None and "out of bounds" in reason
+
+
+def test_publications_shrink_refused_without_an_alert_payload():
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    reason = data_pr_automerge.publications_shrink_unexplained(
+        PUBLICATIONS_BASE, head, None
+    )
+    assert reason is not None and "no alert payload" in reason
+
+
+def test_publications_shrink_refused_when_a_row_was_already_resolved():
+    """Dropping a row that was already in scope is not a resolution."""
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True][:9]
+    reason = data_pr_automerge.publications_shrink_unexplained(
+        PUBLICATIONS_BASE, head, _resolved_alert(PUBLICATIONS_BASE)
+    )
+    assert reason is not None and "already resolved" in reason
+
+
+def test_publications_shrink_refused_when_a_row_vanished_unexplained():
+    """A row missing from the alert payload keeps the shrink refused."""
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    alert = json.loads(_resolved_alert(PUBLICATIONS_BASE))
+    alert["dropped_out_of_polygon"] = alert["dropped_out_of_polygon"][:-1]
+    reason = data_pr_automerge.publications_shrink_unexplained(
+        PUBLICATIONS_BASE, head, json.dumps(alert)
+    )
+    assert reason is not None and "not listed" in reason
+
+
+def test_publications_shrink_refused_when_alert_shape_is_wrong():
+    head = [row for row in PUBLICATIONS_BASE if row["in_polygon"] is True]
+    for alert in ("not json", "[]", '{"new_in_polygon": []}'):
+        reason = data_pr_automerge.publications_shrink_unexplained(
+            PUBLICATIONS_BASE, head, alert
+        )
+        assert reason is not None
+
+
 def test_json_sane_rejects_key_set_change():
     base = json.dumps({"a": 1, "b": 2})
     head = json.dumps({"a": 1, "c": 3})
