@@ -44,8 +44,9 @@ file: 126 to 10 on 2026-12-29, which the floor refused and a hand merge
 resolved. The producer now records every row it dropped for that reason under
 `dropped_out_of_polygon` in `data/publications_new_latest.json`, and the guard
 allows the shrink only when each removed row was unresolved in the base and is
-listed there. A row that vanishes from the source is not explained, and the
-shrink stays refused.
+listed there. A row that vanishes from the source, and a row that was already
+in scope, are not explained, and the shrink stays refused. The published
+projection carries no `myIndex`, so rows are matched on `tik_num` there.
 
 After the merge is confirmed, verify the deployed site's data and dates.
 Once the owner flips the Pages source to GitHub Actions and sets the
