@@ -74,11 +74,62 @@ def test_allowlist_accepts_new_badge_files():
 @pytest.mark.parametrize(
     "filename",
     [
+        # Rendered site outputs the weekly refresh regenerates (#1295 refused 73).
+        "docs/about.html",
+        "docs/accessibility.html",
+        "docs/email.html",
+        "docs/rows.html",
+        "docs/feed.xml",
+        "docs/open.json",
+        "docs/og.png",
+        "docs/plan-points.json",
+        "docs/en/about.html",
+        "docs/ru/rows.html",
+        "docs/badge/status_review.json",
+        "docs/badge/updated.json",
+        "docs/reviews/og_101-1590439.png",
+        "docs/reviews/talking_points_101-1590439.html",
+        "plans/101-1366053/plan.json",
+        "out/changes.json",
+        "out/ginot_hair_plans.csv",
+        "out/ginot_hair_plans.xlsx",
+        "snapshots/latest.json",
+    ],
+)
+def test_allowlist_accepts_refresh_outputs(filename):
+    assert path_allowed(filename, "modified", BASE_FILES) is None
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "docs/evil.html",
+        "docs/design/rows.html",
+        "docs/reviews/og_999999.png",
+        "docs/reviews/talking_points_101-1590439.js",
+        "plans/101-1366053/other.json",
+        "plans/101-1366053/plan.json.bak",
+        "out/secret.txt",
+        "out/changes.json.bak",
+        "snapshots/old.json",
+    ],
+)
+def test_allowlist_rejects_paths_that_look_like_refresh_outputs(filename):
+    assert path_allowed(filename, "modified", BASE_FILES) is not None
+
+
+def test_allowlist_still_rejects_added_refresh_outputs():
+    assert path_allowed("out/changes.json", "added", BASE_FILES) is not None
+    assert path_allowed("plans/101-1366053/plan.json", "added", BASE_FILES) is not None
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
         "src/ginot/i18n/__init__.py",
         "scripts/ci/data_pr_automerge.py",
         ".github/workflows/data-automerge.yml",
         "tests/test_data_pr_automerge.py",
-        "docs/about.html",
         "docs/design/anything.md",
         "docs/TRIAGE.md",
         "docs/filter-links.js",
@@ -110,6 +161,23 @@ def test_json_sane_accepts_list_growth_within_bounds():
     base = json.dumps([1, 2, 3, 4])
     head = json.dumps([1, 2, 3, 4, 5, 6])
     assert json_sane("data/x.json", base, head) is None
+
+
+def test_json_sane_accepts_small_window_growth():
+    """docs/api/v1/changes.json held 1 entry and grew to 4 over a two-week gap."""
+    assert (
+        json_sane("docs/api/v1/changes.json", json.dumps([1]), json.dumps([1, 2, 3, 4]))
+        is None
+    )
+
+
+def test_json_sane_rejects_small_list_moving_more_than_the_slack():
+    assert (
+        json_sane(
+            "docs/api/v1/changes.json", json.dumps([1]), json.dumps(list(range(20)))
+        )
+        is not None
+    )
 
 
 def test_json_sane_rejects_mass_shrink():
