@@ -222,7 +222,10 @@ def test_weekly_refresh_fails_loudly_when_the_refresh_was_skipped():
     step = next(
         s for s in summary["steps"] if "check_site_freshness.py" in s.get("run", "")
     )
-    assert step["if"] == "${{ needs.refresh.result == 'skipped' }}"
+    assert step["if"] == (
+        "${{ needs.refresh.result == 'skipped'"
+        " && vars.WEEKLY_REFRESH_ENABLED != 'false' }}"
+    )
     assert "--max-age-days 8" in step["run"]
     assert step["run"].split()[0] == "python3"
     # The stamp must be read from the published tree this workflow ships.
