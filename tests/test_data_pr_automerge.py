@@ -85,6 +85,8 @@ def test_allowlist_accepts_new_badge_files():
         "docs/plan-points.json",
         "docs/en/about.html",
         "docs/ru/rows.html",
+        "docs/badge/status_conditions.json",
+        "docs/badge/status_deposit.json",
         "docs/badge/status_review.json",
         "docs/badge/updated.json",
         "docs/reviews/og_101-1590439.png",
@@ -105,6 +107,7 @@ def test_allowlist_accepts_refresh_outputs(filename):
     [
         "docs/evil.html",
         "docs/design/rows.html",
+        "docs/badge/status_other.json",
         "docs/reviews/og_999999.png",
         "docs/reviews/talking_points_101-1590439.js",
         "plans/101-1366053/other.json",
@@ -167,6 +170,30 @@ def test_json_sane_accepts_small_window_growth():
     """docs/api/v1/changes.json held 1 entry and grew to 4 over a two-week gap."""
     assert (
         json_sane("docs/api/v1/changes.json", json.dumps([1]), json.dumps([1, 2, 3, 4]))
+        is None
+    )
+
+
+@pytest.mark.parametrize("base_len,head_len", [(9, 0), (1, 0), (9, 4), (4, 1)])
+def test_json_sane_refuses_a_short_list_shrinking_below_half(base_len, head_len):
+    """A short list may grow by slack, but it may not empty out or halve away."""
+    assert (
+        json_sane(
+            "docs/api/v1/changes.json",
+            json.dumps(list(range(base_len))),
+            json.dumps(list(range(head_len))),
+        )
+        is not None
+    )
+
+
+def test_json_sane_accepts_a_short_list_shrinking_within_half():
+    assert (
+        json_sane(
+            "docs/api/v1/changes.json",
+            json.dumps(list(range(9))),
+            json.dumps(list(range(5))),
+        )
         is None
     )
 
