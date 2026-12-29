@@ -16,8 +16,10 @@ green CI. Code and workflow changes keep the normal independent review.
 The data-only allowlist covers what the refresh itself writes: the generated
 pages (`docs/about.html`, `accessibility.html`, `email.html`, `rows.html`,
 `feed.xml`, `open.json`, `og.png`, `plan-points.json`, and the same four pages
-for every non-default locale), the status badges (`status_conditions`,
-`status_deposit`, `status_review`, `updated`),
+for every non-default locale), the status-count badges (`status_conditions`,
+`status_deposit`, `status_review`, `status_decision`, `status_inproc`,
+`status_approved`, the `status_other` fallback and their `_<n>` variants, plus
+`updated`),
 `docs/reviews/` previews and talking points, `plans/<plan>/plan.json`,
 `out/` and `snapshots/latest.json`, plus the generated JSON already listed.
 Anything else still stops the merge. JSON list bounds keep a 0.5x-3x ratio for
