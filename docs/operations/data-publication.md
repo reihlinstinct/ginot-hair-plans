@@ -13,6 +13,16 @@ is true (owner policy 19.11.2026, recorded in CONTRIBUTING.md). The guard is
 fail closed: data-only paths, JSON sanity, a secrets/PII scan and exact-head
 green CI. Code and workflow changes keep the normal independent review.
 
+The data-only allowlist covers what the refresh itself writes: the generated
+pages (`docs/*.html`, the locale `about/accessibility/email/rows` pages,
+`feed.xml`, `open.json`, `og.png`, `plan-points.json`), the status badges,
+`docs/reviews/` previews and talking points, `plans/<plan>/plan.json`,
+`out/` and `snapshots/latest.json`, plus the generated JSON already listed.
+Anything else still stops the merge. JSON list bounds keep a 0.5x-3x ratio for
+lists of ten or more; a shorter rolling window such as
+`docs/api/v1/changes.json` is bounded by ten entries instead, because a ratio
+means nothing at that size (1 -> 4 after the 2026-12-15 to 2026-12-29 gap).
+
 After the merge is confirmed, verify the deployed site's data and dates.
 Once the owner flips the Pages source to GitHub Actions and sets the
 PAGES_ACTIONS_DEPLOY repo variable (both owner decisions, #959), the
