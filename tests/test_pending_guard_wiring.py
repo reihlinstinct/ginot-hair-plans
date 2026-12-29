@@ -33,8 +33,10 @@ def test_guard_job_is_read_only_and_uses_the_pushed_prefix(name, job, var, prefi
     assert f"vars.{var} != 'false'" in guard["if"]
     assert guard["outputs"]["pending"] == "${{ steps.guard.outputs.pending }}"
     step = next(s for s in guard["steps"] if s.get("id") == "guard")
+    extra = {"weekly-refresh.yml": " --max-age-hours 30"}.get(name, "")
     assert step["run"] == (
-        f'python3 scripts/ci/pending_data_pr.py --repo "$GITHUB_REPOSITORY" --prefix {prefix}'
+        f'python3 scripts/ci/pending_data_pr.py --repo "$GITHUB_REPOSITORY" '
+        f"--prefix {prefix}{extra}"
     )
     assert step["env"]["GH_TOKEN"] == "${{ github.token }}"
     checkout = next(
@@ -211,3 +213,28 @@ def test_non_mavat_status_override_mutation_is_rejected(monkeypatch, case):
     )
     with pytest.raises(AssertionError):
         test_data_job_runs_only_after_a_false_verdict(name, job, var, prefix)
+
+
+def test_weekly_refresh_fails_loudly_when_the_refresh_was_skipped():
+    """A skipped refresh must not pass as a fresh site (2026-12-15..28 freeze)."""
+    summary = load("weekly-refresh.yml")["jobs"]["summary"]
+    assert summary["if"] == "always()"
+    step = next(
+        s for s in summary["steps"] if "check_site_freshness.py" in s.get("run", "")
+    )
+    assert step["if"] == "${{ needs.refresh.result == 'skipped' }}"
+    assert "--max-age-days 8" in step["run"]
+    assert step["run"].split()[0] == "python3"
+    # The stamp must be read from the published tree this workflow ships.
+    assert "docs/data.json" in step["run"]
+    checkout = next(
+        s for s in summary["steps"] if "actions/checkout@" in s.get("uses", "")
+    )
+    assert checkout["with"]["persist-credentials"] is False
+    # The pending guard bounds how long a stuck PR may hold the refresh back.
+    guard = next(
+        s
+        for s in load("weekly-refresh.yml")["jobs"]["pending"]["steps"]
+        if s.get("id") == "guard"
+    )
+    assert "--max-age-hours 30" in guard["run"]
