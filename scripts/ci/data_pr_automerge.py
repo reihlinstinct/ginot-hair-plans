@@ -113,6 +113,10 @@ ALLOWED_DOCS_PAGES = frozenset(
         "docs/og.png",
         "docs/plan-points.json",
         "docs/badge/updated.json",
+        # The only status badges ginot/refresh.py writes.
+        "docs/badge/status_conditions.json",
+        "docs/badge/status_deposit.json",
+        "docs/badge/status_review.json",
     }
     | {
         f"docs/{lang}/{page}"
@@ -129,7 +133,6 @@ ALLOWED_OUTPUT_EXACT = frozenset(
         "snapshots/latest.json",
     }
 )
-STATUS_BADGE_RE = re.compile(r"docs/badge/status_[A-Za-z0-9_-]+\.json\Z")
 REVIEW_IMAGE_RE = re.compile(r"docs/reviews/og_101-\d{7}\.png\Z")
 REVIEW_POINTS_RE = re.compile(r"docs/reviews/talking_points_101-\d{7}\.html\Z")
 PLAN_JSON_RE = re.compile(r"plans/101-\d{7}/plan\.json\Z")
@@ -230,7 +233,6 @@ def path_allowed(filename: str, status: str, base_files: set[str]) -> str | None
         return None
     if (
         BADGE_RE.match(filename)
-        or STATUS_BADGE_RE.match(filename)
         or REVIEW_IMAGE_RE.match(filename)
         or REVIEW_POINTS_RE.match(filename)
         or PLAN_JSON_RE.match(filename)
@@ -258,16 +260,25 @@ def json_sane(path: str, base_text: str, head_text: str) -> str | None:
     elif isinstance(base, list):
         if not base and head:
             return f"{path} list grew from empty"
-        if base and len(base) < LIST_RATIO_FLOOR:
-            if abs(len(head) - len(base)) > LIST_ABSOLUTE_SLACK:
-                return (
-                    f"{path} list length {len(base)} -> {len(head)} moves more "
-                    f"than {LIST_ABSOLUTE_SLACK} entries"
-                )
-        elif base and not (
-            LIST_SHRINK_FLOOR <= len(head) / len(base) <= LIST_GROWTH_CEILING
-        ):
-            return f"{path} list length {len(base)} -> {len(head)} out of bounds"
+        if base:
+            if len(base) < LIST_RATIO_FLOOR:
+                # A ratio says nothing at size one, so growth is bounded
+                # absolutely; shrinkage keeps the ratio floor, which also
+                # refuses a non-empty list emptying out.
+                if len(head) - len(base) > LIST_ABSOLUTE_SLACK:
+                    return (
+                        f"{path} list length {len(base)} -> {len(head)} grows "
+                        f"more than {LIST_ABSOLUTE_SLACK} entries"
+                    )
+                if len(head) < len(base) * LIST_SHRINK_FLOOR:
+                    return (
+                        f"{path} list length {len(base)} -> {len(head)} "
+                        "shrinks below half"
+                    )
+            elif not (
+                LIST_SHRINK_FLOOR <= len(head) / len(base) <= LIST_GROWTH_CEILING
+            ):
+                return f"{path} list length {len(base)} -> {len(head)} out of bounds"
     return None
 
 
