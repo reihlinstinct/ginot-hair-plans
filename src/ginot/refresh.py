@@ -195,7 +195,16 @@ def main():
     if os.path.exists(snap_path):
         with open(snap_path, encoding="utf-8") as fh:
             old_rows = json.load(fh)["rows"]
-    changes = diff.diff_snapshots(old_rows, rows)
+    # Carry the published recent-changes forward (owner decision 2026-12-29):
+    # a run with nothing new must not empty the panel. The published feed is
+    # the history, so no extra state file is needed.
+    changes = diff.merge_history(
+        diff.read_published_changes(
+            os.path.join(args.site, "api", "v1", "changes.json")
+        ),
+        diff.diff_snapshots(old_rows, rows),
+        today_il().isoformat(),
+    )
     with open(f"{args.out}/changes.json", "w", encoding="utf-8") as fh:
         json.dump(
             {"date": today_il().isoformat(), "changes": changes}, fh, ensure_ascii=False
