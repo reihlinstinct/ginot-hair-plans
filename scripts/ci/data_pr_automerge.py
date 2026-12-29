@@ -98,6 +98,42 @@ ALLOWED_DOCS_EXACT = frozenset(
     }
     | set(_LOCALE_PAGES)
 )
+# Pages and files the weekly refresh regenerates from committed inputs. They
+# are the same rendered data class as docs/index.html, but the refresh cannot
+# merge itself without them: on 2026-12-29 the guard refused #1295 on 73 such
+# paths, which is why every weekly refresh PR has needed a hand merge.
+ALLOWED_DOCS_PAGES = frozenset(
+    {
+        "docs/about.html",
+        "docs/accessibility.html",
+        "docs/email.html",
+        "docs/rows.html",
+        "docs/feed.xml",
+        "docs/open.json",
+        "docs/og.png",
+        "docs/plan-points.json",
+        "docs/badge/updated.json",
+    }
+    | {
+        f"docs/{lang}/{page}"
+        for lang in i18n.lang_codes()
+        if lang != i18n.default_lang()
+        for page in ("about.html", "accessibility.html", "email.html", "rows.html")
+    }
+)
+ALLOWED_OUTPUT_EXACT = frozenset(
+    {
+        "out/changes.json",
+        "out/ginot_hair_plans.csv",
+        "out/ginot_hair_plans.xlsx",
+        "snapshots/latest.json",
+    }
+)
+STATUS_BADGE_RE = re.compile(r"docs/badge/status_[A-Za-z0-9_-]+\.json\Z")
+REVIEW_IMAGE_RE = re.compile(r"docs/reviews/og_101-\d{7}\.png\Z")
+REVIEW_POINTS_RE = re.compile(r"docs/reviews/talking_points_101-\d{7}\.html\Z")
+PLAN_JSON_RE = re.compile(r"plans/101-\d{7}/plan\.json\Z")
+
 BADGE_RE = re.compile(r"docs/badge/parcel-[A-Za-z0-9._-]+\.json\Z")
 DATA_JSON_RE = re.compile(r"data/[A-Za-z0-9._-]+\.json\Z")
 
@@ -117,6 +153,11 @@ SECRET_RES = tuple(
 IL_ID_RE = re.compile(r"\b\d{9}\b")
 LIST_SHRINK_FLOOR = 0.5
 LIST_GROWTH_CEILING = 3.0
+# Below this length a ratio bound is meaningless: docs/api/v1/changes.json is a
+# rolling window that held 1 entry before a two-week gap produced 4, which the
+# 3x ceiling read as a 4x jump. Short lists get an absolute bound instead.
+LIST_RATIO_FLOOR = 10
+LIST_ABSOLUTE_SLACK = 10
 
 
 def gh_api(path: str, method: str = "GET", payload: dict | None = None) -> object:
@@ -183,9 +224,17 @@ def path_allowed(filename: str, status: str, base_files: set[str]) -> str | None
     """None when the path is inside the data-only allowlist, else a reason."""
     if status != "modified" and not (status == "added" and BADGE_RE.match(filename)):
         return f"status {status!r} is not allowed for {filename}"
-    if filename in ALLOWED_DOCS_EXACT:
+    if filename in ALLOWED_DOCS_EXACT or filename in ALLOWED_DOCS_PAGES:
         return None
-    if BADGE_RE.match(filename):
+    if filename in ALLOWED_OUTPUT_EXACT:
+        return None
+    if (
+        BADGE_RE.match(filename)
+        or STATUS_BADGE_RE.match(filename)
+        or REVIEW_IMAGE_RE.match(filename)
+        or REVIEW_POINTS_RE.match(filename)
+        or PLAN_JSON_RE.match(filename)
+    ):
         return None
     if DATA_JSON_RE.match(filename):
         if filename in base_files:
@@ -207,13 +256,18 @@ def json_sane(path: str, base_text: str, head_text: str) -> str | None:
         if set(base) != set(head):
             return f"{path} changed top-level keys"
     elif isinstance(base, list):
-        if (
-            base
-            and not LIST_SHRINK_FLOOR <= len(head) / len(base) <= LIST_GROWTH_CEILING
-        ):
-            return f"{path} list length {len(base)} -> {len(head)} out of bounds"
         if not base and head:
             return f"{path} list grew from empty"
+        if base and len(base) < LIST_RATIO_FLOOR:
+            if abs(len(head) - len(base)) > LIST_ABSOLUTE_SLACK:
+                return (
+                    f"{path} list length {len(base)} -> {len(head)} moves more "
+                    f"than {LIST_ABSOLUTE_SLACK} entries"
+                )
+        elif base and not (
+            LIST_SHRINK_FLOOR <= len(head) / len(base) <= LIST_GROWTH_CEILING
+        ):
+            return f"{path} list length {len(base)} -> {len(head)} out of bounds"
     return None
 
 
