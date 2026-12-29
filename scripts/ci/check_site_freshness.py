@@ -62,7 +62,7 @@ def main(argv=None) -> int:
     )
     try:
         age = stamp_age_days(Path(args.path), today)
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:
         print(f"::error::site freshness unknown: {exc}", file=sys.stderr)
         return 1
     if age > args.max_age_days:
