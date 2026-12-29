@@ -39,6 +39,12 @@
           "string",
           "null"
         ]
+      },
+      "date": {
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "additionalProperties": true
