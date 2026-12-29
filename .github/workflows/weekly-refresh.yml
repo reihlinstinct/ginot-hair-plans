@@ -47,7 +47,12 @@ jobs:
         id: guard
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/ci/pending_data_pr.py --repo "$GITHUB_REPOSITORY" --prefix weekly-refresh/
+        # A pending PR older than 30h fails the run red instead of skipping
+        # green. The guard runs before each weekly fetch, so a PR still open at
+        # the next scheduled run has already blocked a full cycle; that run is
+        # the one that goes red, naming the PRs and their ages. Nothing is
+        # fetched on that path, so a red run cannot stack a second PR.
+        run: python3 scripts/ci/pending_data_pr.py --repo "$GITHUB_REPOSITORY" --prefix weekly-refresh/ --max-age-hours 30
 
       - name: Skip notice while a data PR awaits merge
         if: ${{ steps.guard.outputs.pending == 'true' }}
@@ -141,3 +146,16 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/ci/run_summary.py
+
+      - name: Fail when the published site is older than one refresh cycle
+        # A skipped refresh still reports success (#564 guard). Between
+        # 2026-12-15 and 2026-12-28 that left docs/data.json stamped
+        # 2026-12-15 with no red check anywhere; this reads the stamp the site
+        # itself shows and fails the run when it is too old to be a refresh.
+        # Only on a skipped refresh, and only while the workflow is enabled: a
+        # deliberately disabled refresh must not turn this red. When the
+        # refresh job did run, its data leaves as a PR and merges after this
+        # run, so the stamp here would be stale by design. A week of slack lets
+        # that merge land; past 8 days the site itself is stale.
+        if: ${{ needs.refresh.result == 'skipped' && vars.WEEKLY_REFRESH_ENABLED != 'false' }}
+        run: python3 scripts/ci/check_site_freshness.py --path docs/data.json --max-age-days 8
