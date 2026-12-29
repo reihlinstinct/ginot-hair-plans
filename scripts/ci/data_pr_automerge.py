@@ -179,6 +179,10 @@ PUBLICATIONS_ACTIVE_PATHS = frozenset(
     {"data/publications_active.json", "docs/publications_active.json"}
 )
 PUBLICATIONS_ALERT_PATH = "data/publications_new_latest.json"
+# The alert payload is a dict whose key set is part of its contract, so the one
+# key the producer added for the explanation above may be added to it; no other
+# key may appear or disappear, and the added key is the only allowance.
+PUBLICATIONS_ALERT_NEW_KEYS = frozenset({"dropped_out_of_polygon"})
 
 
 def gh_api(path: str, method: str = "GET", payload: dict | None = None) -> object:
@@ -264,6 +268,18 @@ def path_allowed(filename: str, status: str, base_files: set[str]) -> str | None
     return f"path {filename} is outside the data-only allowlist"
 
 
+def _row_identity(row: dict) -> tuple[str, object]:
+    """A baseline row's stable identity: myIndex when present, else tik_num.
+
+    The published projection keeps only PUBLIC_FIELDS and carries no myIndex,
+    so the two copies of the baseline are matched on whichever identifier the
+    file actually holds.
+    """
+    if row.get("myIndex") is not None:
+        return ("myIndex", row["myIndex"])
+    return ("tik_num", row.get("tik_num"))
+
+
 def publications_shrink_unexplained(
     base: list, head: list, alert_text: str | None
 ) -> str | None:
@@ -284,14 +300,18 @@ def publications_shrink_unexplained(
     dropped = alert.get("dropped_out_of_polygon")
     if not isinstance(dropped, list):
         return "alert payload has no dropped_out_of_polygon list"
-    explained = {
-        row.get("myIndex")
-        for row in dropped
-        if isinstance(row, dict) and row.get("in_polygon") is False
-    }
-    kept = {row.get("myIndex") for row in head if isinstance(row, dict)}
+    explained: set[tuple[str, object]] = set()
+    for row in dropped:
+        if not isinstance(row, dict) or row.get("in_polygon") is not False:
+            continue
+        explained.add(_row_identity(row))
+        if row.get("myIndex") is not None:
+            # The projection matches on tik_num, so a recorded row explains its
+            # published counterpart as well.
+            explained.add(("tik_num", row.get("tik_num")))
+    kept = {_row_identity(row) for row in head if isinstance(row, dict)}
     removed = [
-        row for row in base if isinstance(row, dict) and row.get("myIndex") not in kept
+        row for row in base if isinstance(row, dict) and _row_identity(row) not in kept
     ]
     if not removed:
         return "no baseline row was removed, so resolution explains nothing"
@@ -301,7 +321,7 @@ def publications_shrink_unexplained(
             f"{len(settled)} removed row(s) were already resolved, so "
             "resolution does not explain their removal"
         )
-    missing = [row for row in removed if row.get("myIndex") not in explained]
+    missing = [row for row in removed if _row_identity(row) not in explained]
     if missing:
         return (
             f"{len(missing)} removed row(s) are not listed in the alert "
@@ -315,6 +335,7 @@ def json_sane(
     base_text: str,
     head_text: str,
     explain: Callable[[list, list], str | None] | None = None,
+    allow_added_keys: frozenset[str] | None = None,
 ) -> str | None:
     """None when the JSON change is structurally sane, else a reason.
 
@@ -330,7 +351,15 @@ def json_sane(
         return f"{path} changed top-level type"
     if isinstance(base, dict):
         if set(base) != set(head):
-            return f"{path} changed top-level keys"
+            added = set(head) - set(base)
+            dropped_keys = set(base) - set(head)
+            if not (
+                allow_added_keys
+                and added
+                and added <= allow_added_keys
+                and not dropped_keys
+            ):
+                return f"{path} changed top-level keys"
     elif isinstance(base, list):
         reason = None
         if not base and head:
@@ -466,7 +495,17 @@ def check_pr(repo: str, pr: dict, base_files: set[str]) -> list[str]:
                         repo, PUBLICATIONS_ALERT_PATH, head_sha
                     ),
                 )
-            sane = json_sane(filename, base_text, head_text, explain=explain)
+            sane = json_sane(
+                filename,
+                base_text,
+                head_text,
+                explain=explain,
+                allow_added_keys=(
+                    PUBLICATIONS_ALERT_NEW_KEYS
+                    if filename == PUBLICATIONS_ALERT_PATH
+                    else None
+                ),
+            )
             if sane:
                 reasons.append(sane)
 
