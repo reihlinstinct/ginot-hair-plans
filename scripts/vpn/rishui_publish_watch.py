@@ -41,18 +41,18 @@ def dropped_rows(
 ) -> list[dict]:
     """Baseline rows that left because the resolver placed them outside.
 
-    A row leaves the baseline legitimately only when its tik resolved to
-    out-of-polygon (#527). A row that simply vanished from the source is not
-    explained this way: the data-automerge guard reads this list to tell a
-    correction from a bad scrape, so silence here must keep refusing the
-    shrink.
+    A row leaves the baseline legitimately only when it was unresolved and its
+    tik then resolved to out-of-polygon (#527). A row that simply vanished from
+    the source, and a row that was already in scope, are not explained this
+    way: the data-automerge guard reads this list to tell a correction from a
+    bad scrape, so silence here must keep refusing the shrink.
     """
     kept = {r.get("myIndex") for r in in_scope}
     current = {r.get("myIndex"): r for r in new_rows}
     dropped = []
     for row in old_rows:
         index = row.get("myIndex")
-        if index in kept:
+        if index in kept or row.get("in_polygon") is not None:
             continue
         now = current.get(index)
         if not now or now.get("in_polygon") is not False:
