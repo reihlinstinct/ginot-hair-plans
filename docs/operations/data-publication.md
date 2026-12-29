@@ -36,6 +36,17 @@ ratio means nothing at that size (1 -> 4 after the 2026-12-15 to 2026-12-29
 gap), while shrinking still has to stay above half - a non-empty list may not
 empty out.
 
+The one list that may shrink past that floor is the active-publications
+baseline (`data/publications_active.json` and its `docs/` copy). A tik that
+never resolved keeps its row, and the day the resolver places it outside the
+council polygon the row leaves (issue #527), so one run can drop most of the
+file: 126 to 10 on 2026-12-29, which the floor refused and a hand merge
+resolved. The producer now records every row it dropped for that reason under
+`dropped_out_of_polygon` in `data/publications_new_latest.json`, and the guard
+allows the shrink only when each removed row was unresolved in the base and is
+listed there. A row that vanishes from the source is not explained, and the
+shrink stays refused.
+
 After the merge is confirmed, verify the deployed site's data and dates.
 Once the owner flips the Pages source to GitHub Actions and sets the
 PAGES_ACTIONS_DEPLOY repo variable (both owner decisions, #959), the
