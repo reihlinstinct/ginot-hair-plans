@@ -3,6 +3,7 @@
 All GitHub responses are fake; nothing touches the network.
 """
 
+import datetime as dt
 import importlib.util
 import json
 from pathlib import Path
@@ -294,3 +295,59 @@ def test_stalled_gh_times_out_and_fails_closed(monkeypatch):
     with pytest.raises(guard.GuardError):
         guard.pending_prs(REPO, PREFIX)
     assert seen["timeout"] == guard.GH_TIMEOUT_SECONDS
+
+
+# Section: a pending PR must not block the refresh silently forever
+
+
+def _page(items):
+    return json.dumps(items)
+
+
+def _pr(number, created):
+    return {
+        "number": number,
+        "head": {"ref": f"weekly-refresh/{number}", "repo": {"full_name": "o/r"}},
+        "created_at": created,
+    }
+
+
+def test_a_stale_pending_pr_fails_the_run(capsys):
+    def fetch(repo, base, page):
+        return _page([_pr(1241, "2026-12-15T20:46:56Z")]) if page == 1 else _page([])
+
+    now = dt.datetime(2026, 12, 29, 12, 0, tzinfo=dt.timezone.utc)
+    code = guard.main(
+        ["--repo", "o/r", "--prefix", "weekly-refresh/", "--max-age-hours", "30"],
+        fetch=fetch,
+        now=now,
+    )
+    assert code == 1
+    assert "#1241" in capsys.readouterr().err
+
+
+def test_a_fresh_pending_pr_still_skips_quietly(capsys):
+    def fetch(repo, base, page):
+        return _page([_pr(9, "2026-12-29T09:00:00Z")]) if page == 1 else _page([])
+
+    now = dt.datetime(2026, 12, 29, 12, 0, tzinfo=dt.timezone.utc)
+    code = guard.main(
+        ["--repo", "o/r", "--prefix", "weekly-refresh/", "--max-age-hours", "30"],
+        fetch=fetch,
+        now=now,
+    )
+    assert code == 0
+    assert "pending=true" in capsys.readouterr().out
+
+
+def test_a_pending_pr_without_a_timestamp_fails_closed(capsys):
+    def fetch(repo, base, page):
+        return _page([_pr(9, None)]) if page == 1 else _page([])
+
+    code = guard.main(
+        ["--repo", "o/r", "--prefix", "weekly-refresh/", "--max-age-hours", "30"],
+        fetch=fetch,
+        now=dt.datetime(2026, 12, 29, 12, 0, tzinfo=dt.timezone.utc),
+    )
+    assert code == 1
+    assert "no created_at" in capsys.readouterr().err
