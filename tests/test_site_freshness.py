@@ -67,3 +67,12 @@ def test_an_unreadable_stamp_fails_closed(tmp_path, value):
 def test_a_future_stamp_fails_closed(tmp_path):
     path = write_stamp(tmp_path / "data.json", "2027-01-05")
     assert freshness.main(["--path", str(path), "--today", "2026-12-29"]) == 1
+
+
+@pytest.mark.parametrize("payload", ["[]", '["2026-12-15"]', '"2026-12-15"'])
+def test_a_payload_that_is_not_an_object_fails_closed(tmp_path, capsys, payload):
+    """A list or a bare string has no stamp: fail with a message, not a traceback."""
+    path = tmp_path / "data.json"
+    path.write_text(payload, encoding="utf-8")
+    assert freshness.main(["--path", str(path), "--today", "2026-12-29"]) == 1
+    assert "site freshness unknown" in capsys.readouterr().err
