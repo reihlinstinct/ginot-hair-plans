@@ -1,21 +1,7 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "source": "Mavat SV4 plan pages via headless Chromium through the owner VPN",
- "changed_since_previous": [
-  {
-   "plan": "101-1095330",
-   "reasons": [
-    "טקסט העמוד השתנה",
-    "התנגדויות: 0 -> 12"
-   ]
-  },
-  {
-   "plan": "101-1386671",
-   "reasons": [
-    "סטטוסי פרסום: +1/-0"
-   ]
-  }
- ],
+ "changed_since_previous": [],
  "plans": {
   "101-0775940": {
    "deadline_text": "",
