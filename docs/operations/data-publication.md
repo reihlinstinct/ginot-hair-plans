@@ -19,10 +19,17 @@ pages (`docs/about.html`, `accessibility.html`, `email.html`, `rows.html`,
 for every non-default locale), the status-count badges (`status_conditions`,
 `status_deposit`, `status_review`, `status_decision`, `status_inproc`,
 `status_approved`, the `status_other` fallback and their `_<n>` variants, plus
-`updated`),
+`plans` and `updated`),
 `docs/reviews/` previews and talking points, `plans/<plan>/plan.json`,
 `out/` and `snapshots/latest.json`, plus the generated JSON already listed.
-Anything else still stops the merge. JSON list bounds keep a 0.5x-3x ratio for
+Anything else still stops the merge. The allowlist was swept against every
+path `ginot/refresh.py` and `ginot/page.py` can write: everything whose content
+depends on the data is on it. The constant paths (`sources.html` and
+`style.css`, written from code constants) and the `shutil.copytree` of
+`src/ginot/static` into `docs/` (scripts, stylesheets, vendor bundles, schemas,
+the published field list) stay off it on purpose: they only change with a code
+change, and a data refresh must never be able to ship unreviewed code.
+`tests/test_data_pr_automerge.py` pins both halves of that split. JSON list bounds keep a 0.5x-3x ratio for
 lists of ten or more; a shorter rolling window such as
 `docs/api/v1/changes.json` may grow by at most ten entries instead, because a
 ratio means nothing at that size (1 -> 4 after the 2026-12-15 to 2026-12-29
