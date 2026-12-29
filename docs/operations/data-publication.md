@@ -69,13 +69,17 @@ to merge.
   only its PR numbers. Review and merge, or close, that PR. Do not cancel it
   just to let a new fetch run.
 - **A pending PR goes stale:** weekly-refresh passes `--max-age-hours 30`, so
-  a PR that has held the refresh back for more than one cycle fails the run
-  red instead of skipping green again. One skipped week is allowed; a chronic
-  one is not.
-- **The published stamp is checked:** when the refresh job was skipped, the
-  summary job runs `scripts/ci/check_site_freshness.py --path docs/data.json
-  --max-age-days 8` and fails the run if the site's own `generated` date is
-  older than one cycle plus slack. This is the check that would have caught
+  a pending PR older than 30 hours fails the run red instead of skipping green.
+  The guard runs before each weekly fetch, so a PR still open at the next
+  scheduled run has already blocked a full cycle, and that run is the one that
+  goes red, naming the PRs and their ages. Nothing is fetched on that path, so
+  a red run cannot stack a second PR.
+- **The published stamp is checked:** when the refresh job was skipped and
+  `WEEKLY_REFRESH_ENABLED` is not `false`, the summary job runs
+  `scripts/ci/check_site_freshness.py --path docs/data.json --max-age-days 8`
+  and fails the run if the site's own `generated` date is older than a cycle
+  plus a day of slack. This is the backstop for a refresh that was disabled or
+  a scheduled run that never fired. This is the check that would have caught
   the 2026-12-15 to 2026-12-28 freeze: PR #1241 sat open, every scheduled run
   reported success, and `docs/data.json` stayed stamped 2026-12-15.
 - **The guard can't decide:** the run is red and fetches nothing (fail
