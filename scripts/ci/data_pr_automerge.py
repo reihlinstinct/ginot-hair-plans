@@ -113,10 +113,6 @@ ALLOWED_DOCS_PAGES = frozenset(
         "docs/og.png",
         "docs/plan-points.json",
         "docs/badge/updated.json",
-        # The only status badges ginot/refresh.py writes.
-        "docs/badge/status_conditions.json",
-        "docs/badge/status_deposit.json",
-        "docs/badge/status_review.json",
     }
     | {
         f"docs/{lang}/{page}"
@@ -136,6 +132,13 @@ ALLOWED_OUTPUT_EXACT = frozenset(
 REVIEW_IMAGE_RE = re.compile(r"docs/reviews/og_101-\d{7}\.png\Z")
 REVIEW_POINTS_RE = re.compile(r"docs/reviews/talking_points_101-\d{7}\.html\Z")
 PLAN_JSON_RE = re.compile(r"plans/101-\d{7}/plan\.json\Z")
+# The status-count badges ginot/refresh.py writes: one slug per status family
+# plus the status_other fallback, and a _<n> suffix when two statuses share a
+# slug. Nothing else under docs/badge/status_ is a refresh output.
+STATUS_BADGE_RE = re.compile(
+    r"docs/badge/status_(?:conditions|deposit|review|decision|inproc|approved|other)"
+    r"(?:_\d{1,3})?\.json\Z"
+)
 
 BADGE_RE = re.compile(r"docs/badge/parcel-[A-Za-z0-9._-]+\.json\Z")
 DATA_JSON_RE = re.compile(r"data/[A-Za-z0-9._-]+\.json\Z")
@@ -233,6 +236,7 @@ def path_allowed(filename: str, status: str, base_files: set[str]) -> str | None
         return None
     if (
         BADGE_RE.match(filename)
+        or STATUS_BADGE_RE.match(filename)
         or REVIEW_IMAGE_RE.match(filename)
         or REVIEW_POINTS_RE.match(filename)
         or PLAN_JSON_RE.match(filename)
