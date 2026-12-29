@@ -33,6 +33,7 @@ Only PR numbers are printed, never titles, bodies or branch names.
 """
 
 import argparse
+import datetime as dt
 import json
 import os
 import subprocess
@@ -71,8 +72,8 @@ def _gh_page(repo, base, page):
     return r.stdout
 
 
-def pending_prs(repo, prefix, base=None, fetch=_gh_page):
-    """Return sorted numbers of same-repo open PRs whose head ref has prefix."""
+def pending_prs_detailed(repo, prefix, base=None, fetch=_gh_page):
+    """Return (number, created_at) for same-repo open PRs with the prefix."""
     if not prefix:
         raise GuardError("empty branch prefix")
     found = []
@@ -108,20 +109,70 @@ def pending_prs(repo, prefix, base=None, fetch=_gh_page):
             if not isinstance(full_name, str):
                 raise GuardError(f"malformed PR entry on page {page}")
             if full_name.lower() == repo.lower() and ref.startswith(prefix):
-                found.append(number)
+                created = pr.get("created_at")
+                found.append((number, created if isinstance(created, str) else None))
         if len(items) < PER_PAGE:
             return sorted(found)
     raise GuardError(f"more than {MAX_PAGES} pages of open PRs")
 
 
-def main(argv=None, fetch=_gh_page):
+def pending_prs(repo, prefix, base=None, fetch=_gh_page):
+    """Return sorted numbers of same-repo open PRs whose head ref has prefix."""
+    return sorted(
+        number for number, _ in pending_prs_detailed(repo, prefix, base, fetch)
+    )
+
+
+def stale_pending(detailed, max_age_hours, now):
+    """Pending PRs that have waited longer than the allowed age.
+
+    A pending PR blocks the next refresh by design (#564), but it must not do
+    so silently forever: while one sits unmerged the weekly run skips green and
+    the site goes stale with no red check (2026-12-15 to 2026-12-28).
+    """
+    stale = []
+    for number, created in detailed:
+        if not isinstance(created, str) or not created:
+            raise GuardError(f"PR #{number} has no created_at")
+        try:
+            opened = dt.datetime.fromisoformat(created.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise GuardError(f"PR #{number} has an unreadable created_at") from exc
+        if opened.tzinfo is None:
+            opened = opened.replace(tzinfo=dt.timezone.utc)
+        age = (now - opened).total_seconds() / 3600
+        if age > max_age_hours:
+            stale.append((number, round(age, 1)))
+    return stale
+
+
+def main(argv=None, fetch=_gh_page, now=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
     ap.add_argument("--prefix", required=True)
     ap.add_argument("--base", default=None)
+    ap.add_argument(
+        "--max-age-hours",
+        type=float,
+        default=None,
+        help="fail when a pending PR has awaited merge longer than this",
+    )
     args = ap.parse_args(argv)
     try:
-        prs = pending_prs(args.repo, args.prefix, args.base, fetch=fetch)
+        detailed = pending_prs_detailed(args.repo, args.prefix, args.base, fetch=fetch)
+        prs = sorted(number for number, _ in detailed)
+        if args.max_age_hours is not None and detailed:
+            moment = now or dt.datetime.now(dt.timezone.utc)
+            stale = stale_pending(detailed, args.max_age_hours, moment)
+            if stale:
+                listed = ", ".join(f"#{n} ({h}h)" for n, h in stale)
+                print(
+                    f"::error::pending data PR(s) {listed} have awaited merge longer "
+                    f"than {args.max_age_hours}h; the refresh cannot run and the site "
+                    "is going stale",
+                    file=sys.stderr,
+                )
+                return 1
     except GuardError as exc:
         print(f"::error::pending-PR guard failed closed: {exc}", file=sys.stderr)
         return 1
