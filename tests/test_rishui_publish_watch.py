@@ -318,3 +318,12 @@ def test_update_does_not_explain_a_row_that_vanished_from_the_source():
     baseline, payload, _ = watch.update(old, [dict(OLD[0])])
     assert baseline == [OLD[0]]
     assert payload["dropped_out_of_polygon"] == []
+
+
+def test_update_does_not_explain_a_row_that_was_already_in_scope():
+    """Only unresolved rows can be explained by a later resolution."""
+    old = [dict(IN_ROW), dict(UNRESOLVED_ROW)]
+    now_out = dict(IN_ROW, in_polygon=False)
+    baseline, payload, _ = watch.update(old, [now_out, dict(UNRESOLVED_ROW)])
+    assert [row["myIndex"] for row in baseline] == [UNRESOLVED_ROW["myIndex"]]
+    assert payload["dropped_out_of_polygon"] == []
