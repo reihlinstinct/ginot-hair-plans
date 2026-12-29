@@ -55,7 +55,9 @@ import re
 import subprocess
 import sys
 import urllib.parse
+from collections.abc import Callable
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
@@ -167,6 +169,16 @@ LIST_GROWTH_CEILING = 3.0
 # 3x ceiling read as a 4x jump. Short lists get an absolute bound instead.
 LIST_RATIO_FLOOR = 10
 LIST_ABSOLUTE_SLACK = 10
+# The publications baseline is the one data list that legitimately shrinks a
+# lot: a tik that never resolved keeps its row, and the day the resolver places
+# it outside the council polygon the row leaves (#527). The producer records
+# exactly those rows in the alert payload it writes in the same PR, so the
+# guard can require the explanation instead of reading a large drop as a bad
+# scrape (2026-12-29: 126 -> 10 blocked the sweep and needed a hand merge).
+PUBLICATIONS_ACTIVE_PATHS = frozenset(
+    {"data/publications_active.json", "docs/publications_active.json"}
+)
+PUBLICATIONS_ALERT_PATH = "data/publications_new_latest.json"
 
 
 def gh_api(path: str, method: str = "GET", payload: dict | None = None) -> object:
@@ -252,8 +264,63 @@ def path_allowed(filename: str, status: str, base_files: set[str]) -> str | None
     return f"path {filename} is outside the data-only allowlist"
 
 
-def json_sane(path: str, base_text: str, head_text: str) -> str | None:
-    """None when the JSON change is structurally sane, else a reason."""
+def publications_shrink_unexplained(
+    base: list, head: list, alert_text: str | None
+) -> str | None:
+    """None when every removed row is an unresolved tik resolved out of scope.
+
+    Every row the head drops must have been unresolved (``in_polygon`` null)
+    in the base, and the producer's alert payload in the same PR must list its
+    myIndex under ``dropped_out_of_polygon``. Anything else is unexplained.
+    """
+    if alert_text is None:
+        return "no alert payload in the PR to explain the drop"
+    try:
+        alert = json.loads(alert_text)
+    except json.JSONDecodeError:
+        return "alert payload no longer parses as JSON"
+    if not isinstance(alert, dict):
+        return "alert payload is not an object"
+    dropped = alert.get("dropped_out_of_polygon")
+    if not isinstance(dropped, list):
+        return "alert payload has no dropped_out_of_polygon list"
+    explained = {
+        row.get("myIndex")
+        for row in dropped
+        if isinstance(row, dict) and row.get("in_polygon") is False
+    }
+    kept = {row.get("myIndex") for row in head if isinstance(row, dict)}
+    removed = [
+        row for row in base if isinstance(row, dict) and row.get("myIndex") not in kept
+    ]
+    if not removed:
+        return "no baseline row was removed, so resolution explains nothing"
+    settled = [row for row in removed if row.get("in_polygon") is not None]
+    if settled:
+        return (
+            f"{len(settled)} removed row(s) were already resolved, so "
+            "resolution does not explain their removal"
+        )
+    missing = [row for row in removed if row.get("myIndex") not in explained]
+    if missing:
+        return (
+            f"{len(missing)} removed row(s) are not listed in the alert "
+            "payload's dropped_out_of_polygon"
+        )
+    return None
+
+
+def json_sane(
+    path: str,
+    base_text: str,
+    head_text: str,
+    explain: Callable[[list, list], str | None] | None = None,
+) -> str | None:
+    """None when the JSON change is structurally sane, else a reason.
+
+    `explain` lets one named list justify a shrink: it receives the parsed
+    base and head lists and returns None when the drop is explained.
+    """
     try:
         base = json.loads(base_text)
         head = json.loads(head_text)
@@ -265,27 +332,34 @@ def json_sane(path: str, base_text: str, head_text: str) -> str | None:
         if set(base) != set(head):
             return f"{path} changed top-level keys"
     elif isinstance(base, list):
+        reason = None
         if not base and head:
-            return f"{path} list grew from empty"
-        if base:
+            reason = f"{path} list grew from empty"
+        elif base:
             if len(base) < LIST_RATIO_FLOOR:
                 # A ratio says nothing at size one, so growth is bounded
                 # absolutely; shrinkage keeps the ratio floor, which also
                 # refuses a non-empty list emptying out.
                 if len(head) - len(base) > LIST_ABSOLUTE_SLACK:
-                    return (
+                    reason = (
                         f"{path} list length {len(base)} -> {len(head)} grows "
                         f"more than {LIST_ABSOLUTE_SLACK} entries"
                     )
-                if len(head) < len(base) * LIST_SHRINK_FLOOR:
-                    return (
+                elif len(head) < len(base) * LIST_SHRINK_FLOOR:
+                    reason = (
                         f"{path} list length {len(base)} -> {len(head)} "
                         "shrinks below half"
                     )
             elif not (
                 LIST_SHRINK_FLOOR <= len(head) / len(base) <= LIST_GROWTH_CEILING
             ):
-                return f"{path} list length {len(base)} -> {len(head)} out of bounds"
+                reason = f"{path} list length {len(base)} -> {len(head)} out of bounds"
+        if reason and explain is not None and len(head) < len(base):
+            unexplained = explain(base, head)
+            if unexplained is None:
+                return None
+            return f"{reason}; {unexplained}"
+        return reason
     return None
 
 
@@ -384,7 +458,15 @@ def check_pr(repo: str, pr: dict, base_files: set[str]) -> list[str]:
             if hit:
                 reasons.append(f"{filename}: {hit}")
         if filename.endswith(".json"):
-            sane = json_sane(filename, base_text, head_text)
+            explain = None
+            if filename in PUBLICATIONS_ACTIVE_PATHS:
+                explain = partial(
+                    publications_shrink_unexplained,
+                    alert_text=file_text_at_ref(
+                        repo, PUBLICATIONS_ALERT_PATH, head_sha
+                    ),
+                )
+            sane = json_sane(filename, base_text, head_text, explain=explain)
             if sane:
                 reasons.append(sane)
 
