@@ -113,6 +113,9 @@ ALLOWED_DOCS_PAGES = frozenset(
         "docs/og.png",
         "docs/plan-points.json",
         "docs/badge/updated.json",
+        # The plan-count badge ginot/refresh.py writes every run; its message is
+        # the plan count, so it changes whenever the data does.
+        "docs/badge/plans.json",
     }
     | {
         f"docs/{lang}/{page}"
