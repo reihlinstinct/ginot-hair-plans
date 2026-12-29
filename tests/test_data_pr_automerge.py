@@ -74,11 +74,71 @@ def test_allowlist_accepts_new_badge_files():
 @pytest.mark.parametrize(
     "filename",
     [
+        # Rendered site outputs the weekly refresh regenerates (#1295 refused 73).
+        "docs/about.html",
+        "docs/accessibility.html",
+        "docs/email.html",
+        "docs/rows.html",
+        "docs/feed.xml",
+        "docs/open.json",
+        "docs/og.png",
+        "docs/plan-points.json",
+        "docs/en/about.html",
+        "docs/ru/rows.html",
+        "docs/badge/plans.json",
+        "docs/badge/status_conditions.json",
+        "docs/badge/status_deposit.json",
+        "docs/badge/status_review.json",
+        "docs/badge/status_decision.json",
+        "docs/badge/status_inproc.json",
+        "docs/badge/status_approved.json",
+        "docs/badge/status_other.json",
+        "docs/badge/status_other_417.json",
+        "docs/badge/updated.json",
+        "docs/reviews/og_101-1590439.png",
+        "docs/reviews/talking_points_101-1590439.html",
+        "plans/101-1366053/plan.json",
+        "out/changes.json",
+        "out/ginot_hair_plans.csv",
+        "out/ginot_hair_plans.xlsx",
+        "snapshots/latest.json",
+    ],
+)
+def test_allowlist_accepts_refresh_outputs(filename):
+    assert path_allowed(filename, "modified", BASE_FILES) is None
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "docs/evil.html",
+        "docs/design/rows.html",
+        "docs/badge/status_unknown.json",
+        "docs/reviews/og_999999.png",
+        "docs/reviews/talking_points_101-1590439.js",
+        "plans/101-1366053/other.json",
+        "plans/101-1366053/plan.json.bak",
+        "out/secret.txt",
+        "out/changes.json.bak",
+        "snapshots/old.json",
+    ],
+)
+def test_allowlist_rejects_paths_that_look_like_refresh_outputs(filename):
+    assert path_allowed(filename, "modified", BASE_FILES) is not None
+
+
+def test_allowlist_still_rejects_added_refresh_outputs():
+    assert path_allowed("out/changes.json", "added", BASE_FILES) is not None
+    assert path_allowed("plans/101-1366053/plan.json", "added", BASE_FILES) is not None
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
         "src/ginot/i18n/__init__.py",
         "scripts/ci/data_pr_automerge.py",
         ".github/workflows/data-automerge.yml",
         "tests/test_data_pr_automerge.py",
-        "docs/about.html",
         "docs/design/anything.md",
         "docs/TRIAGE.md",
         "docs/filter-links.js",
@@ -110,6 +170,47 @@ def test_json_sane_accepts_list_growth_within_bounds():
     base = json.dumps([1, 2, 3, 4])
     head = json.dumps([1, 2, 3, 4, 5, 6])
     assert json_sane("data/x.json", base, head) is None
+
+
+def test_json_sane_accepts_small_window_growth():
+    """docs/api/v1/changes.json held 1 entry and grew to 4 over a two-week gap."""
+    assert (
+        json_sane("docs/api/v1/changes.json", json.dumps([1]), json.dumps([1, 2, 3, 4]))
+        is None
+    )
+
+
+@pytest.mark.parametrize("base_len,head_len", [(9, 0), (1, 0), (9, 4), (4, 1)])
+def test_json_sane_refuses_a_short_list_shrinking_below_half(base_len, head_len):
+    """A short list may grow by slack, but it may not empty out or halve away."""
+    assert (
+        json_sane(
+            "docs/api/v1/changes.json",
+            json.dumps(list(range(base_len))),
+            json.dumps(list(range(head_len))),
+        )
+        is not None
+    )
+
+
+def test_json_sane_accepts_a_short_list_shrinking_within_half():
+    assert (
+        json_sane(
+            "docs/api/v1/changes.json",
+            json.dumps(list(range(9))),
+            json.dumps(list(range(5))),
+        )
+        is None
+    )
+
+
+def test_json_sane_rejects_small_list_moving_more_than_the_slack():
+    assert (
+        json_sane(
+            "docs/api/v1/changes.json", json.dumps([1]), json.dumps(list(range(20)))
+        )
+        is not None
+    )
 
 
 def test_json_sane_rejects_mass_shrink():
@@ -612,3 +713,85 @@ def test_stuck_skips_keeps_the_age_rule_for_non_check_waits():
     assert data_pr_automerge.stuck_skips(skipped, 0, {7: 600}) == {
         7: ["mergeable=None"]
     }
+
+
+# Section: the full sweep of what the refresh writes (review on #1297)
+#
+# Every path ginot/refresh.py and ginot/page.py can put on disk, split by
+# whether its CONTENT depends on the data. The data-derived ones must pass the
+# allowlist; the constant and static-copy ones must not, because allowing them
+# would let an unreviewed data PR change a shipped page, script or stylesheet.
+
+REFRESH_DATA_PATHS = [
+    # rendered pages, per default and non-default locale
+    "docs/index.html",
+    "docs/permits.html",
+    "docs/permits-default.html",
+    "docs/about.html",
+    "docs/accessibility.html",
+    "docs/email.html",
+    "docs/rows.html",
+    "docs/en/index.html",
+    "docs/en/about.html",
+    "docs/en/rows.html",
+    "docs/am/index.html",
+    # generated JSON and the API surface
+    "docs/index.json",
+    "docs/data.json",
+    "docs/open.json",
+    "docs/plan-points.json",
+    "docs/permit-ids.json",
+    "docs/permit-points.json",
+    "docs/publications_active.json",
+    "docs/api/v1/plans.json",
+    "docs/api/v1/permits.json",
+    "docs/api/v1/changes.json",
+    "docs/api/v1/meta.json",
+    # feed, social image and the review previews
+    "docs/feed.xml",
+    "docs/og.png",
+    "docs/reviews/og_101-1590439.png",
+    "docs/reviews/talking_points_101-1590439.html",
+    # badges: the plan count, the updated stamp, the status families
+    "docs/badge/plans.json",
+    "docs/badge/updated.json",
+    "docs/badge/status_conditions.json",
+    "docs/badge/status_deposit.json",
+    "docs/badge/status_review.json",
+    "docs/badge/status_decision.json",
+    "docs/badge/status_inproc.json",
+    "docs/badge/status_approved.json",
+    "docs/badge/status_other.json",
+    "docs/badge/status_other_417.json",
+    # outputs and the snapshot
+    "out/changes.json",
+    "out/ginot_hair_plans.csv",
+    "out/ginot_hair_plans.xlsx",
+    "snapshots/latest.json",
+]
+
+REFRESH_CONSTANT_PATHS = [
+    # Written from a code constant every run, so a change here means a code
+    # change and belongs in a reviewed PR, not in a data refresh.
+    "docs/sources.html",
+    "docs/style.css",
+    # shutil.copytree(src/ginot/static, docs/): identical to main unless the
+    # static source changed, which again is a code change.
+    "docs/API.md",
+    "docs/filter-links.js",
+    "docs/plan-map.css",
+    "docs/plan-map.js",
+    "docs/public-api-fields.json",
+    "docs/vendor/xlsx.full.min.js",
+    "docs/api/v1/schema/changes.schema.json",
+]
+
+
+@pytest.mark.parametrize("filename", REFRESH_DATA_PATHS)
+def test_every_data_derived_refresh_path_is_allowed(filename):
+    assert path_allowed(filename, "modified", BASE_FILES) is None
+
+
+@pytest.mark.parametrize("filename", REFRESH_CONSTANT_PATHS)
+def test_constant_and_static_refresh_paths_stay_refused(filename):
+    assert path_allowed(filename, "modified", BASE_FILES) is not None
