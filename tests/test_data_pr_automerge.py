@@ -1019,6 +1019,15 @@ def test_head_age_minutes_is_none_when_the_commit_has_no_date(monkeypatch):
     assert data_pr_automerge.head_age_minutes("o/r", "abc") is None
 
 
+@pytest.mark.parametrize("stamp", [None, 20261227, [], {"date": "x"}])
+def test_head_age_minutes_is_none_when_the_date_is_not_a_string(monkeypatch, stamp):
+    # A null or non-string date raised AttributeError on .replace, which the
+    # sweep did not catch, so a malformed payload aborted the cycle (#1316).
+    payload = {"commit": {"committer": {"date": stamp}}}
+    monkeypatch.setattr(data_pr_automerge, "gh_api", lambda path: payload)
+    assert data_pr_automerge.head_age_minutes("o/r", "abc") is None
+
+
 def test_report_notes_names_an_unjudged_pr():
     notes = data_pr_automerge.report_notes({7}, {}, 0)
     assert notes and "#7" in notes[0] and "treated them as fresh" in notes[0]
