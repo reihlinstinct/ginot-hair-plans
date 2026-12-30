@@ -619,7 +619,7 @@ def test_fallback_places_a_row_by_its_address_and_neighborhood():
     assert rows[0]["in_polygon"] is True
     assert rows[0]["in_polygon_source"] == rishui_publish.ADDRESS_PARCEL_SOURCE
     assert rows[1].get("in_polygon") is None  # label disagrees with the suffix
-    assert rows[2]["in_polygon"] is True  # no label: the single match stands
+    assert rows[2].get("in_polygon") is None  # no label: stays unresolved
 
 
 def test_fallback_refuses_an_address_with_two_parcels():
@@ -639,6 +639,22 @@ def test_fallback_refuses_an_address_with_two_parcels():
     ]
     rishui_publish.resolve_parcel_fallbacks(rows, address, {(30024, 47), (30024, 99)})
     assert rows[0].get("in_polygon") is None
+
+
+def test_fallback_leaves_label_less_rows_unresolved():
+    rows = [
+        {
+            "tik_num": "x",
+            "neighborhood": None,
+            "street": "רבי מאיר",
+            "house_number": "6",
+        }
+    ]
+    rishui_publish.resolve_parcel_fallbacks(
+        rows, {("רבי מאיר", "6"): [((30005, 78), "קטמון הישנה")]}, {(30005, 78)}
+    )
+    assert rows[0].get("in_polygon") is None
+    assert "in_polygon_source" not in rows[0]
 
 
 def test_fallback_leaves_out_of_scope_labels_alone():
