@@ -1003,12 +1003,58 @@ def test_head_age_minutes_reads_the_commit_timestamp(monkeypatch):
     assert data_pr_automerge.head_age_minutes("o/r", "abc", now) == 60
 
 
-def test_head_age_minutes_is_none_when_the_commit_is_unreadable(monkeypatch):
+def test_head_age_minutes_raises_when_the_lookup_fails(monkeypatch):
+    # A failed request is not "no timestamp": treating it as fresh is how a
+    # persistent lookup failure stayed invisible (#1279).
     def boom(path):
         raise RuntimeError("boom")
 
     monkeypatch.setattr(data_pr_automerge, "gh_api", boom)
+    with pytest.raises(RuntimeError):
+        data_pr_automerge.head_age_minutes("o/r", "abc")
+
+
+def test_head_age_minutes_is_none_when_the_commit_has_no_date(monkeypatch):
+    monkeypatch.setattr(data_pr_automerge, "gh_api", lambda path: {"commit": {}})
     assert data_pr_automerge.head_age_minutes("o/r", "abc") is None
+
+
+def test_report_notes_names_an_unjudged_pr():
+    notes = data_pr_automerge.report_notes({7}, {}, 0)
+    assert notes and "#7" in notes[0] and "treated them as fresh" in notes[0]
+
+
+def test_report_notes_names_an_audit_failure_that_merged_anyway():
+    # The run merges one PR, then cannot post the next audit comment; the
+    # failure is recorded but the exit stays 0, so it has to be said out loud
+    # (#1279).
+    notes = data_pr_automerge.report_notes(set(), {9: "500"}, 1)
+    assert notes and "#9" in notes[0] and "exits 0" in notes[0]
+
+
+def test_report_notes_is_quiet_when_there_is_nothing_to_say():
+    assert data_pr_automerge.report_notes(set(), {}, 0) == []
+    # With nothing merged the audit failure already fails the run through
+    # stuck_skips, so no note is needed.
+    assert data_pr_automerge.report_notes(set(), {9: "500"}, 0) == []
+
+
+def test_an_unjudged_age_is_reported_and_does_not_fail_the_run(monkeypatch, capsys):
+    def check(repo, pr, base_files):
+        return ["mergeable=None"]
+
+    _patch_sweep(monkeypatch, check)
+
+    def boom(path, method="GET", payload=None):
+        if path.startswith("repos/o/r/commits/"):
+            raise RuntimeError("commits lookup failed")
+        return {"tree": []}
+
+    monkeypatch.setattr(data_pr_automerge, "gh_api", boom)
+    assert data_pr_automerge.main() == 0
+    out = capsys.readouterr().out
+    assert "head age unavailable" in out
+    assert "the stall block treated them as fresh" in out
 
 
 def test_a_failed_audit_comment_is_recorded_as_stuck():

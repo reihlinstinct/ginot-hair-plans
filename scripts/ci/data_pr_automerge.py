@@ -611,15 +611,49 @@ def stuck_skips(
 
 
 def head_age_minutes(repo: str, sha: str, now: datetime | None = None) -> int | None:
-    """Minutes since the head commit was committed, or None when unknown."""
+    """Minutes since the head commit was committed, or None when it has no date.
+
+    A failed lookup raises rather than returning None. "The API would not tell
+    me the age" and "this commit carries no usable timestamp" are different
+    facts, and only the second one is safe to treat as fresh: a persistent
+    lookup failure used to look exactly like a healthy queue (#1279).
+    """
+    commit = gh_api(f"repos/{repo}/commits/{sha}")
     try:
-        commit = gh_api(f"repos/{repo}/commits/{sha}")
         stamp = commit["commit"]["committer"]["date"]
         committed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-    except (RuntimeError, KeyError, TypeError, ValueError):
+    except (KeyError, TypeError, ValueError):
         return None
     now = now or datetime.now(timezone.utc)
     return int((now - committed).total_seconds() // 60)
+
+
+def report_notes(
+    unjudged: set[int],
+    audit_failures: dict[int, str],
+    merged: int,
+) -> list[str]:
+    """Lines the sweep prints when it could not judge or record a PR.
+
+    Neither case changes the exit code. The stall block fails a run only for a
+    reason a later run cannot clear; these two are reported instead, so the
+    cycle is not silent while the run stays green (#1279).
+    """
+    notes: list[str] = []
+    if unjudged:
+        notes.append(
+            "WARNING: head age unavailable for "
+            + ", ".join(f"#{number}" for number in sorted(unjudged))
+            + " - the stall block treated them as fresh for this run"
+        )
+    if audit_failures and merged:
+        notes.append(
+            "WARNING: the audit comment did not post for "
+            + ", ".join(f"#{number}" for number in sorted(audit_failures))
+            + f", and this run merged {merged} other PR(s), so it exits 0; "
+            "the next scheduled run retries"
+        )
+    return notes
 
 
 def main() -> int:
@@ -656,6 +690,8 @@ def main() -> int:
     merged = 0
     skipped: dict[int, list[str]] = {}
     waited: dict[int, int] = {}
+    unjudged: set[int] = set()
+    audit_failures: dict[int, str] = {}
     for pr in sorted(pulls, key=lambda item: item["number"]):
         number, head_sha = pr["number"], pr["head"]["sha"]
         try:
@@ -668,7 +704,15 @@ def main() -> int:
         if reasons:
             skipped[number] = reasons
             if any(wait_reason(reason) for reason in reasons):
-                age = head_age_minutes(args.repo, head_sha)
+                try:
+                    age = head_age_minutes(args.repo, head_sha)
+                except RuntimeError as error:
+                    age = None
+                    unjudged.add(number)
+                    print(
+                        f"::error title=Data automerge::PR #{number}: head age "
+                        f"unavailable ({error}); the stall block cannot judge it"
+                    )
                 if age is not None:
                     waited[number] = age
             print(f"PR #{number}: SKIP - " + "; ".join(reasons))
@@ -697,7 +741,11 @@ def main() -> int:
             # was recorded, so an empty skip map would exit 0 - the one case
             # where the failure is the guard's own (#1269).
             skipped[number] = [f"audit comment failed: {error}"]
-            print(f"PR #{number}: audit comment failed: {error}")
+            audit_failures[number] = str(error)
+            print(
+                f"::error title=Data automerge::PR #{number}: audit comment "
+                f"failed ({error})"
+            )
             continue
         output_path = os.environ.get("GITHUB_OUTPUT")
         if output_path:
@@ -712,6 +760,8 @@ def main() -> int:
         if merged >= args.max_merges:
             break
     print(f"done: {merged} eligible, {len(pulls)} candidate(s)")
+    for note in report_notes(unjudged, audit_failures, merged):
+        print(note)
     stuck = stuck_skips(skipped, merged, waited)
     if stuck:
         print(
