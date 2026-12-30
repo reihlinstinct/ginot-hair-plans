@@ -24,6 +24,7 @@ from rishui_publish import (
     load_tik_parcels,
     load_tik_publication_windows,
     resolve_in_polygon,
+    resolve_parcel_fallbacks,
 )
 
 
@@ -138,14 +139,15 @@ def main(argv: list[str] | None = None) -> int:
 
     old_rows = load_rows(Path(args.old))
     new_rows = json.loads(Path(args.new).read_text(encoding="utf-8"))
-    resolve_in_polygon(
-        new_rows,
-        load_tik_parcels(Path(args.permits)),
-        load_parcel_keys(Path(args.parcels)),
-        load_address_parcels(Path(args.permits)),
-    )
+    parcel_keys = load_parcel_keys(Path(args.parcels))
+    resolve_in_polygon(new_rows, load_tik_parcels(Path(args.permits)), parcel_keys)
     resolve_official_points(
         new_rows, load_points(Path(args.point_evidence)), Path(args.council), SCOPE_SCHN
+    )
+    # Curated point evidence runs first and is never overruled; the declared
+    # parcel and address fallbacks only fill what is still unknown.
+    resolve_parcel_fallbacks(
+        new_rows, load_address_parcels(Path(args.permits)), parcel_keys
     )
     fill_deadlines(new_rows, load_tik_publication_windows(Path(args.permits)))
     baseline, payload, seeded = update(old_rows, new_rows)
