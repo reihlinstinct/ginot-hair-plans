@@ -67,7 +67,7 @@ from ginot import i18n
 GH_TIMEOUT_SECONDS = 60
 # GitHub computes a PR's mergeability lazily, so a read right after a push or a
 # base update returns null. Poll it a few times inside the sweep before calling
-# the PR stuck: five reads fifteen seconds apart is longer than GitHub usually
+# the PR stuck: four reads five seconds apart is longer than GitHub usually
 # needs and short enough that one candidate still fits the job budget (#1312).
 MERGEABLE_POLL_ATTEMPTS = 4
 MERGEABLE_POLL_SECONDS = 5.0
