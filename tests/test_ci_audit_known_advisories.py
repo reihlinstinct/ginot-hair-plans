@@ -56,7 +56,8 @@ def test_any_other_advisory_still_fails_the_lane(tmp_path, capsys):
 
 def test_clean_audit_passes(tmp_path, capsys):
     path = write(
-        tmp_path, {"dependencies": [{"name": "pillow", "version": "13.0.0", "vulns": []}]}
+        tmp_path,
+        {"dependencies": [{"name": "pillow", "version": "13.0.0", "vulns": []}]},
     )
     assert audit.main([str(path)]) == 0
     assert "no advisories reported" in capsys.readouterr().out
