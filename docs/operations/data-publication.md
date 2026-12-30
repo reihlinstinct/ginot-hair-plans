@@ -91,6 +91,26 @@ Audit-result still stages reviewed PRs; mavat-watch and mirror-ingest stage
 data PRs for the guarded automerge.
 Permit-feed successor routing remains fail-closed pending #565.
 
+## Publication deadlines and the parcel fallback (#1310)
+
+The active-publications baseline is built from the municipal publications page,
+which records an objection-end date (`PD900`) for only some rows: for most, the
+column is empty. Two other official sources fill the gap. The permit feed for
+the same case carries `publication_start` and `publication_end_planned`, and the
+watch copies the end date into `objection_deadline` when the page states none,
+stamping `objection_deadline_source = "permit_feed_publication_end"`. A date the
+page does state is never overwritten (1971/0766.04: published 2026-12-13, ends
+2027-01-19).
+
+Placement has the same problem. A publication's case number is often missing
+from the permit feed, which used to leave an in-area publication unresolved.
+The resolver now falls back, in order, to the parcel the row itself declares
+("גוש 30024 חלקה 47" in its place description) and to the parcel the feed holds
+for the same street and house number, and marks the result with
+`in_polygon_source` (`declared_parcel`, `address_parcel_fallback`). An address
+the feed gives more than one parcel for is left unresolved rather than guessed,
+and a parcel the case number already resolves is never overruled.
+
 ## One pending data PR at a time (#564)
 
 weekly-refresh, mavat-watch (check mode), mirror-ingest and permit-feed start with a
