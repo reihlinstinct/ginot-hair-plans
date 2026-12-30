@@ -535,6 +535,16 @@ def check_still_running(reason: str) -> bool:
     return reason.startswith("check ") and " still " in reason
 
 
+def check_in_progress(reason: str) -> bool:
+    """True for a check at the head that a runner is actively working on.
+
+    `queued`, `waiting`, `pending` and `requested` all mean no runner has
+    picked the job up; `in_progress` means one has, so it is evidence of
+    progress rather than a stall (#1276).
+    """
+    return check_still_running(reason) and " still in_progress" in reason
+
+
 def wait_reason(reason: str) -> bool:
     """True for the skip reasons a later run can clear on its own.
 
@@ -556,15 +566,20 @@ def self_resolving(reason: str, waited_minutes: int | None = None) -> bool:
     A wait is self-resolving only while it is fresh. Past one scheduling cycle
     the same reason means nothing is going to produce the checks or resolve the
     mergeable state, and the PR would sit at "0 eligible" with exit 0 forever -
-    the silent stall the fail block exists to remove (#1269). That applies to a
-    check that is still running too: workflow_run normally re-evaluates the
-    guard when it completes, but a check held by a required approval, a runner
-    outage or a run that never reports does not complete, and then nothing
-    wakes the sweep again. An unknown age is treated as fresh, so a missing
+    the silent stall the fail block exists to remove (#1269).
+
+    One exception, and it is a distinction rather than a relaxation: a check
+    that a runner is actively working on (`in_progress`) is progress, and
+    workflow_run re-evaluates the guard when it completes, so its age says
+    nothing about whether the queue is stuck (#1276). A check that is still
+    `queued`, `waiting` or `pending` has no runner and can sit there forever,
+    so it keeps the bound. An unknown age is treated as fresh, so a missing
     timestamp never turns a healthy queue red.
     """
     if not wait_reason(reason):
         return False
+    if check_in_progress(reason):
+        return True
     if waited_minutes is None:
         return True
     return waited_minutes <= WAIT_CYCLE_MINUTES
@@ -577,10 +592,12 @@ def stuck_skips(
 ) -> dict[int, list[str]]:
     """Skipped PRs that a scheduled run will not clear, when nothing merged.
 
-    A PR is waiting, not stuck, while any of its wait reasons is still fresh -
-    including a check at the head that is still running. Failing the sweep
-    during an ordinary CI run would turn every data PR into a red auto-merge
-    run. Past one cycle the same reason is reported instead (#1269).
+    A PR is waiting, not stuck, while any of its wait reasons is still fresh,
+    and a check a runner is working on is a wait at any age because a later
+    workflow_run clears it (#1276). Failing the sweep during an ordinary CI run
+    would turn every data PR into a red auto-merge run. Past one cycle an
+    unresolvable reason - no check runs at head, mergeable=None, a check that
+    is still queued - is reported instead (#1269).
     """
     if merged:
         return {}
