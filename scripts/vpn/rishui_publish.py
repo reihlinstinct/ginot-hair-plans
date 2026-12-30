@@ -417,7 +417,9 @@ def resolve_parcel_fallbacks(
         if row.get("in_polygon") is not None:
             continue
         label = row.get("neighborhood")
-        if label and label not in SCOPE_SCHN:
+        # No label means nothing in the row can be tested against the scope
+        # list, so it stays unresolved - the same rule the parcel join follows.
+        if not label or label not in SCOPE_SCHN:
             continue
         parcel = parse_declared_parcel(row)
         source = DECLARED_PARCEL_SOURCE if parcel is not None else None
@@ -425,11 +427,7 @@ def resolve_parcel_fallbacks(
             street = re.sub(r"\s+", " ", str(row.get("street") or "")).strip()
             house = str(row.get("house_number") or "").strip()
             entries = address_parcels.get((street, house), [])
-            matching = {
-                candidate
-                for candidate, suffix in entries
-                if label is None or label in suffix
-            }
+            matching = {candidate for candidate, suffix in entries if label in suffix}
             if len(matching) == 1:
                 parcel = next(iter(matching))
                 source = ADDRESS_PARCEL_SOURCE
