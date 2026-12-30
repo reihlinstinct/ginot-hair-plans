@@ -55,7 +55,10 @@ def test_any_other_advisory_still_fails_the_lane(tmp_path, capsys):
 
 
 def test_clean_audit_passes(tmp_path, capsys):
-    path = write(tmp_path, {"dependencies": [{"name": "pillow", "version": "13.0.0"}]})
+    path = write(
+        tmp_path,
+        {"dependencies": [{"name": "pillow", "version": "13.0.0", "vulns": []}]},
+    )
     assert audit.main([str(path)]) == 0
     assert "no advisories reported" in capsys.readouterr().out
 
@@ -101,6 +104,20 @@ def test_dependency_entry_without_a_name_fails_closed(tmp_path, capsys):
     path = write(tmp_path, {"dependencies": [{"version": "1.0", "vulns": []}]})
     assert audit.main([str(path)]) == 1
     assert "has no name" in capsys.readouterr().out
+
+
+def test_dependency_entry_with_a_blank_name_fails_closed(tmp_path, capsys):
+    # An empty name satisfies isinstance(str) but names nothing (#1278).
+    path = write(tmp_path, {"dependencies": [{"name": "  ", "vulns": []}]})
+    assert audit.main([str(path)]) == 1
+    assert "blank name" in capsys.readouterr().out
+
+
+def test_dependency_entry_without_a_vulns_field_fails_closed(tmp_path, capsys):
+    # A missing key is a truncated or changed shape, not "no advisories" (#1278).
+    path = write(tmp_path, {"dependencies": [{"name": "pillow", "version": "1.0"}]})
+    assert audit.main([str(path)]) == 1
+    assert "has no vulns field" in capsys.readouterr().out
 
 
 def test_non_list_vulns_fails_closed(tmp_path, capsys):
