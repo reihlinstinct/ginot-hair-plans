@@ -529,3 +529,151 @@ def test_watch_workflow_fetches_with_the_interpreter_that_has_the_lock():
     ]
     assert fetch, "fetch command not found in the watch workflow"
     assert all('sudo "$(command -v python3)"' in line for line in fetch), fetch
+
+
+# Section: address/parcel fallback and the permit-feed deadline (#1310)
+
+
+def test_split_address_reads_the_feed_shape():
+    assert rishui_publish.split_address("רבי מאיר 6 קטמון הישנה") == ("רבי מאיר", "6")
+    assert rishui_publish.split_address("הרב חיים ברלין 2 קריית שמואל") == (
+        "הרב חיים ברלין",
+        "2",
+    )
+    assert rishui_publish.split_address("הרב חיים ברלין קריית שמואל") is None
+
+
+def test_load_address_parcels_keeps_only_agreed_addresses(tmp_path):
+    permits = tmp_path / "permits.json"
+    permits.write_text(
+        json.dumps(
+            [
+                {"address": "רבי מאיר 6 קטמון הישנה", "gush": 30005, "helka": 78},
+                {"address": "רבי מאיר 6 קטמון הישנה", "gush": 30005, "helka": 78},
+                {"address": "קרן היסוד 18 טלביה", "gush": 30027, "helka": 50},
+                {"address": "קרן היסוד 18 טלביה", "gush": 30027, "helka": 51},
+                {"address": "רחוב בלי מספר קטמון", "gush": 30005, "helka": 1},
+            ]
+        ),
+        encoding="utf-8",
+    )
+    parcels = rishui_publish.load_address_parcels(permits)
+    assert parcels == {("רבי מאיר", "6"): (30005, 78)}
+
+
+def test_parse_declared_parcel_reads_the_place_description():
+    row = {"place_description": "רחוב הרב ברלין 2 גוש 30024 חלקה 47"}
+    assert rishui_publish.parse_declared_parcel(row) == (30024, 47)
+    assert rishui_publish.parse_declared_parcel({"place_description": None}) is None
+    assert (
+        rishui_publish.parse_declared_parcel({"place_description": "גוש 30024"}) is None
+    )
+
+
+def test_resolve_in_polygon_falls_back_to_the_declared_parcel():
+    rows = [
+        {
+            "tik_num": "2026/0489.00",
+            "neighborhood": "קריית שמואל",
+            "place_description": "רחוב הרב ברלין 2 גוש 30024 חלקה 47",
+        },
+        {
+            "tik_num": "2026/0490.00",
+            "neighborhood": "קריית שמואל",
+            "place_description": "גוש 30024 חלקה 999",
+        },
+    ]
+    rishui_publish.resolve_in_polygon(rows, {}, {(30024, 47)})
+    assert [r["in_polygon"] for r in rows] == [True, False]
+    assert rows[0]["in_polygon_source"] == rishui_publish.DECLARED_PARCEL_SOURCE
+
+
+def test_resolve_in_polygon_falls_back_to_the_address_parcel():
+    rows = [
+        {
+            "tik_num": "1977/0533.06",
+            "neighborhood": "קטמון הישנה",
+            "street": "רבי מאיר",
+            "house_number": "6",
+        },
+    ]
+    rishui_publish.resolve_in_polygon(
+        rows, {}, {(30005, 78)}, {("רבי מאיר", "6"): (30005, 78)}
+    )
+    assert rows[0]["in_polygon"] is True
+    assert rows[0]["in_polygon_source"] == rishui_publish.ADDRESS_PARCEL_SOURCE
+
+
+def test_resolve_in_polygon_leaves_an_unmatched_address_unresolved():
+    rows = [
+        {
+            "tik_num": "x",
+            "neighborhood": "קטמון הישנה",
+            "street": "לא קיים",
+            "house_number": "9",
+        },
+        {
+            "tik_num": "y",
+            "neighborhood": None,
+            "street": "רבי מאיר",
+            "house_number": "6",
+        },
+    ]
+    rishui_publish.resolve_in_polygon(
+        rows, {}, {(30005, 78)}, {("רבי מאיר", "6"): (30005, 78)}
+    )
+    assert rows[0]["in_polygon"] is None
+    assert rows[1]["in_polygon"] is None  # no label: still unresolved
+    assert "in_polygon_source" not in rows[0]
+
+
+def test_known_parcel_result_is_not_overwritten_by_a_fallback():
+    rows = [
+        {
+            "tik_num": "a",
+            "neighborhood": "רחביה",
+            "street": "רבי מאיר",
+            "house_number": "6",
+            "place_description": "גוש 30005 חלקה 78",
+        },
+    ]
+    rishui_publish.resolve_in_polygon(
+        rows, {"a": (9, 9)}, {(30005, 78)}, {("רבי מאיר", "6"): (30005, 78)}
+    )
+    assert rows[0]["in_polygon"] is False
+    assert "in_polygon_source" not in rows[0]
+
+
+def test_fill_deadlines_uses_the_permit_window_without_overwriting(tmp_path):
+    permits = tmp_path / "permits.json"
+    permits.write_text(
+        json.dumps(
+            {
+                "generated": "2026-12-30",
+                "requests": [
+                    {
+                        "tik_num": "1971/0766.04",
+                        "publication_end_planned": "2027-01-19",
+                    },
+                    {"tik_num": "1997/0473.07", "publication_end_planned": ""},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    windows = rishui_publish.load_tik_publication_windows(permits)
+    assert windows == {"1971/0766.04": "2027-01-19"}
+    rows = [
+        {"tik_num": "1971/0766.04", "objection_deadline": None},
+        {"tik_num": "1997/0473.07", "objection_deadline": None},
+        {"tik_num": "2026/0001.00", "objection_deadline": "2026-12-25"},
+    ]
+    rishui_publish.fill_deadlines(rows, windows)
+    assert rows[0]["objection_deadline"] == "2027-01-19"
+    assert (
+        rows[0]["objection_deadline_source"]
+        == rishui_publish.PERMIT_FEED_DEADLINE_SOURCE
+    )
+    assert rows[1]["objection_deadline"] is None
+    assert rows[2]["objection_deadline"] == "2026-12-25"
+    assert "objection_deadline_source" not in rows[2]
