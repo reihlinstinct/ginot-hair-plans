@@ -1,108 +1,6 @@
 {
   "new_in_polygon": [
     {
-      "myIndex": 16638624,
-      "tik_num": "1971/0766.04",
-      "street": "כט בנובמבר",
-      "house_number": "25",
-      "neighborhood": "המושבה היוונית",
-      "place_description": null,
-      "publication_date": "2026-12-13",
-      "objection_deadline": null,
-      "ed700": "2026-12-10",
-      "connected_rec_id": 1276039,
-      "doc_id": null,
-      "diagnostics": {
-        "fields": {
-          "PD900": {
-            "present": true,
-            "null": true,
-            "type": "null"
-          },
-          "DocId": {
-            "present": true,
-            "null": true,
-            "type": "null"
-          },
-          "ED800": {
-            "present": true,
-            "null": false,
-            "type": "str",
-            "date_like": true
-          },
-          "ED700": {
-            "present": true,
-            "null": false,
-            "type": "str",
-            "date_like": true
-          }
-        },
-        "raw": {
-          "PD900": null,
-          "DocId": null,
-          "ED800": "2026-12-13T00:00:00",
-          "ED700": "2026-12-10T00:00:00"
-        },
-        "unexpected_keys": [
-          "description"
-        ],
-        "unexpected_keys_total": 1
-      },
-      "in_polygon": true
-    },
-    {
-      "myIndex": 16646291,
-      "tik_num": "1997/0473.07",
-      "street": "קרן היסוד",
-      "house_number": "18",
-      "neighborhood": "טלביה/המוגרבים",
-      "place_description": null,
-      "publication_date": "2026-12-17",
-      "objection_deadline": null,
-      "ed700": "2026-12-15",
-      "connected_rec_id": 1291370,
-      "doc_id": "8d85b6b9-cc32-4480-a2f6-acdf02a59526",
-      "diagnostics": {
-        "fields": {
-          "PD900": {
-            "present": true,
-            "null": true,
-            "type": "null"
-          },
-          "DocId": {
-            "present": true,
-            "null": false,
-            "type": "str"
-          },
-          "ED800": {
-            "present": true,
-            "null": false,
-            "type": "str",
-            "date_like": true
-          },
-          "ED700": {
-            "present": true,
-            "null": false,
-            "type": "str",
-            "date_like": true
-          }
-        },
-        "raw": {
-          "PD900": null,
-          "DocId": "8d85b6b9-cc32-4480-a2f6-acdf02a5",
-          "ED800": "2026-12-17T00:00:00",
-          "ED700": "2026-12-15T00:00:00"
-        },
-        "unexpected_keys": [
-          "description"
-        ],
-        "unexpected_keys_total": 1
-      },
-      "in_polygon": true
-    }
-  ],
-  "unresolved_new": [
-    {
       "myIndex": 16649219,
       "tik_num": "1977/0533.06",
       "street": "רבי מאיר",
@@ -150,7 +48,8 @@
         ],
         "unexpected_keys_total": 1
       },
-      "in_polygon": null
+      "in_polygon": true,
+      "in_polygon_source": "address_parcel_fallback"
     },
     {
       "myIndex": 16647455,
@@ -200,7 +99,10 @@
         ],
         "unexpected_keys_total": 1
       },
-      "in_polygon": null
+      "in_polygon": true,
+      "in_polygon_source": "declared_parcel"
     }
-  ]
+  ],
+  "unresolved_new": [],
+  "dropped_out_of_polygon": []
 }
