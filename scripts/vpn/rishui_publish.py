@@ -320,11 +320,13 @@ def label_matches(label: str, suffix: str) -> bool:
     Two scope labels carry a slash (טלביה/המוגרבים, נוה שאנן/ניות) while the
     feed suffix usually names one of the two, so either part may match.
     """
+    label = label.strip()
     if not label:
         return False
     if label in suffix:
         return True
-    return any(part and part in suffix for part in label.split("/"))
+    parts = [part.strip() for part in label.split("/")]
+    return any(part and part in suffix for part in parts)
 
 
 def load_permit_rows(permit_requests: Path) -> list[dict]:
