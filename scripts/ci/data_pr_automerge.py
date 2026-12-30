@@ -622,7 +622,10 @@ def head_age_minutes(repo: str, sha: str, now: datetime | None = None) -> int | 
     try:
         stamp = commit["commit"]["committer"]["date"]
         committed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-    except (KeyError, TypeError, ValueError):
+    # AttributeError covers a payload whose date is null or not a string:
+    # .replace on a non-string raises before fromisoformat ever sees it, and
+    # that must read as "no date", not abort the sweep (#1316).
+    except (AttributeError, KeyError, TypeError, ValueError):
         return None
     now = now or datetime.now(timezone.utc)
     return int((now - committed).total_seconds() // 60)
