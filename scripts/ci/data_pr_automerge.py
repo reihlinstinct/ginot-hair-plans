@@ -54,6 +54,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 from collections.abc import Callable
 from datetime import datetime, timezone
@@ -64,6 +65,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from ginot import i18n
 
 GH_TIMEOUT_SECONDS = 60
+# GitHub computes a PR's mergeability lazily, so a read right after a push or a
+# base update returns null. Poll it a few times inside the sweep before calling
+# the PR stuck: five reads fifteen seconds apart is longer than GitHub usually
+# needs and short enough that one candidate still fits the job budget (#1312).
+MERGEABLE_POLL_ATTEMPTS = 4
+MERGEABLE_POLL_SECONDS = 5.0
 MAX_PAGES = 10
 MERGE_CONCLUSIONS = {"success", "neutral", "skipped"}
 PRODUCER_PREFIXES = (
@@ -424,6 +431,24 @@ def added_line_clean(line: str) -> str | None:
     return None
 
 
+def pr_detail(repo: str, number: int) -> dict:
+    """PR detail, re-read while GitHub has not computed mergeability yet.
+
+    A single read turns the normal lazy-computation window into a stuck PR: on
+    2026-12-30 a data PR read as ``mergeable=None`` on one cycle and the next
+    cycle failed the sweep over it (#1312). Polling a bounded number of times
+    lets the ordinary case resolve inside the same sweep, and a PR that is
+    still null afterwards keeps the aged bound it had before.
+    """
+    detail = gh_api(f"repos/{repo}/pulls/{number}")
+    for _ in range(MERGEABLE_POLL_ATTEMPTS - 1):
+        if detail.get("mergeable") is not None:
+            return detail
+        time.sleep(MERGEABLE_POLL_SECONDS)
+        detail = gh_api(f"repos/{repo}/pulls/{number}")
+    return detail
+
+
 def check_pr(repo: str, pr: dict, base_files: set[str]) -> list[str]:
     """Return the list of gate failures for one candidate PR (empty = ok)."""
     reasons: list[str] = []
@@ -443,7 +468,7 @@ def check_pr(repo: str, pr: dict, base_files: set[str]) -> list[str]:
     number = pr["number"]
     head_sha = head.get("sha", "")
 
-    detail = gh_api(f"repos/{repo}/pulls/{number}")
+    detail = pr_detail(repo, number)
     if detail.get("mergeable") is not True:
         reasons.append(f"mergeable={detail.get('mergeable')}")
     reviews = gh_api_paginated(f"repos/{repo}/pulls/{number}/reviews")
