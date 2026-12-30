@@ -13,6 +13,13 @@ is true (owner policy 19.11.2026, recorded in CONTRIBUTING.md). The guard is
 fail closed: data-only paths, JSON sanity, a secrets/PII scan and exact-head
 green CI. Code and workflow changes keep the normal independent review.
 
+Mergeability is read before it counts against a PR. GitHub computes it lazily,
+so a single read right after a push returns `null`; the guard re-reads a null
+`mergeable` up to four times, five seconds apart, inside the same sweep. A PR
+still null after that keeps the one-cycle bound it had before, and a conflict
+(`mergeable=false`) is reported at once. One null read used to be enough to fail
+a run over a PR that was never conflicted (#1312).
+
 The data-only allowlist covers what the refresh itself writes: the generated
 pages (`docs/about.html`, `accessibility.html`, `email.html`, `rows.html`,
 `feed.xml`, `open.json`, `og.png`, `plan-points.json`, and the same four pages

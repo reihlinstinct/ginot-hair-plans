@@ -991,6 +991,34 @@ def test_stuck_skips_treats_an_unknown_age_as_fresh():
     assert data_pr_automerge.stuck_skips(skipped, 0, {}) == {}
 
 
+# Section: mergeability is polled before it counts as a stall (#1312)
+
+
+def test_pr_detail_polls_until_mergeability_resolves(monkeypatch):
+    answers = iter([{"mergeable": None}, {"mergeable": None}, {"mergeable": True}])
+    monkeypatch.setattr(data_pr_automerge, "gh_api", lambda path: next(answers))
+    sleeps = []
+    monkeypatch.setattr(data_pr_automerge.time, "sleep", sleeps.append)
+    assert data_pr_automerge.pr_detail("o/r", 5) == {"mergeable": True}
+    assert sleeps == [data_pr_automerge.MERGEABLE_POLL_SECONDS] * 2
+
+
+def test_pr_detail_does_not_poll_a_known_conflict(monkeypatch):
+    monkeypatch.setattr(data_pr_automerge, "gh_api", lambda path: {"mergeable": False})
+    sleeps = []
+    monkeypatch.setattr(data_pr_automerge.time, "sleep", sleeps.append)
+    assert data_pr_automerge.pr_detail("o/r", 5) == {"mergeable": False}
+    assert sleeps == []
+
+
+def test_pr_detail_gives_up_after_the_bounded_poll(monkeypatch):
+    monkeypatch.setattr(data_pr_automerge, "gh_api", lambda path: {"mergeable": None})
+    sleeps = []
+    monkeypatch.setattr(data_pr_automerge.time, "sleep", sleeps.append)
+    assert data_pr_automerge.pr_detail("o/r", 5) == {"mergeable": None}
+    assert len(sleeps) == data_pr_automerge.MERGEABLE_POLL_ATTEMPTS - 1
+
+
 def test_head_age_minutes_reads_the_commit_timestamp(monkeypatch):
     monkeypatch.setattr(
         data_pr_automerge,
