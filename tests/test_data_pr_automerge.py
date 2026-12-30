@@ -952,11 +952,32 @@ def test_a_wait_past_one_cycle_is_no_longer_self_resolving():
     )
     assert not data_pr_automerge.self_resolving("mergeable=None", 240)
     assert data_pr_automerge.self_resolving(
-        "check site-browser (webkit) still in_progress", 5
+        "check site-browser (webkit) still queued", 5
     )
     assert not data_pr_automerge.self_resolving(
-        "check site-browser (webkit) still in_progress", 240
+        "check site-browser (webkit) still queued", 240
     )
+
+
+def test_a_running_check_is_a_wait_at_any_age():
+    """A check a runner is working on is progress, and workflow_run re-evaluates
+    the guard when it finishes, so its age never makes it a stall (#1276)."""
+    for minutes in (5, data_pr_automerge.WAIT_CYCLE_MINUTES, 240, 1440):
+        assert data_pr_automerge.self_resolving(
+            "check site-browser (webkit) still in_progress", minutes
+        )
+
+
+def test_a_queued_check_keeps_the_bound():
+    """Queued, waiting and pending mean no runner picked the job up, so the
+    reason can stay unresolved forever and keeps the cycle bound (#1269)."""
+    for reason in (
+        "check CI still queued",
+        "check CI still waiting",
+        "check CI still pending",
+    ):
+        assert data_pr_automerge.self_resolving(reason, 5)
+        assert not data_pr_automerge.self_resolving(reason, 240)
 
 
 def test_stuck_skips_reports_a_stale_wait():
@@ -1009,14 +1030,19 @@ def test_stuck_skips_waits_while_a_check_is_in_flight():
     assert data_pr_automerge.stuck_skips(skipped, 0, {7: 5}) == {}
 
 
-def test_stuck_skips_reports_a_check_still_running_past_the_cycle():
-    # workflow_run never fires for a check held by a required approval, a
-    # runner outage or a run that never reports, so past one cycle the sweep
-    # has to say so instead of sitting at "0 eligible" (#1269).
-    skipped = {7: ["check site-browser (webkit) still in_progress"]}
+def test_stuck_skips_reports_a_check_still_queued_past_the_cycle():
+    # workflow_run never fires for a job no runner picked up, so past one cycle
+    # the sweep has to say so instead of sitting at "0 eligible" (#1269).
+    skipped = {7: ["check site-browser (webkit) still queued"]}
     assert data_pr_automerge.stuck_skips(skipped, 0, {7: 600}) == {
-        7: ["check site-browser (webkit) still in_progress"]
+        7: ["check site-browser (webkit) still queued"]
     }
+
+
+def test_stuck_skips_does_not_report_a_long_running_check_tree():
+    # A runner is working on it; the completion re-runs the guard (#1276).
+    skipped = {9: ["check site-browser (webkit) still in_progress"]}
+    assert data_pr_automerge.stuck_skips(skipped, 0, {9: 600}) == {}
 
 
 def test_stuck_skips_reports_settled_failures():
