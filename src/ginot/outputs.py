@@ -103,7 +103,11 @@ def row_from_feature(attrs: dict, geom: dict | None, council: Polygon | None) ->
     # is the committee's deposit DECISION date; deriving a deadline from it shows
     # a bogus statutory date for plans still awaiting publication (issue: 12/12
     # shown for plans whose deposit was only decided on 13/10/2026).
-    pub = attrs.get("pl_date_advertise") or attrs.get("pl_last_deposit_date")
+    # The ArcGIS layer calls pl_last_deposit_date "last date for deposit",
+    # not newspaper publication. Keep it as a raw field, but do not add a
+    # second objection window to it. The land feed can still supply an
+    # explicit publication when this source has none.
+    pub = attrs.get("pl_date_advertise")
     return {
         "pl_number": attrs.get("pl_number"),
         "pl_name": attrs.get("pl_name"),

@@ -86,6 +86,21 @@ def test_row_without_publication_derives_nothing():
 # Section: 60d is NOT always the conservative side (pins the documented caveat)
 
 
+def test_last_deposit_date_does_not_override_newspaper_date():
+    row = outputs.row_from_feature(
+        {
+            "pl_number": "synthetic",
+            "pl_date_advertise": _ms("2026-10-09"),
+            "pl_last_deposit_date": _ms("2026-12-11"),
+        },
+        None,
+        None,
+    )
+    assert row["pl_last_deposit_date"] == "2026-12-11"
+    assert row["objection_deadline_derived_60d_from_publication"] == "2026-12-08"
+    assert row["objection_deadline_derived_2m_from_publication"] == "2026-12-09"
+
+
 def test_60d_can_land_after_the_statutory_2m_window():
     # Publication 15.01.2027 (non-leap year): +60d is 16.03, +2 months is the
     # statutory 15.03 - the 60d field is one day LATER, so it must not be
@@ -136,6 +151,71 @@ def test_merge_land_status_sets_2m_from_latest_publication(tmp_path):
     assert out[0]["objection_deadline_derived_60d_from_publication"] == "2027-01-09"
     assert out[0]["objection_deadline_derived_2m_from_publication"] == "2027-01-10"
     assert "publication" in out[0]["deadline_source_note"]
+
+
+# Section: the land feed supplies the publication when the source has none
+
+
+def test_land_feed_supplies_the_publication_when_the_source_has_none(tmp_path):
+    """The comment on row_from_feature says the land feed can still supply an
+    explicit publication when the iplan source has none. Nothing pinned that
+    path: the row carries only the raw deposit date, so both derived fields
+    start empty and only the land deposit publication may fill them."""
+    row = outputs.row_from_feature(
+        {"pl_number": "P1", "pl_last_deposit_date": _ms("2026-10-13")}, None, None
+    )
+    assert row["pl_last_deposit_date"] == "2026-10-13"
+    assert row["objection_deadline_derived_60d_from_publication"] == ""
+    assert row["objection_deadline_derived_2m_from_publication"] == ""
+
+    land = tmp_path / "land.json"
+    land.write_text(
+        json.dumps(
+            {
+                "plans": {
+                    "P1": {
+                        "land_status": "\u05d4\u05e4\u05e7\u05d3\u05d4",
+                        "land_status_date": "2026-10-28",
+                        "land_plan_id": 7,
+                        "is_deposit_publication": True,
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    out = refresh.merge_land_status([row], str(land))
+    assert out[0]["objection_deadline_derived_60d_from_publication"] == "2026-12-27"
+    assert out[0]["objection_deadline_derived_2m_from_publication"] == "2026-12-28"
+    assert "publication" in out[0]["deadline_source_note"]
+
+
+def test_deposit_date_derives_nothing_even_when_a_land_row_exists(tmp_path):
+    """The deposit fallback stays gone after the land merge: a row whose only
+    date is pl_last_deposit_date derives nothing, whatever the land status
+    says, as long as the land row is not itself a deposit publication."""
+    row = outputs.row_from_feature(
+        {"pl_number": "P2", "pl_last_deposit_date": _ms("2026-10-13")}, None, None
+    )
+    land = tmp_path / "land.json"
+    land.write_text(
+        json.dumps(
+            {
+                "plans": {
+                    "P2": {
+                        "land_status": "\u05d4\u05d7\u05dc\u05d8\u05d4",
+                        "land_status_date": "2026-11-05",
+                        "is_deposit_publication": False,
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    out = refresh.merge_land_status([row], str(land))
+    assert out[0]["land_status"] == "\u05d4\u05d7\u05dc\u05d8\u05d4"
+    assert out[0]["objection_deadline_derived_60d_from_publication"] == ""
+    assert out[0]["objection_deadline_derived_2m_from_publication"] == ""
 
 
 # Section: verified deadline overrides (data/deadline_overrides.json)
