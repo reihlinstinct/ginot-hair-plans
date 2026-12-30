@@ -529,3 +529,259 @@ def test_watch_workflow_fetches_with_the_interpreter_that_has_the_lock():
     ]
     assert fetch, "fetch command not found in the watch workflow"
     assert all('sudo "$(command -v python3)"' in line for line in fetch), fetch
+
+
+# Section: address/parcel fallback and the permit-feed deadline (#1310)
+
+
+def test_split_address_reads_the_feed_shape():
+    assert rishui_publish.split_address("רבי מאיר 6 קטמון הישנה") == ("רבי מאיר", "6")
+    assert rishui_publish.split_address("הרב חיים ברלין 2 קריית שמואל") == (
+        "הרב חיים ברלין",
+        "2",
+    )
+    assert rishui_publish.split_address("הרב חיים ברלין קריית שמואל") is None
+
+
+def test_load_address_parcels_keeps_the_neighborhood_suffix(tmp_path):
+    permits = tmp_path / "permits.json"
+    permits.write_text(
+        json.dumps(
+            [
+                {"address": "רבי מאיר 6 קטמון הישנה", "gush": 30005, "helka": 78},
+                {"address": "רבי מאיר 6 קטמון הישנה", "gush": 30005, "helka": 78},
+                {"address": "הרב חיים ברלין 2 קריית שמואל", "gush": 30024, "helka": 47},
+                {"address": "הרב חיים ברלין 2 רחביה", "gush": 30024, "helka": 99},
+                {"address": "רחוב בלי מספר קטמון", "gush": 30005, "helka": 1},
+            ]
+        ),
+        encoding="utf-8",
+    )
+    parcels = rishui_publish.load_address_parcels(permits)
+    assert parcels[("רבי מאיר", "6")] == [((30005, 78), "קטמון הישנה")]
+    assert set(parcels[("הרב חיים ברלין", "2")]) == {
+        ((30024, 47), "קריית שמואל"),
+        ((30024, 99), "רחביה"),
+    }
+    assert ("רחוב בלי מספר", "קטמון") not in parcels
+
+
+def test_parse_declared_parcel_reads_the_place_description():
+    row = {"place_description": "רחוב הרב ברלין 2 גוש 30024 חלקה 47"}
+    assert rishui_publish.parse_declared_parcel(row) == (30024, 47)
+    assert rishui_publish.parse_declared_parcel({"place_description": None}) is None
+    assert (
+        rishui_publish.parse_declared_parcel({"place_description": "גוש 30024"}) is None
+    )
+
+
+def test_fallback_places_a_row_by_its_declared_parcel():
+    rows = [
+        {
+            "tik_num": "2026/0489.00",
+            "neighborhood": "קריית שמואל",
+            "place_description": "רחוב הרב ברלין 2 גוש 30024 חלקה 47",
+        },
+        {
+            "tik_num": "2026/0490.00",
+            "neighborhood": "קריית שמואל",
+            "place_description": "גוש 30024 חלקה 999",
+        },
+    ]
+    rishui_publish.resolve_parcel_fallbacks(rows, {}, {(30024, 47)})
+    assert [r["in_polygon"] for r in rows] == [True, False]
+    assert rows[0]["in_polygon_source"] == rishui_publish.DECLARED_PARCEL_SOURCE
+
+
+def test_fallback_places_a_row_by_its_address_and_neighborhood():
+    address = {("רבי מאיר", "6"): [((30005, 78), "קטמון הישנה")]}
+    rows = [
+        {
+            "tik_num": "1977/0533.06",
+            "neighborhood": "קטמון הישנה",
+            "street": "רבי מאיר",
+            "house_number": "6",
+        },
+        {
+            "tik_num": "1977/0533.07",
+            "neighborhood": "רחביה",
+            "street": "רבי מאיר",
+            "house_number": "6",
+        },
+        {
+            "tik_num": "1977/0533.08",
+            "neighborhood": None,
+            "street": "רבי מאיר",
+            "house_number": "6",
+        },
+    ]
+    rishui_publish.resolve_parcel_fallbacks(rows, address, {(30005, 78)})
+    assert rows[0]["in_polygon"] is True
+    assert rows[0]["in_polygon_source"] == rishui_publish.ADDRESS_PARCEL_SOURCE
+    assert rows[1].get("in_polygon") is None  # label disagrees with the suffix
+    assert rows[2].get("in_polygon") is None  # no label: stays unresolved
+
+
+def test_fallback_refuses_an_address_with_two_parcels():
+    address = {
+        ("הרב חיים ברלין", "2"): [
+            ((30024, 47), "קריית שמואל"),
+            ((30024, 99), "קריית שמואל"),
+        ]
+    }
+    rows = [
+        {
+            "tik_num": "x",
+            "neighborhood": "קריית שמואל",
+            "street": "הרב חיים ברלין",
+            "house_number": "2",
+        },
+    ]
+    rishui_publish.resolve_parcel_fallbacks(rows, address, {(30024, 47), (30024, 99)})
+    assert rows[0].get("in_polygon") is None
+
+
+def test_fallback_leaves_label_less_rows_unresolved():
+    rows = [
+        {
+            "tik_num": "x",
+            "neighborhood": None,
+            "street": "רבי מאיר",
+            "house_number": "6",
+        }
+    ]
+    rishui_publish.resolve_parcel_fallbacks(
+        rows, {("רבי מאיר", "6"): [((30005, 78), "קטמון הישנה")]}, {(30005, 78)}
+    )
+    assert rows[0].get("in_polygon") is None
+    assert "in_polygon_source" not in rows[0]
+
+
+def test_fallback_leaves_out_of_scope_labels_alone():
+    rows = [
+        {
+            "tik_num": "x",
+            "neighborhood": "רמות",
+            "street": "רבי מאיר",
+            "house_number": "6",
+            "in_polygon": False,
+        }
+    ]
+    rishui_publish.resolve_parcel_fallbacks(
+        rows, {("רבי מאיר", "6"): [((30005, 78), "קטמון הישנה")]}, {(30005, 78)}
+    )
+    assert rows[0]["in_polygon"] is False
+    assert "in_polygon_source" not in rows[0]
+
+
+def test_known_parcel_result_is_not_overwritten_by_a_fallback():
+    rows = [
+        {
+            "tik_num": "a",
+            "neighborhood": "רחביה",
+            "street": "רבי מאיר",
+            "house_number": "6",
+            "in_polygon": False,
+        }
+    ]
+    rishui_publish.resolve_parcel_fallbacks(
+        rows, {("רבי מאיר", "6"): [((30005, 78), "קטמון הישנה")]}, {(30005, 78)}
+    )
+    assert rows[0]["in_polygon"] is False
+    assert "in_polygon_source" not in rows[0]
+
+
+def test_fill_deadlines_uses_the_window_and_refuses_a_stale_one(tmp_path):
+    permits = tmp_path / "permits.json"
+    permits.write_text(
+        json.dumps(
+            {
+                "generated": "2026-12-30",
+                "requests": [
+                    {
+                        "tik_num": "1971/0766.04",
+                        "publication_start": "2026-12-13",
+                        "publication_end_planned": "2027-01-19",
+                    },
+                    {
+                        "tik_num": "1984/0071.06",
+                        "publication_start": "2026-12-20",
+                        "publication_end_planned": "2023-04-25",
+                    },
+                    {
+                        "tik_num": "1997/0473.07",
+                        "publication_start": "",
+                        "publication_end_planned": "",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    windows = rishui_publish.load_tik_publication_windows(permits)
+    rows = [
+        {
+            "tik_num": "1971/0766.04",
+            "publication_date": "2026-12-13",
+            "objection_deadline": None,
+        },
+        {
+            "tik_num": "1984/0071.06",
+            "publication_date": "2026-12-20",
+            "objection_deadline": None,
+        },
+        {
+            "tik_num": "1997/0473.07",
+            "publication_date": "2026-12-17",
+            "objection_deadline": None,
+        },
+        {
+            "tik_num": "2026/0001.00",
+            "publication_date": None,
+            "objection_deadline": "2026-12-25",
+        },
+    ]
+    rishui_publish.fill_deadlines(rows, windows)
+    assert rows[0]["objection_deadline"] == "2027-01-19"
+    assert (
+        rows[0]["objection_deadline_source"]
+        == rishui_publish.PERMIT_FEED_DEADLINE_SOURCE
+    )
+    assert rows[1]["objection_deadline"] is None  # stale window suppressed
+    assert rows[2]["objection_deadline"] is None
+    assert rows[3]["objection_deadline"] == "2026-12-25"
+    assert "objection_deadline_source" not in rows[3]
+
+
+def test_fill_deadlines_uses_the_feed_start_when_the_page_has_no_date(tmp_path):
+    permits = tmp_path / "permits.json"
+    permits.write_text(
+        json.dumps(
+            [
+                {
+                    "tik_num": "a",
+                    "publication_start": "2026-12-01",
+                    "publication_end_planned": "2026-12-29",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    rows = [{"tik_num": "a", "publication_date": None, "objection_deadline": None}]
+    rishui_publish.fill_deadlines(
+        rows, rishui_publish.load_tik_publication_windows(permits)
+    )
+    assert rows[0]["objection_deadline"] == "2026-12-29"
+
+
+def test_fill_deadlines_needs_an_anchor_to_trust_a_window(tmp_path):
+    permits = tmp_path / "permits.json"
+    permits.write_text(
+        json.dumps([{"tik_num": "a", "publication_end_planned": "2026-12-29"}]),
+        encoding="utf-8",
+    )
+    rows = [{"tik_num": "a", "publication_date": None, "objection_deadline": None}]
+    rishui_publish.fill_deadlines(
+        rows, rishui_publish.load_tik_publication_windows(permits)
+    )
+    assert rows[0]["objection_deadline"] is None

@@ -288,6 +288,156 @@ def _raw_copy(key: str, value: object) -> object:
 # Section: Verified scope joins
 
 
+DECLARED_PARCEL_SOURCE = "declared_parcel"
+ADDRESS_PARCEL_SOURCE = "address_parcel_fallback"
+PERMIT_FEED_DEADLINE_SOURCE = "permit_feed_publication_end"
+
+
+def split_address(address: object) -> tuple[str, str] | None:
+    """(street, house) from the permit feed's single address string.
+
+    The feed writes "רבי מאיר 6 קטמון הישנה": street, then the house number,
+    then the neighborhood. An address without a number cannot key a parcel.
+    """
+    text = re.sub(r"\s+", " ", str(address or "")).strip()
+    match = re.match(r"^(.*?)\s+(\d{1,4})(?:\s|$)", text)
+    if not match:
+        return None
+    return match.group(1).strip(), match.group(2)
+
+
+def load_address_parcels(
+    permit_requests: Path,
+) -> dict[tuple[str, str], list[tuple[tuple[int, int], str]]]:
+    """(street, house) -> [(parcel, neighborhood suffix)] from the feed.
+
+    Used when a publication's case number is missing from the tracker but the
+    same address is in the feed (2026/0489.00 at הרב חיים ברלין 2, whose case
+    row never appears). The suffix is kept so a match can be checked against
+    the row's own neighborhood instead of trusting the street number alone.
+    """
+    data = json.loads(Path(permit_requests).read_text(encoding="utf-8"))
+    rows = (
+        data
+        if isinstance(data, list)
+        else data.get("rows") or data.get("requests") or []
+    )
+    seen: dict[tuple[str, str], list[tuple[tuple[int, int], str]]] = {}
+    for row in rows:
+        if not (row.get("gush") and row.get("helka")):
+            continue
+        key = split_address(row.get("address"))
+        if key is None:
+            continue
+        suffix = str(row.get("address") or "")[len(" ".join(key)) :].strip()
+        entry = ((int(row["gush"]), int(row["helka"])), suffix)
+        entries = seen.setdefault(key, [])
+        if entry not in entries:
+            entries.append(entry)
+    return seen
+
+
+def parse_declared_parcel(row: dict) -> tuple[int, int] | None:
+    """Parcel written into the row's own place description.
+
+    Some rows carry "גוש 30024 חלקה 47" in the place description; that is the
+    case's own parcel, so it can place a row whose case is not in the feed.
+    """
+    text = str(row.get("place_description") or "")
+    match = re.search(r"גוש\s*(\d{3,6})\D{1,12}?חלקה\s*(\d{1,6})", text)
+    if not match:
+        return None
+    return int(match.group(1)), int(match.group(2))
+
+
+def load_tik_publication_windows(
+    permit_requests: Path,
+) -> dict[str, dict[str, str | None]]:
+    """tik_num -> the permit feed's own publication window (start and end)."""
+    data = json.loads(Path(permit_requests).read_text(encoding="utf-8"))
+    rows = (
+        data
+        if isinstance(data, list)
+        else data.get("rows") or data.get("requests") or []
+    )
+    windows: dict[str, dict[str, str | None]] = {}
+    for row in rows:
+        if not row.get("tik_num"):
+            continue
+        start = _date(row.get("publication_start"))
+        end = _date(row.get("publication_end_planned"))
+        if start or end:
+            windows[row["tik_num"]] = {"start": start, "end": end}
+    return windows
+
+
+def fill_deadlines(
+    rows: list[dict], windows: dict[str, dict[str, str | None]]
+) -> list[dict]:
+    """Fill a missing objection deadline from the permit feed's window end.
+
+    The publications page records the objection end only for some rows (PD900);
+    the permit record for the same case carries publication_end_planned, which
+    is the city's own end of the window (1971/0766.04: published 2026-12-13,
+    ends 2027-01-19). A deadline the page states is never overwritten, and the
+    source is stamped so the baseline shows where the date came from.
+    """
+    for row in rows:
+        if row.get("objection_deadline"):
+            continue
+        window = windows.get(row.get("tik_num")) or {}
+        end = window.get("end")
+        if not end:
+            continue
+        # A window that ends before the row was published belongs to an earlier
+        # round of the same case (1984/0071.06 carries a 2023 end while its
+        # publication is in 2026), so it is not this publication's deadline.
+        # With no anchor at all there is nothing to check it against.
+        anchor = row.get("publication_date") or window.get("start")
+        if not anchor or end < anchor:
+            continue
+        row["objection_deadline"] = end
+        row["objection_deadline_source"] = PERMIT_FEED_DEADLINE_SOURCE
+    return rows
+
+
+def resolve_parcel_fallbacks(
+    rows: list[dict],
+    address_parcels: dict[tuple[str, str], list[tuple[tuple[int, int], str]]],
+    parcel_keys: set[tuple[int, int]],
+) -> list[dict]:
+    """Place rows whose case number the tracker does not know, without guessing.
+
+    Runs after the curated point evidence, so a human-verified record always
+    wins. A row is placed by the parcel it declares, else by the parcel the feed
+    holds for the same street and house - and that match must be unique among
+    the entries whose neighborhood suffix agrees with the row's own label.
+    """
+    for row in rows:
+        if row.get("in_polygon") is not None:
+            continue
+        label = row.get("neighborhood")
+        # No label means nothing in the row can be tested against the scope
+        # list, so it stays unresolved - the same rule the parcel join follows.
+        if not label or label not in SCOPE_SCHN:
+            continue
+        parcel = parse_declared_parcel(row)
+        source = DECLARED_PARCEL_SOURCE if parcel is not None else None
+        if parcel is None:
+            street = re.sub(r"\s+", " ", str(row.get("street") or "")).strip()
+            house = str(row.get("house_number") or "").strip()
+            entries = address_parcels.get((street, house), [])
+            matching = {candidate for candidate, suffix in entries if label in suffix}
+            if len(matching) == 1:
+                parcel = next(iter(matching))
+                source = ADDRESS_PARCEL_SOURCE
+        if parcel is None:
+            continue
+        row["in_polygon"] = parcel in parcel_keys
+        row["in_polygon_source"] = source
+    return rows
+
+
 def resolve_in_polygon(
     rows: list[dict],
     tik_parcels: dict[str, tuple[int, int]],
