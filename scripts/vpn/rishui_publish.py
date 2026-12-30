@@ -293,45 +293,80 @@ ADDRESS_PARCEL_SOURCE = "address_parcel_fallback"
 PERMIT_FEED_DEADLINE_SOURCE = "permit_feed_publication_end"
 
 
-def split_address(address: object) -> tuple[str, str] | None:
-    """(street, house) from the permit feed's single address string.
+def split_address_parts(address: object) -> tuple[str, str, str] | None:
+    """(street, house, suffix) from the permit feed's single address string.
 
     The feed writes "רבי מאיר 6 קטמון הישנה": street, then the house number,
-    then the neighborhood. An address without a number cannot key a parcel.
+    then the neighborhood. A house number may carry a letter or a sub-number
+    (6א, 6/1). The suffix is sliced from the same normalized text the street and
+    number were read from, so doubled or leading spaces cannot shift it.
     """
     text = re.sub(r"\s+", " ", str(address or "")).strip()
-    match = re.match(r"^(.*?)\s+(\d{1,4})(?:\s|$)", text)
+    match = re.match(r"^(.*?)\s+(\d{1,4}[א-ת]?(?:/\d{1,3})?)(?:\s|$)", text)
     if not match:
         return None
-    return match.group(1).strip(), match.group(2)
+    return match.group(1).strip(), match.group(2), text[match.end(2) :].strip()
 
 
-def load_address_parcels(
-    permit_requests: Path,
-) -> dict[tuple[str, str], list[tuple[tuple[int, int], str]]]:
-    """(street, house) -> [(parcel, neighborhood suffix)] from the feed.
+def split_address(address: object) -> tuple[str, str] | None:
+    """(street, house) from the feed address; see split_address_parts."""
+    parts = split_address_parts(address)
+    return None if parts is None else (parts[0], parts[1])
 
-    Used when a publication's case number is missing from the tracker but the
-    same address is in the feed (2026/0489.00 at הרב חיים ברלין 2, whose case
-    row never appears). The suffix is kept so a match can be checked against
-    the row's own neighborhood instead of trusting the street number alone.
+
+def label_matches(label: str, suffix: str) -> bool:
+    """True when the row's neighborhood label names the feed's address suffix.
+
+    Two scope labels carry a slash (טלביה/המוגרבים, נוה שאנן/ניות) while the
+    feed suffix usually names one of the two, so either part may match.
     """
+    label = label.strip()
+    if not label:
+        return False
+    if label in suffix:
+        return True
+    parts = [part.strip() for part in label.split("/")]
+    return any(part and part in suffix for part in parts)
+
+
+def load_permit_rows(permit_requests: Path) -> list[dict]:
+    """The permit feed's request rows, read once per run."""
     data = json.loads(Path(permit_requests).read_text(encoding="utf-8"))
     rows = (
         data
         if isinstance(data, list)
         else data.get("rows") or data.get("requests") or []
     )
+    return [row for row in rows if isinstance(row, dict)]
+
+
+def load_address_parcels(
+    permit_requests: Path,
+) -> dict[tuple[str, str], list[tuple[tuple[int, int], str]]]:
+    """(street, house) -> [(parcel, neighborhood suffix)] from the feed."""
+    return address_parcels_from_rows(load_permit_rows(permit_requests))
+
+
+def address_parcels_from_rows(
+    rows: list[dict],
+) -> dict[tuple[str, str], list[tuple[tuple[int, int], str]]]:
+    """Address parcels from already-loaded feed rows.
+
+    Used when a publication's case number is missing from the tracker but the
+    same address is in the feed (2026/0489.00 at הרב חיים ברלין 2, whose case
+    row never appears). The suffix is kept so a match can be checked against
+    the row's own neighborhood instead of trusting the street number alone.
+    """
     seen: dict[tuple[str, str], list[tuple[tuple[int, int], str]]] = {}
     for row in rows:
         if not (row.get("gush") and row.get("helka")):
             continue
-        key = split_address(row.get("address"))
-        if key is None:
+        parts = split_address_parts(row.get("address"))
+        if parts is None:
             continue
-        suffix = str(row.get("address") or "")[len(" ".join(key)) :].strip()
+        street, house, suffix = parts
         entry = ((int(row["gush"]), int(row["helka"])), suffix)
-        entries = seen.setdefault(key, [])
+        entries = seen.setdefault((street, house), [])
         if entry not in entries:
             entries.append(entry)
     return seen
@@ -354,12 +389,13 @@ def load_tik_publication_windows(
     permit_requests: Path,
 ) -> dict[str, dict[str, str | None]]:
     """tik_num -> the permit feed's own publication window (start and end)."""
-    data = json.loads(Path(permit_requests).read_text(encoding="utf-8"))
-    rows = (
-        data
-        if isinstance(data, list)
-        else data.get("rows") or data.get("requests") or []
-    )
+    return publication_windows_from_rows(load_permit_rows(permit_requests))
+
+
+def publication_windows_from_rows(
+    rows: list[dict],
+) -> dict[str, dict[str, str | None]]:
+    """Publication windows from already-loaded feed rows."""
     windows: dict[str, dict[str, str | None]] = {}
     for row in rows:
         if not row.get("tik_num"):
@@ -427,7 +463,11 @@ def resolve_parcel_fallbacks(
             street = re.sub(r"\s+", " ", str(row.get("street") or "")).strip()
             house = str(row.get("house_number") or "").strip()
             entries = address_parcels.get((street, house), [])
-            matching = {candidate for candidate, suffix in entries if label in suffix}
+            matching = {
+                candidate
+                for candidate, suffix in entries
+                if label_matches(label, suffix)
+            }
             if len(matching) == 1:
                 parcel = next(iter(matching))
                 source = ADDRESS_PARCEL_SOURCE
@@ -476,12 +516,12 @@ def load_parcel_keys(parcels_geojson: Path) -> set[tuple[int, int]]:
 
 
 def load_tik_parcels(permit_requests: Path) -> dict[str, tuple[int, int]]:
-    data = json.loads(Path(permit_requests).read_text(encoding="utf-8"))
-    rows = (
-        data
-        if isinstance(data, list)
-        else data.get("rows") or data.get("requests") or []
-    )
+    """tik_num -> parcel from the permit feed (reads the file once)."""
+    return tik_parcels_from_rows(load_permit_rows(permit_requests))
+
+
+def tik_parcels_from_rows(rows: list[dict]) -> dict[str, tuple[int, int]]:
+    """tik_num -> parcel from already-loaded feed rows."""
     mapping = {}
     for row in rows:
         if row.get("tik_num") and row.get("gush") and row.get("helka"):

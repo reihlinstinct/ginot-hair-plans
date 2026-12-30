@@ -353,13 +353,17 @@ def _write_watch_fixtures(tmp_path, new_rows, permit_rows):
     return new, permits, parcels
 
 
-def _run_watch(tmp_path, new, permits, parcels):
+def _run_watch(tmp_path, new, permits, parcels, old_rows=None):
     out_active = tmp_path / "active.json"
     out_new = tmp_path / "alert.json"
+    old = tmp_path / "missing.json"
+    if old_rows is not None:
+        old = tmp_path / "old.json"
+        old.write_text(json.dumps(old_rows, ensure_ascii=False), encoding="utf-8")
     rc = watch.main(
         [
             "--old",
-            str(tmp_path / "missing.json"),
+            str(old),
             "--new",
             str(new),
             "--permits",
@@ -461,3 +465,31 @@ def test_main_resolves_a_case_missing_from_the_feed_by_its_address(tmp_path):
     active = _run_watch(tmp_path, new, permits, parcels)
     assert active[0]["in_polygon"] is True
     assert active[0]["in_polygon_source"] == "address_parcel_fallback"
+
+
+def test_main_logs_the_fallback_source(tmp_path, capsys):
+    row = {
+        "myIndex": 12,
+        "tik_num": "2026/0489.00",
+        "street": "הרב חיים ברלין",
+        "house_number": "2",
+        "neighborhood": "קריית שמואל",
+        "place_description": "רחוב הרב ברלין 2 גוש 30005 חלקה 78",
+        "publication_date": "2026-12-22",
+        "objection_deadline": None,
+        "in_polygon": None,
+    }
+    new, permits, parcels = _write_watch_fixtures(tmp_path, [row], [])
+    seeded = [
+        {
+            "myIndex": 1,
+            "tik_num": "2026/0002.00",
+            "neighborhood": "רחביה",
+            "publication_date": "2026-12-01",
+            "objection_deadline": None,
+            "in_polygon": True,
+        }
+    ]
+    _run_watch(tmp_path, new, permits, parcels, old_rows=seeded)
+    out = capsys.readouterr().out
+    assert "[DECLARED-PARCEL]" in out

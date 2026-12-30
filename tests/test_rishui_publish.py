@@ -785,3 +785,93 @@ def test_fill_deadlines_needs_an_anchor_to_trust_a_window(tmp_path):
         rows, rishui_publish.load_tik_publication_windows(permits)
     )
     assert rows[0]["objection_deadline"] is None
+
+
+def test_split_address_parts_normalizes_and_slices_the_suffix():
+    assert rishui_publish.split_address_parts("  רבי   מאיר 6   קטמון הישנה ") == (
+        "רבי מאיר",
+        "6",
+        "קטמון הישנה",
+    )
+    assert rishui_publish.split_address_parts("הרב חיים ברלין 2") == (
+        "הרב חיים ברלין",
+        "2",
+        "",
+    )
+
+
+def test_split_address_parts_accepts_a_letter_or_sub_number():
+    assert rishui_publish.split_address_parts("רבי מאיר 6א קטמון הישנה") == (
+        "רבי מאיר",
+        "6א",
+        "קטמון הישנה",
+    )
+    assert rishui_publish.split_address_parts("קרן היסוד 18/2 טלביה") == (
+        "קרן היסוד",
+        "18/2",
+        "טלביה",
+    )
+
+
+def test_label_matches_handles_the_slash_labels():
+    assert rishui_publish.label_matches("טלביה/המוגרבים", "טלביה")
+    assert rishui_publish.label_matches("נוה שאנן/ניות", "ניות")
+    assert rishui_publish.label_matches("קטמון הישנה", "קטמון הישנה")
+    assert not rishui_publish.label_matches("קטמון הישנה", "רחביה")
+    assert not rishui_publish.label_matches("", "קטמון הישנה")
+    # Padding around the slash or the label must not defeat the match.
+    assert rishui_publish.label_matches("טלביה / המוגרבים", "טלביה")
+    assert rishui_publish.label_matches(" טלביה/המוגרבים ", "המוגרבים")
+    assert rishui_publish.label_matches("נוה שאנן / ניות", "ניות")
+
+
+def test_address_parcels_match_a_slash_label_suffix(tmp_path):
+    permits = tmp_path / "permits.json"
+    permits.write_text(
+        json.dumps([{"address": "קרן היסוד 18 טלביה", "gush": 30027, "helka": 50}]),
+        encoding="utf-8",
+    )
+    parcels = rishui_publish.load_address_parcels(permits)
+    rows = [
+        {
+            "tik_num": "1997/0473.07",
+            "neighborhood": "טלביה/המוגרבים",
+            "street": "קרן היסוד",
+            "house_number": "18",
+        },
+    ]
+    rishui_publish.resolve_parcel_fallbacks(rows, parcels, {(30027, 50)})
+    assert rows[0]["in_polygon"] is True
+    assert rows[0]["in_polygon_source"] == rishui_publish.ADDRESS_PARCEL_SOURCE
+
+
+def test_row_loaders_agree_with_the_path_loaders(tmp_path):
+    permits = tmp_path / "permits.json"
+    permits.write_text(
+        json.dumps(
+            {
+                "generated": "2026-12-30",
+                "requests": [
+                    {
+                        "tik_num": "a",
+                        "gush": 30005,
+                        "helka": 78,
+                        "address": "רבי מאיר 6 קטמון הישנה",
+                        "publication_start": "2026-12-21",
+                        "publication_end_planned": "2027-01-19",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    rows = rishui_publish.load_permit_rows(permits)
+    assert rishui_publish.tik_parcels_from_rows(
+        rows
+    ) == rishui_publish.load_tik_parcels(permits)
+    assert rishui_publish.address_parcels_from_rows(
+        rows
+    ) == rishui_publish.load_address_parcels(permits)
+    assert rishui_publish.publication_windows_from_rows(
+        rows
+    ) == rishui_publish.load_tik_publication_windows(permits)
