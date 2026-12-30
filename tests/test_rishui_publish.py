@@ -819,6 +819,10 @@ def test_label_matches_handles_the_slash_labels():
     assert rishui_publish.label_matches("קטמון הישנה", "קטמון הישנה")
     assert not rishui_publish.label_matches("קטמון הישנה", "רחביה")
     assert not rishui_publish.label_matches("", "קטמון הישנה")
+    # Padding around the slash or the label must not defeat the match.
+    assert rishui_publish.label_matches("טלביה / המוגרבים", "טלביה")
+    assert rishui_publish.label_matches(" טלביה/המוגרבים ", "המוגרבים")
+    assert rishui_publish.label_matches("נוה שאנן / ניות", "ניות")
 
 
 def test_address_parcels_match_a_slash_label_suffix(tmp_path):
