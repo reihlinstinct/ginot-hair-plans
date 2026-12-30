@@ -327,3 +327,122 @@ def test_update_does_not_explain_a_row_that_was_already_in_scope():
     baseline, payload, _ = watch.update(old, [now_out, dict(UNRESOLVED_ROW)])
     assert [row["myIndex"] for row in baseline] == [UNRESOLVED_ROW["myIndex"]]
     assert payload["dropped_out_of_polygon"] == []
+
+
+def _write_watch_fixtures(tmp_path, new_rows, permit_rows):
+    new = tmp_path / "new.json"
+    new.write_text(json.dumps(new_rows, ensure_ascii=False), encoding="utf-8")
+    permits = tmp_path / "permits.json"
+    permits.write_text(json.dumps(permit_rows, ensure_ascii=False), encoding="utf-8")
+    parcels = tmp_path / "parcels.json"
+    parcels.write_text(
+        json.dumps(
+            {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "type": "Feature",
+                        "properties": {"gush": 30005, "helka": 78},
+                        "geometry": None,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    return new, permits, parcels
+
+
+def test_main_fills_the_deadline_from_the_permit_window(tmp_path):
+    row = {
+        "myIndex": 9,
+        "tik_num": "1971/0766.04",
+        "street": "כט בנובמבר",
+        "house_number": "25",
+        "neighborhood": "המושבה היוונית",
+        "publication_date": "2026-12-13",
+        "objection_deadline": None,
+        "in_polygon": None,
+    }
+    new, permits, parcels = _write_watch_fixtures(
+        tmp_path,
+        [row],
+        [
+            {
+                "tik_num": "1971/0766.04",
+                "gush": 30005,
+                "helka": 78,
+                "address": "כט בנובמבר 25 המושבה היוונית",
+                "publication_end_planned": "2027-01-19",
+            }
+        ],
+    )
+    out_active = tmp_path / "active.json"
+    out_new = tmp_path / "alert.json"
+    rc = watch.main(
+        [
+            "--old",
+            str(tmp_path / "missing.json"),
+            "--new",
+            str(new),
+            "--permits",
+            str(permits),
+            "--parcels",
+            str(parcels),
+            "--out-active",
+            str(out_active),
+            "--out-new",
+            str(out_new),
+        ]
+    )
+    assert rc == 0
+    active = json.loads(out_active.read_text(encoding="utf-8"))
+    assert active[0]["objection_deadline"] == "2027-01-19"
+    assert active[0]["objection_deadline_source"] == "permit_feed_publication_end"
+
+
+def test_main_resolves_a_case_missing_from_the_feed_by_its_address(tmp_path):
+    row = {
+        "myIndex": 10,
+        "tik_num": "1977/0533.06",
+        "street": "רבי מאיר",
+        "house_number": "6",
+        "neighborhood": "קטמון הישנה",
+        "publication_date": "2026-12-21",
+        "objection_deadline": None,
+        "in_polygon": None,
+    }
+    new, permits, parcels = _write_watch_fixtures(
+        tmp_path,
+        [row],
+        [
+            {
+                "tik_num": "1977/0533.00",
+                "gush": 30005,
+                "helka": 78,
+                "address": "רבי מאיר 6 קטמון הישנה",
+            }
+        ],
+    )
+    out_active = tmp_path / "active.json"
+    out_new = tmp_path / "alert.json"
+    rc = watch.main(
+        [
+            "--old",
+            str(tmp_path / "missing.json"),
+            "--new",
+            str(new),
+            "--permits",
+            str(permits),
+            "--parcels",
+            str(parcels),
+            "--out-active",
+            str(out_active),
+            "--out-new",
+            str(out_new),
+        ]
+    )
+    assert rc == 0
+    active = json.loads(out_active.read_text(encoding="utf-8"))
+    assert active[0]["in_polygon"] is True
+    assert active[0]["in_polygon_source"] == "address_parcel_fallback"
