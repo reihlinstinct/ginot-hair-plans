@@ -95,21 +95,25 @@ Permit-feed successor routing remains fail-closed pending #565.
 
 The active-publications baseline is built from the municipal publications page,
 which records an objection-end date (`PD900`) for only some rows: for most, the
-column is empty. Two other official sources fill the gap. The permit feed for
-the same case carries `publication_start` and `publication_end_planned`, and the
-watch copies the end date into `objection_deadline` when the page states none,
-stamping `objection_deadline_source = "permit_feed_publication_end"`. A date the
-page does state is never overwritten (1971/0766.04: published 2026-12-13, ends
-2027-01-19).
+column is empty. The permit feed for the same case carries `publication_start`
+and `publication_end_planned`, and the watch copies the end date into
+`objection_deadline` when the page states none, stamping
+`objection_deadline_source = "permit_feed_publication_end"`. A date the page
+states is never overwritten. A window that ends before the row was published is
+refused: it belongs to an earlier round of the same case (1984/0071.06 carries a
+2023 end while its publication is in 2026). The comparison uses the row's own
+publication date, or the feed's start when the page has none; with no anchor at
+all nothing is filled. (1971/0766.04: published 2026-12-13, ends 2027-01-19.)
 
 Placement has the same problem. A publication's case number is often missing
 from the permit feed, which used to leave an in-area publication unresolved.
-The resolver now falls back, in order, to the parcel the row itself declares
-("גוש 30024 חלקה 47" in its place description) and to the parcel the feed holds
-for the same street and house number, and marks the result with
-`in_polygon_source` (`declared_parcel`, `address_parcel_fallback`). An address
-the feed gives more than one parcel for is left unresolved rather than guessed,
-and a parcel the case number already resolves is never overruled.
+After the curated point evidence has run - and never overruling it - the
+resolver falls back to the parcel the row itself declares ("גוש 30024 חלקה 47"
+in its place description), then to the parcel the feed holds for the same
+street and house number. An address match counts only when the entries whose
+neighborhood suffix agrees with the row's own label agree on one parcel; an
+ambiguous address is left unresolved rather than guessed. Both paths stamp
+`in_polygon_source` (`declared_parcel`, `address_parcel_fallback`).
 
 ## One pending data PR at a time (#564)
 
