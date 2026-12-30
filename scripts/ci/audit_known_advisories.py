@@ -31,9 +31,14 @@ def shape_error(payload):
     for index, dependency in enumerate(dependencies):
         if not isinstance(dependency, dict):
             return f"dependency {index} is not an object"
-        if not isinstance(dependency.get("name"), str):
+        name = dependency.get("name")
+        if not isinstance(name, str):
             return f"dependency {index} has no name"
-        vulns = dependency.get("vulns", [])
+        if not name.strip():
+            return f"dependency {index} has a blank name"
+        if "vulns" not in dependency:
+            return f"dependency {index} has no vulns field"
+        vulns = dependency["vulns"]
         if not isinstance(vulns, list):
             return f"dependency {index} has a non-list vulns field"
         for position, vuln in enumerate(vulns):
