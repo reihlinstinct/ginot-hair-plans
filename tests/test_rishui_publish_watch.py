@@ -353,6 +353,29 @@ def _write_watch_fixtures(tmp_path, new_rows, permit_rows):
     return new, permits, parcels
 
 
+def _run_watch(tmp_path, new, permits, parcels):
+    out_active = tmp_path / "active.json"
+    out_new = tmp_path / "alert.json"
+    rc = watch.main(
+        [
+            "--old",
+            str(tmp_path / "missing.json"),
+            "--new",
+            str(new),
+            "--permits",
+            str(permits),
+            "--parcels",
+            str(parcels),
+            "--out-active",
+            str(out_active),
+            "--out-new",
+            str(out_new),
+        ]
+    )
+    assert rc == 0
+    return json.loads(out_active.read_text(encoding="utf-8"))
+
+
 def test_main_fills_the_deadline_from_the_permit_window(tmp_path):
     row = {
         "myIndex": 9,
@@ -373,32 +396,43 @@ def test_main_fills_the_deadline_from_the_permit_window(tmp_path):
                 "gush": 30005,
                 "helka": 78,
                 "address": "כט בנובמבר 25 המושבה היוונית",
+                "publication_start": "2026-12-13",
                 "publication_end_planned": "2027-01-19",
             }
         ],
     )
-    out_active = tmp_path / "active.json"
-    out_new = tmp_path / "alert.json"
-    rc = watch.main(
-        [
-            "--old",
-            str(tmp_path / "missing.json"),
-            "--new",
-            str(new),
-            "--permits",
-            str(permits),
-            "--parcels",
-            str(parcels),
-            "--out-active",
-            str(out_active),
-            "--out-new",
-            str(out_new),
-        ]
-    )
-    assert rc == 0
-    active = json.loads(out_active.read_text(encoding="utf-8"))
+    active = _run_watch(tmp_path, new, permits, parcels)
     assert active[0]["objection_deadline"] == "2027-01-19"
     assert active[0]["objection_deadline_source"] == "permit_feed_publication_end"
+
+
+def test_main_refuses_a_stale_permit_window(tmp_path):
+    row = {
+        "myIndex": 11,
+        "tik_num": "1984/0071.06",
+        "street": "רבי מאיר",
+        "house_number": "6",
+        "neighborhood": "קטמון הישנה",
+        "publication_date": "2026-12-20",
+        "objection_deadline": None,
+        "in_polygon": None,
+    }
+    new, permits, parcels = _write_watch_fixtures(
+        tmp_path,
+        [row],
+        [
+            {
+                "tik_num": "1984/0071.06",
+                "gush": 30005,
+                "helka": 78,
+                "address": "רבי מאיר 6 קטמון הישנה",
+                "publication_end_planned": "2023-04-25",
+            }
+        ],
+    )
+    active = _run_watch(tmp_path, new, permits, parcels)
+    assert active[0]["objection_deadline"] is None
+    assert "objection_deadline_source" not in active[0]
 
 
 def test_main_resolves_a_case_missing_from_the_feed_by_its_address(tmp_path):
@@ -424,25 +458,6 @@ def test_main_resolves_a_case_missing_from_the_feed_by_its_address(tmp_path):
             }
         ],
     )
-    out_active = tmp_path / "active.json"
-    out_new = tmp_path / "alert.json"
-    rc = watch.main(
-        [
-            "--old",
-            str(tmp_path / "missing.json"),
-            "--new",
-            str(new),
-            "--permits",
-            str(permits),
-            "--parcels",
-            str(parcels),
-            "--out-active",
-            str(out_active),
-            "--out-new",
-            str(out_new),
-        ]
-    )
-    assert rc == 0
-    active = json.loads(out_active.read_text(encoding="utf-8"))
+    active = _run_watch(tmp_path, new, permits, parcels)
     assert active[0]["in_polygon"] is True
     assert active[0]["in_polygon_source"] == "address_parcel_fallback"
