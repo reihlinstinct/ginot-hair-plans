@@ -288,10 +288,106 @@ def _raw_copy(key: str, value: object) -> object:
 # Section: Verified scope joins
 
 
+DECLARED_PARCEL_SOURCE = "declared_parcel"
+ADDRESS_PARCEL_SOURCE = "address_parcel_fallback"
+PERMIT_FEED_DEADLINE_SOURCE = "permit_feed_publication_end"
+
+
+def split_address(address: object) -> tuple[str, str] | None:
+    """(street, house) from the permit feed's single address string.
+
+    The feed writes "רבי מאיר 6 קטמון הישנה": street, then the house number,
+    then the neighborhood. An address without a number cannot key a parcel.
+    """
+    text = re.sub(r"\s+", " ", str(address or "")).strip()
+    match = re.match(r"^(.*?)\s+(\d{1,4})(?:\s|$)", text)
+    if not match:
+        return None
+    return match.group(1).strip(), match.group(2)
+
+
+def load_address_parcels(
+    permit_requests: Path,
+) -> dict[tuple[str, str], tuple[int, int]]:
+    """(street, house) -> parcel, only where the permit feed agrees on one.
+
+    Used when a publication's case number is missing from the tracker but the
+    same address is in the feed (2026/0489.00 at הרב חיים ברלין 2, whose case
+    row never appears). An address that the feed gives more than one parcel is
+    left out rather than guessed.
+    """
+    data = json.loads(Path(permit_requests).read_text(encoding="utf-8"))
+    rows = (
+        data
+        if isinstance(data, list)
+        else data.get("rows") or data.get("requests") or []
+    )
+    seen: dict[tuple[str, str], set[tuple[int, int]]] = {}
+    for row in rows:
+        if not (row.get("gush") and row.get("helka")):
+            continue
+        key = split_address(row.get("address"))
+        if key is None:
+            continue
+        seen.setdefault(key, set()).add((int(row["gush"]), int(row["helka"])))
+    return {
+        key: next(iter(parcels)) for key, parcels in seen.items() if len(parcels) == 1
+    }
+
+
+def parse_declared_parcel(row: dict) -> tuple[int, int] | None:
+    """Parcel written into the row's own place description.
+
+    Some rows carry "גוש 30024 חלקה 47" in the place description; that is the
+    case's own parcel, so it can place a row whose case is not in the feed.
+    """
+    text = str(row.get("place_description") or "")
+    match = re.search(r"גוש\s*(\d{3,6})\D{1,12}?חלקה\s*(\d{1,6})", text)
+    if not match:
+        return None
+    return int(match.group(1)), int(match.group(2))
+
+
+def load_tik_publication_windows(permit_requests: Path) -> dict[str, str]:
+    """tik_num -> the permit feed's own end of the publication window."""
+    data = json.loads(Path(permit_requests).read_text(encoding="utf-8"))
+    rows = (
+        data
+        if isinstance(data, list)
+        else data.get("rows") or data.get("requests") or []
+    )
+    windows = {}
+    for row in rows:
+        end = _date(row.get("publication_end_planned"))
+        if row.get("tik_num") and end:
+            windows[row["tik_num"]] = end
+    return windows
+
+
+def fill_deadlines(rows: list[dict], windows: dict[str, str]) -> list[dict]:
+    """Fill a missing objection deadline from the permit feed's window end.
+
+    The publications page records the objection end only for some rows (PD900);
+    the permit record for the same case carries publication_end_planned, which
+    is the city's own end of the window (1971/0766.04: published 2026-12-13,
+    ends 2027-01-19). A deadline the page states is never overwritten, and the
+    source is stamped so the baseline shows where the date came from.
+    """
+    for row in rows:
+        if row.get("objection_deadline"):
+            continue
+        end = windows.get(row.get("tik_num"))
+        if end:
+            row["objection_deadline"] = end
+            row["objection_deadline_source"] = PERMIT_FEED_DEADLINE_SOURCE
+    return rows
+
+
 def resolve_in_polygon(
     rows: list[dict],
     tik_parcels: dict[str, tuple[int, int]],
     parcel_keys: set[tuple[int, int]],
+    address_parcels: dict[tuple[str, str], tuple[int, int]] | None = None,
 ) -> list[dict]:
     """Stamp each row: in_polygon True (neighborhood in the 7 AND parcel inside
     the polygon), False otherwise, or None when the neighborhood is in scope but
@@ -308,10 +404,30 @@ def resolve_in_polygon(
             row["in_polygon"] = False
             continue
         parcel = tik_parcels.get(row["tik_num"])
+        source = None
+        if parcel is None:
+            # The case itself is not in the tracker yet. Fall back to the
+            # parcel the row declares, then to the parcel the feed holds for
+            # the same address, so an in-area publication is not reported as
+            # unresolved for want of a case number (#1310).
+            parcel = parse_declared_parcel(row)
+            if parcel is not None:
+                source = DECLARED_PARCEL_SOURCE
+            elif address_parcels is not None:
+                parcel = address_parcels.get(
+                    (
+                        re.sub(r"\s+", " ", str(row.get("street") or "")).strip(),
+                        str(row.get("house_number") or "").strip(),
+                    )
+                )
+                if parcel is not None:
+                    source = ADDRESS_PARCEL_SOURCE
         if not label or parcel is None:
             row["in_polygon"] = None
         else:
             row["in_polygon"] = parcel in parcel_keys
+            if source:
+                row["in_polygon_source"] = source
     return rows
 
 
