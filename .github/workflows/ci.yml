@@ -39,7 +39,11 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # 25, not 15: the 3.11 leg of this matrix runs the full suite in about 14
+    # to 15 minutes (run 52950064349: 3.12 finished in 8m12s, 3.13 in 10m36s,
+    # 3.11 was cancelled at the old 15-minute ceiling), so a slower runner or a
+    # slightly larger suite turned a passing run into a cancelled job.
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
