@@ -386,10 +386,12 @@ export async function handleRequest(request, fetchImpl = fetch, env = {}, ctx = 
   }
   if (url.pathname === "/stats/summary" && request.method === "GET") {
     if (!env.STATS) return json({ error: "stats not configured" }, { status: 503 });
-    // Cache the computed summary in a single KV key with a 1-hour TTL: an
-    // uncached call lists every stats key in KV, and the free plan's daily
-    // list quota is small (#990). KV (not the Cache API, which is a no-op on
-    // workers.dev-only deployments) so the cache works on every request path.
+    // Cache the computed summary in a single KV key, for SUMMARY_CACHE_TTL
+    // seconds: an uncached call lists every stats key in KV, and the free
+    // plan's daily list quota is small (#990), so the TTL - not the request
+    // rate - sets the daily list count. KV (not the Cache API, which is a
+    // no-op on workers.dev-only deployments) so the cache works on every
+    // request path.
     let body = null;
     try {
       const hit = await env.STATS.get(SUMMARY_CACHE_KEY);
