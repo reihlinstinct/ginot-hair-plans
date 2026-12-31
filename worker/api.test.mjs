@@ -283,7 +283,7 @@ test("/stats/summary is cached in a single KV key with a TTL (issue #990)", asyn
   assert.equal((await r1.json()).events.search.x, 5);
   const cachePut = puts.find((p) => p.k === "stats:v1:summary-cache");
   assert.ok(cachePut, "summary stored in the cache key");
-  assert.equal(cachePut.o.expirationTtl, 3600);
+  assert.equal(cachePut.o.expirationTtl, 21600);
   const r2 = await handleRequest(new Request("https://x.workers.dev/stats/summary"), stub, env);
   assert.equal((await r2.json()).events.search.x, 5);
   assert.equal(lists, 1); // second call served from the KV cache, no KV list

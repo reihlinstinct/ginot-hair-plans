@@ -125,7 +125,8 @@ const STATS_DAYS = 30;
 const DICT_TTL_MS = 300_000; // rebuild the key dictionary at most every 5 min
 const SUMMARY_MAX_KEYS = 500; // bound KV reads per summary call
 const SUMMARY_CACHE_KEY = STATS_PREFIX + "summary-cache";
-const SUMMARY_CACHE_TTL = 3600; // seconds; one KV list per hour per colo keeps the free list quota safe
+const SUMMARY_CACHE_TTL = 21600; // seconds (6h); the free list quota is 1000/day and a summary costs one
+// list per colo per TTL, so the interval - not the request rate - sets the daily list count
 
 function dayKey(d) { return d.toISOString().slice(0, 10); }
 
@@ -385,10 +386,12 @@ export async function handleRequest(request, fetchImpl = fetch, env = {}, ctx = 
   }
   if (url.pathname === "/stats/summary" && request.method === "GET") {
     if (!env.STATS) return json({ error: "stats not configured" }, { status: 503 });
-    // Cache the computed summary in a single KV key with a 1-hour TTL: an
-    // uncached call lists every stats key in KV, and the free plan's daily
-    // list quota is small (#990). KV (not the Cache API, which is a no-op on
-    // workers.dev-only deployments) so the cache works on every request path.
+    // Cache the computed summary in a single KV key, for SUMMARY_CACHE_TTL
+    // seconds: an uncached call lists every stats key in KV, and the free
+    // plan's daily list quota is small (#990), so the TTL - not the request
+    // rate - sets the daily list count. KV (not the Cache API, which is a
+    // no-op on workers.dev-only deployments) so the cache works on every
+    // request path.
     let body = null;
     try {
       const hit = await env.STATS.get(SUMMARY_CACHE_KEY);
