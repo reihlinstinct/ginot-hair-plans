@@ -125,7 +125,8 @@ const STATS_DAYS = 30;
 const DICT_TTL_MS = 300_000; // rebuild the key dictionary at most every 5 min
 const SUMMARY_MAX_KEYS = 500; // bound KV reads per summary call
 const SUMMARY_CACHE_KEY = STATS_PREFIX + "summary-cache";
-const SUMMARY_CACHE_TTL = 3600; // seconds; one KV list per hour per colo keeps the free list quota safe
+const SUMMARY_CACHE_TTL = 21600; // seconds (6h); the free list quota is 1000/day and a summary costs one
+// list per colo per TTL, so the interval - not the request rate - sets the daily list count
 
 function dayKey(d) { return d.toISOString().slice(0, 10); }
 
