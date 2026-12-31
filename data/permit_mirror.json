@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29",
- "ingest_marker": "sha256:3ca86f740747975c",
+ "generated": "2026-12-31",
+ "ingest_marker": "sha256:89e96035bde30063",
  "source": "over.org.il (גרסאות לעם) mirror of the Jerusalem municipality ykpubdata licensing viewer",
  "mirror_table": "append_ykpubdata_all_665e9000_76f0e069",
  "label": "DRAFT - third-party mirror data; completeness not guaranteed, verify at the source before reliance",
@@ -2120,7 +2120,7 @@
    "parcels": [
     118
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": ""
   },
@@ -2135,7 +2135,7 @@
    "parcels": [
     118
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": ""
   },
@@ -47035,7 +47035,7 @@
    "parcels": [
     38
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": ""
   },
@@ -50312,8 +50312,8 @@
   },
   {
    "tik_num": "1972/1320.02",
-   "status": "תום תקופת פרסום",
-   "status_date": "2026-11-26",
+   "status": "נדונה בוועדת המשנה",
+   "status_date": "2026-12-30",
    "sugbakasha": "תוספת בניה / הרחבה לבניין קיים, עבודות הריסה, סגירת מרפסת, בניית מרפסת",
    "mahut": "תוספת בניה/הרחבת דירה, מרפסת, חדר מחוזק ומדרגות",
    "address": "אנטיגנוס 34 גוננים",
@@ -50321,7 +50321,7 @@
    "parcels": [
     139
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": ""
   },
@@ -81250,7 +81250,7 @@
    "parcels": [
     30
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -95505,7 +95505,7 @@
    "parcels": [
     43
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": ""
   },
@@ -107575,7 +107575,7 @@
    "parcels": [
     77
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-10-17T02:53:21.077545+00:00",
    "mirror_last_seen": ""
   },
@@ -111588,8 +111588,8 @@
   },
   {
    "tik_num": "1988/0658.11",
-   "status": "תום תקופת פרסום",
-   "status_date": "2026-06-24",
+   "status": "נדונה בוועדת המשנה",
+   "status_date": "2026-12-30",
    "sugbakasha": "תוספת בניה / הרחבה לבניין קיים, בניית מרפסת",
    "mahut": "תוספת בניה , בניית מרפסת",
    "address": "אנטיגנוס 22 גוננים",
@@ -111597,7 +111597,7 @@
    "parcels": [
     27
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": ""
   },
@@ -113729,7 +113729,7 @@
    "parcels": [
     23
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": ""
   },
@@ -113744,7 +113744,7 @@
    "parcels": [
     23
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": "",
    "publication_start": "",
@@ -121777,7 +121777,7 @@
    "parcels": [
     61
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": "",
    "publication_start": "2026-10-28",
@@ -124089,7 +124089,7 @@
    "parcels": [
     80
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-10-10T21:52:35.379286+00:00",
    "mirror_last_seen": ""
   },
@@ -124104,7 +124104,7 @@
    "parcels": [
     32
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -139853,7 +139853,7 @@
    "parcels": [
     15
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -143105,7 +143105,7 @@
    "parcels": [
     10
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -148702,7 +148702,7 @@
    "parcels": [
     68
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -150630,7 +150630,7 @@
    "parcels": [
     38
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": ""
   },
@@ -155092,7 +155092,7 @@
    "parcels": [
     120
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -163758,8 +163758,8 @@
   },
   {
    "tik_num": "2001/0529.10",
-   "status": "נוסח פרסום אושר",
-   "status_date": "2026-12-15",
+   "status": "תום תקופת פרסום",
+   "status_date": "2026-12-22",
    "sugbakasha": "רישוי בניה - שימוש חורג מתכנית",
    "mahut": "שימוש חורג למשרדים",
    "address": "האומן 17 תלפיות תעשיה",
@@ -163767,7 +163767,7 @@
    "parcels": [
     83
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:47.690954+00:00",
    "mirror_last_seen": ""
   },
@@ -170324,7 +170324,7 @@
    "parcels": [
     126
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -177222,7 +177222,7 @@
    "parcels": [
     49
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -178497,7 +178497,7 @@
    "parcels": [
     225
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -185107,7 +185107,7 @@
    "parcels": [
     13
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -187254,7 +187254,7 @@
    "parcels": [
     149
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-09-26T21:32:18.108663+00:00",
    "mirror_last_seen": "",
    "publication_start": "2023-09-04",
@@ -188760,8 +188760,8 @@
   },
   {
    "tik_num": "2012/0291.01",
-   "status": "תום תקופת פרסום",
-   "status_date": "2026-10-27",
+   "status": "נדונה בוועדת המשנה",
+   "status_date": "2026-12-30",
    "sugbakasha": "תוספת בניה / הרחבה לבניין קיים, בניית מרפסת, ממ\"ד, פיצול יח\"ד קיימות",
    "mahut": "תוכנית שינויים, פיצול דירה והגדלת ממ\"ד בהתאם להנחיות החדשות,",
    "address": "דב הוז 11 גוננים",
@@ -188769,7 +188769,7 @@
    "parcels": [
     22
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-09-26T21:32:18.108663+00:00",
    "mirror_last_seen": ""
   },
@@ -188859,7 +188859,7 @@
    "parcels": [
     138
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -197694,8 +197694,8 @@
   },
   {
    "tik_num": "2015/0753.05",
-   "status": "תחילת הודעות לפני תקנה 36",
-   "status_date": "2026-12-23",
+   "status": "השלמת הודעות לפני תקנה 36",
+   "status_date": "2026-12-24",
    "sugbakasha": "תוספת בניה / הרחבה לבניין קיים, בנית מחסן/מחסנים, בניית מרפסת, ממ\"ד, עבודות הריסה",
    "mahut": "תוספת בנייה/ הרחבה לבניין קיים",
    "address": "אנטיגנוס 31 גוננים",
@@ -197703,7 +197703,7 @@
    "parcels": [
     34
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-09-19T21:06:20.208097+00:00",
    "mirror_last_seen": ""
   },
@@ -201407,7 +201407,7 @@
    "parcels": [
     88
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -202459,7 +202459,7 @@
    "parcels": [
     34
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -202549,7 +202549,7 @@
    "parcels": [
     125
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -205433,7 +205433,7 @@
    "parcels": [
     183
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -205980,7 +205980,7 @@
    "parcels": [
     64
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-29T22:32:12.089016+00:00",
    "mirror_last_seen": ""
   },
@@ -206438,8 +206438,8 @@
   },
   {
    "tik_num": "2020/0199.04",
-   "status": "תחילת פרסום הבקשה להקלה",
-   "status_date": "2026-11-23",
+   "status": "תום תקופת פרסום",
+   "status_date": "2026-12-22",
    "sugbakasha": "תוספת בניה / הרחבה לבניין קיים, ממ\"ד",
    "mahut": "תוספת ממ\"ד.",
    "address": "הנוטרים 8 גוננים",
@@ -206447,7 +206447,7 @@
    "parcels": [
     13
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:50.168613+00:00",
    "mirror_last_seen": ""
   },
@@ -207439,7 +207439,7 @@
    "parcels": [
     23
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:50.168613+00:00",
    "mirror_last_seen": ""
   },
@@ -211592,7 +211592,7 @@
    "parcels": [
     76
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:50.168613+00:00",
    "mirror_last_seen": ""
   },
@@ -211959,7 +211959,7 @@
    "parcels": [
     212
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:50.168613+00:00",
    "mirror_last_seen": ""
   },
@@ -212093,7 +212093,7 @@
    "parcels": [
     10
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:50.732684+00:00",
    "mirror_last_seen": ""
   },
@@ -212138,7 +212138,7 @@
    "parcels": [
     44
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:50.732684+00:00",
    "mirror_last_seen": ""
   },
@@ -212273,7 +212273,7 @@
    "parcels": [
     8
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-23T23:08:59.191067+00:00",
    "mirror_last_seen": ""
   },
@@ -212672,7 +212672,7 @@
    "parcels": [
     59
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:50.732684+00:00",
    "mirror_last_seen": ""
   },
@@ -213308,8 +213308,8 @@
   },
   {
    "tik_num": "2026/0093.00",
-   "status": "תחילת פרסום הבקשה להקלה",
-   "status_date": "2026-07-29",
+   "status": "תום תקופת פרסום",
+   "status_date": "2026-08-25",
    "sugbakasha": "תוספת בניה / הרחבה לבניין קיים, בניית מרפסת, סגירת מרפסת",
    "mahut": "סגירת מרפסות + בניית מרפסת",
    "address": "דוד מרכוס 11 טלביה/המוגרבים",
@@ -213317,7 +213317,7 @@
    "parcels": [
     63
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-26T22:02:45.485464+00:00",
    "mirror_last_seen": ""
   },
@@ -213617,7 +213617,7 @@
    "parcels": [
     44
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-10-10T21:52:35.817605+00:00",
    "mirror_last_seen": ""
   },
@@ -213737,7 +213737,7 @@
    "parcels": [
     71
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-08-22T20:20:50.732684+00:00",
    "mirror_last_seen": ""
   },
@@ -213953,8 +213953,8 @@
   },
   {
    "tik_num": "2026/0397.00",
-   "status": "נוסח פרסום אושר",
-   "status_date": "2026-12-08",
+   "status": "תחילת פרסום הבקשה להקלה",
+   "status_date": "2026-12-30",
    "sugbakasha": "התקנת מעלית פנימית, שינוי בפתחי חזית או במעטפת המבנה",
    "mahut": "תוספת מעלית פנימית + שינוי בפתחים ליצירת יציאה לגג",
    "address": "רבקה 7 תלפיות",
@@ -213962,7 +213962,7 @@
    "parcels": [
     50
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-09-05T20:43:49.864780+00:00",
    "mirror_last_seen": ""
   },
@@ -213998,8 +213998,8 @@
   },
   {
    "tik_num": "2026/0422.00",
-   "status": "תחילת פרסום הבקשה להקלה",
-   "status_date": "2026-11-25",
+   "status": "תום תקופת פרסום",
+   "status_date": "2026-12-22",
    "sugbakasha": "תוספת בניה / הרחבה לבניין קיים, ממ\"ד, בניית מרפסת",
    "mahut": "תוספת בניה הרחבה לבניין קיים לרבות ממדים ומרפסת",
    "address": "ניות 2 נוה שאנן/ניות",
@@ -214007,7 +214007,7 @@
    "parcels": [
     214
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-09-19T21:06:20.640005+00:00",
    "mirror_last_seen": ""
   },
@@ -214129,7 +214129,7 @@
    "parcels": [
     47
    ],
-   "mirror_sample_date": "2026-12-28",
+   "mirror_sample_date": "2026-12-31",
    "mirror_first_seen": "2026-11-07T02:07:56.642136+00:00",
    "mirror_last_seen": ""
   },
