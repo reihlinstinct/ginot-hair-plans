@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filterPlans, filterPermits, handleRequest, streetOf, isIsoDate, BadParam } from "./api.mjs";
+import worker, { filterPlans, filterPermits, handleRequest, refreshSummary, streetOf, isIsoDate, BadParam } from "./api.mjs";
 
 const rows = [
   { pl_number: "101-1", pl_name: "שימור אבן שפרוט", station_desc: "הפקדה להתנגדויות/השגות",
@@ -283,7 +283,7 @@ test("/stats/summary is cached in a single KV key with a TTL (issue #990)", asyn
   assert.equal((await r1.json()).events.search.x, 5);
   const cachePut = puts.find((p) => p.k === "stats:v1:summary-cache");
   assert.ok(cachePut, "summary stored in the cache key");
-  assert.equal(cachePut.o.expirationTtl, 21600);
+  assert.equal(cachePut.o.expirationTtl, 28800);
   const r2 = await handleRequest(new Request("https://x.workers.dev/stats/summary"), stub, env);
   assert.equal((await r2.json()).events.search.x, 5);
   assert.equal(lists, 1); // second call served from the KV cache, no KV list
@@ -300,6 +300,60 @@ test("/stats/summary does not cache a partial summary after a KV list failure", 
   assert.equal(r.status, 200);
   assert.deepEqual((await r.json()).events, {});
   assert.ok(!m.has("stats:v1:summary-cache"), "failed list result must not be cached");
+});
+
+test("the scheduled handler rebuilds the cache key with a TTL longer than the cron period", async () => {
+  // #990 follow-up: the cron (wrangler.toml [triggers], every 6h) rebuilds the
+  // summary, so the daily KV list count is the cron's 4, not one per cache-miss
+  // wave. The TTL has to outlive the period or the key dies between ticks and
+  // the request path lists again.
+  const puts = [];
+  const kv = fakeKv();
+  const today = new Date().toISOString().slice(0, 10);
+  await kv.put("stats:v1:" + today + ":search:x", "5");
+  let lists = 0;
+  const env = { STATS: { get: kv.get,
+    async put(k, v, o) { puts.push({ k, v, o }); return kv.put(k, v, o); },
+    async list(o) { lists++; return kv.list(o); } } };
+  let waited = null;
+  const ret = worker.scheduled({ cron: "0 */6 * * *" }, env, { waitUntil(p) { waited = p; } });
+  assert.ok(waited, "the scheduled handler hands its work to waitUntil");
+  assert.deepEqual(await waited, { ok: true });
+  assert.deepEqual(await ret, { ok: true });
+  const p = puts.find((x) => x.k === "stats:v1:summary-cache");
+  assert.ok(p, "the cron writes the summary cache key");
+  assert.equal(p.o.expirationTtl, 28800);
+  assert.ok(p.o.expirationTtl > 6 * 3600, "TTL must outlive the 6h cron period");
+  assert.equal(JSON.parse(p.v).events.search.x, 5);
+  assert.equal(lists, 1);
+  // A request after the cron rebuild is served from that key: no second list.
+  const r = await handleRequest(new Request("https://x.workers.dev/stats/summary"), stub, env);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).events.search.x, 5);
+  assert.equal(lists, 1, "the cron-warmed cache keeps requests off the list path");
+});
+
+test("the scheduled handler never caches a partial summary", async () => {
+  const m = new Map();
+  const env = { STATS: {
+    async get(k) { return m.has(k) ? m.get(k) : null; },
+    async put(k, v, o) { m.set(k, v); },
+    async list() { throw new Error("kv down"); },
+  } };
+  assert.deepEqual(await refreshSummary(env), { ok: false });
+  assert.ok(!m.has("stats:v1:summary-cache"), "failed list result must not be cached");
+});
+
+test("the scheduled handler survives a missing or failing STATS binding", async () => {
+  // A cron tick must never throw: an exception here is an unhandled rejection
+  // in the worker, and the trigger has nothing to answer anyway.
+  assert.deepEqual(await refreshSummary({}), { ok: false });
+  const env = { STATS: {
+    async get() { return null; },
+    async put() { throw new Error("KV put() limit exceeded for the day."); },
+    async list() { return { list_complete: true, keys: [] }; },
+  } };
+  assert.deepEqual(await refreshSummary(env), { ok: false });
 });
 
 test("an exhausted KV write quota drops counts only: public routes and the summary still answer (#1026 limit)", async () => {

@@ -31,9 +31,12 @@ isolates - not one write per request); a failed flush or an isolate eviction
 drops pending counts but never fails the request. The site tags itself via
 `src` (`?src=about` on the about page's summary fetch, `src:'site'` in event
 posts); `mirror`/`mcp` stay at 0 until those callers pass `?src=` on their
-API calls. `/stats/summary` itself is cached in a single KV key with a 3600 s
-TTL (and `cache-control: max-age=900` for clients), so uncached KV `list` calls
-stay rare (issue #990).
+API calls. `/stats/summary` itself is cached in a single KV key with a 28800 s
+TTL (and `cache-control: max-age=900` for clients), and a cron trigger
+(`[triggers]` in `wrangler.toml`, every 6 h) rebuilds that key, so the KV
+`list` calls the summary costs are the cron's 4 a day and not one per
+cache-miss wave across colos (issue #990). The request path still rebuilds on
+a cold or failed cache.
 
 Known limit (#1132): each flush does a get and a put per distinct counter key
 per isolate, and a new isolate flushes on its first request, so KV writes grow
@@ -51,7 +54,11 @@ page.
 
 1. dash.cloudflare.com -> Workers & Pages -> ginot-hair-api.
 2. `npx wrangler deploy` from this directory (or paste `api.mjs` in the
-   dashboard editor).
+   dashboard editor). `wrangler deploy` also registers the cron trigger from
+   `wrangler.toml`; if you paste in the dashboard instead, add it by hand under
+   Settings -> Triggers -> Cron: `0 */6 * * *`. Without the trigger everything
+   still works, but the summary is rebuilt by request traffic instead of on
+   schedule and the KV list count goes back up.
 3. Note the `*.workers.dev` URL and add it to the about-page API section.
 
 ## Test
