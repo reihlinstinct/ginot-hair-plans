@@ -1,5 +1,56 @@
 {
-  "new_in_polygon": [],
+  "new_in_polygon": [
+    {
+      "myIndex": 16607980,
+      "tik_num": "1989/0060.02",
+      "street": "הלה",
+      "house_number": "20",
+      "neighborhood": "קטמון הישנה",
+      "place_description": null,
+      "publication_date": "2026-12-31",
+      "objection_deadline": null,
+      "ed700": "2026-12-23",
+      "connected_rec_id": null,
+      "doc_id": "44dca8de-57c8-4a47-b793-ce9b98346775",
+      "diagnostics": {
+        "fields": {
+          "PD900": {
+            "present": true,
+            "null": true,
+            "type": "null"
+          },
+          "DocId": {
+            "present": true,
+            "null": false,
+            "type": "str"
+          },
+          "ED800": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          },
+          "ED700": {
+            "present": true,
+            "null": false,
+            "type": "str",
+            "date_like": true
+          }
+        },
+        "raw": {
+          "PD900": null,
+          "DocId": "44dca8de-57c8-4a47-b793-ce9b9834",
+          "ED800": "2026-12-31T00:00:00",
+          "ED700": "2026-12-23T00:00:00"
+        },
+        "unexpected_keys": [
+          "description"
+        ],
+        "unexpected_keys_total": 1
+      },
+      "in_polygon": true
+    }
+  ],
   "unresolved_new": [],
   "dropped_out_of_polygon": []
 }
