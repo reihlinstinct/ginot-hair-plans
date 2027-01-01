@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "note": "auto-generated from repo folder state (issue #152) - do not edit by hand",
  "datasets": [
   {
@@ -135,7 +135,7 @@
    "path": "data/permit_requests.json",
    "kind": "json",
    "records": 12567,
-   "bytes": 5587930,
+   "bytes": 5587917,
    "url": "https://github.com/reihlinstinct/ginot-hair-plans/blob/main/data/permit_requests.json"
   },
   {
