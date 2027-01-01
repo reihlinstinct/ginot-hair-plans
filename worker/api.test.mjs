@@ -302,7 +302,7 @@ test("/stats/summary does not cache a partial summary after a KV list failure", 
   assert.ok(!m.has("stats:v1:summary-cache"), "failed list result must not be cached");
 });
 
-test("an exhausted KV write quota drops counts only: public routes and the summary still answer (#1026 limit)", async () => {
+test("an exhausted KV write quota drops counts only: public routes and the summary still answer (#1132 limit)", async () => {
   // Free plan: puts fail once the daily write quota is gone while reads and
   // lists still work. Measured behavior to keep: requests are never failed by
   // the stats code, counts for the rest of the day are dropped, and because the
@@ -316,13 +316,20 @@ test("an exhausted KV write quota drops counts only: public routes and the summa
     async list(o) { lists++; return kv.list(o); } } };
   const pub = await handleRequest(new Request("https://x.workers.dev/status?src=site"), stub, env);
   assert.equal(pub.status, 200);
-  const ev = await handleRequest(new Request("https://x.workers.dev/stats/event",
-    { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ e: "search", k: "other" }) }), stub, env);
-  assert.equal(ev.status, 202);
+  // The summary includes in-memory counts. Force the buffered batch to flush
+  // so this checks the dropped write rather than a still-pending event.
+  for (let i = 0; i < 25; i++) {
+    const ev = await handleRequest(new Request("https://x.workers.dev/stats/event",
+      { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ e: "search", k: "other" }) }), stub, env);
+    assert.equal(ev.status, 202);
+  }
   const s1 = await handleRequest(new Request("https://x.workers.dev/stats/summary"), stub, env);
   assert.equal(s1.status, 200);
-  assert.equal((await s1.json()).events.search.x, 5);
+  const summary = await s1.json();
+  assert.equal(summary.events.search.x, 5);
+  assert.equal(summary.events.search.other ?? 0, 0,
+    "the event dropped on write failure must not appear in the summary");
   const listsAfterFirst = lists;
   await handleRequest(new Request("https://x.workers.dev/stats/summary"), stub, env);
   assert.ok(lists > listsAfterFirst, "no cache could be written, so the next summary lists again");

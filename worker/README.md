@@ -37,11 +37,13 @@ stay rare (issue #990).
 
 Known limit (#1132): each flush does a get and a put per distinct counter key
 per isolate, and a new isolate flushes on its first request, so KV writes grow
-with isolate count and key variety, not only with requests (about 0.3-0.45
+with isolate count and key variety, not only with requests (about 0.27–0.5
 writes per request on 17-22 Nov 2026). At the free plan's 1,000 writes/day the
 stats code only drops counts until the daily reset: public routes and
 `/stats/event` still answer, and with no summary cache every uncached
-`/stats/summary` call lists again. A test pins that behavior.
+`/stats/summary` call lists again. That can also exhaust the list quota. If a
+list fails, the summary can be partial and is not cached. Tests pin the
+write-quota and list-failure behaviors.
 
 Rate limiting is best-effort per isolate (120 req/min/IP, fixed window);
 upstream data.json is edge-cached 5 minutes. Documented on the site's about
