@@ -10,3 +10,9 @@ account_id = "66d6c24cf39de07f3b5e4f3d1eda945f"
 [[kv_namespaces]]
 binding = "STATS"
 id = "aaaa3a3bbab5428f992a373233edadba"
+
+# Cron: rebuild the cached /stats/summary every 6h, so the number of KV list
+# operations per day is set by this schedule (4) rather than by cache-miss
+# waves across colos (#990). Deploying this file registers the trigger.
+[triggers]
+crons = ["0 */6 * * *"]

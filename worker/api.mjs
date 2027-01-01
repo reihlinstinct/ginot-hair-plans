@@ -125,8 +125,9 @@ const STATS_DAYS = 30;
 const DICT_TTL_MS = 300_000; // rebuild the key dictionary at most every 5 min
 const SUMMARY_MAX_KEYS = 500; // bound KV reads per summary call
 const SUMMARY_CACHE_KEY = STATS_PREFIX + "summary-cache";
-const SUMMARY_CACHE_TTL = 21600; // seconds (6h); the free list quota is 1000/day and a summary costs one
-// list per colo per TTL, so the interval - not the request rate - sets the daily list count
+const SUMMARY_CACHE_TTL = 28800; // seconds (8h); the free list quota is 1000/day and a summary costs one
+// list per rebuild. A cron rebuild every 6h keeps this key warm, so the number of
+// lists per day is set by the cron (4), not by cache-miss waves across colos.
 
 function dayKey(d) { return d.toISOString().slice(0, 10); }
 
@@ -456,4 +457,31 @@ export async function handleRequest(request, fetchImpl = fetch, env = {}, ctx = 
   return json({ error: "unknown endpoint", endpoints: Object.keys(INDEX.endpoints) }, { status: 404 });
 }
 
-export default { fetch: (request, env, ctx) => handleRequest(request, fetch, env, ctx) };
+// Rebuild the cached summary on a cron tick (wrangler.toml [triggers]).
+// Why: a summary costs one KV list, and the free plan's daily list quota is
+// small (#990). Serving from the cached key keeps requests off the list path,
+// but the key expires every SUMMARY_CACHE_TTL and each colo that then misses
+// lists again, so the daily count scaled with the number of colos. Rebuilding
+// on a schedule makes it four lists a day regardless of traffic. The request
+// path keeps its own rebuild as a fallback for a cold or failed cache.
+export async function refreshSummary(env) {
+  if (!env.STATS) return { ok: false };
+  const { ok, stats, by_src } = await statsSummary(env);
+  if (!ok) return { ok: false }; // never cache a partial summary
+  const body = { days: STATS_DAYS, events: stats, by_src };
+  try {
+    await env.STATS.put(SUMMARY_CACHE_KEY, JSON.stringify(body),
+                        { expirationTtl: SUMMARY_CACHE_TTL });
+  } catch { return { ok: false }; }
+  return { ok: true };
+}
+
+export default {
+  fetch: (request, env, ctx) => handleRequest(request, fetch, env, ctx),
+  scheduled: (event, env, ctx) => {
+    const p = refreshSummary(env);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+    return p;
+  },
+};
+

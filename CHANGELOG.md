@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-01 - Usage summary rebuilt on a cron, not by request traffic
+
+- The worker's `/stats/summary` cache is now rebuilt by a cron trigger every
+  6 hours (`[triggers]` in `worker/wrangler.toml`) instead of only when a
+  request finds the key expired. One summary costs one KV `list`, and the free
+  plan's daily list quota is 1,000, so the daily count used to grow with the
+  number of colos that missed the key. It is now 4 a day plus cold-cache
+  fallbacks. The cache TTL goes from 6 h to 8 h so the key outlives the cron
+  period. No change to what the endpoint returns. Deploying the worker is the
+  owner's step (`npx wrangler deploy` in `worker/`), which registers the
+  trigger.
+
 ## 2026-11-25 - Forum-stated objection deadline shown beside the computed one
 
 - When a community forum summary states an objection deadline that differs
