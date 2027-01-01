@@ -30,6 +30,10 @@ The new case carries the label קטמון הישנה, and the tracker's permit d
 
 **A new in-scope publication appeared today:** 1989/0060.02, הלה 20 (גוש 30007, חלקה 23), published 31/12/2026. Per the tracker's permit record the request is "תוספת עמודת ממדים ל-3 דירות" and its municipal status is "שולמה מקדמה"; the Section 149 row shows no objection cutoff (PD900 empty). The two earlier requests on the same parcel and building are 1989/0060.00 (הלה 22, בניית מרפסת) and 1989/0060.01 (הלה 20, תוספת בניה וממ"ד).
 
+## Label spelling in the in-force table
+
+The table spells one of the seven neighborhoods as קריית שמואל (with a yod) while other rows use קרית (קרית משה, קרית היובל, קרית מנחם) and הקריות החסידיות is a different neighborhood. The in-scope list below compares the label after normalizing קריית to קרית and treats a slash-separated label as matching if either part is one of the seven (טלביה/המוגרבים), so 2026/0489.00 (קריית שמואל, הרב חיים ברלין 2, גוש 30024 חלקה 47 - a parcel in `ginot_hair_parcels.geojson`) is counted in scope. An earlier draft of this note matched the label as a substring of the seven names and dropped that row; this version corrects it.
+
 ## Cutoff cells and the PD900 field
 
 `PD900` is populated for 2 rows today: **2026/0171.00** (נוה יעקב, 04/01/2027), **2026/0173.00** (ראס אל עמוד, 05/01/2027). The 2026/0173.00 value is new since yesterday's read (it was empty); 2026/0171.00 keeps 04/01/2027. The field remains unreliable as a cutoff - the 2026-12-29 note recorded nine populated rows including several whose rendered cutoff cell was empty - and this note does not treat `PD900` as a cutoff. The rendered grid was not enumerated today.
@@ -46,6 +50,7 @@ The new case carries the label קטמון הישנה, and the tracker's permit d
 | 1997/0473.07 | טלביה/המוגרבים | קרן היסוד 18 | 17/12/2026 | Not shown |
 | 2000/0459.05 | קטמון הישנה | הפלמח 49 | 13/12/2021 | Not shown |
 | 2021/0359.01 | רחביה | שדרות מגנס 5 | 09/05/2024 | Not shown |
+| 2026/0489.00 | קריית שמואל | הרב חיים ברלין 2 | 22/12/2026 | Not shown |
 
 ## Automation state
 
