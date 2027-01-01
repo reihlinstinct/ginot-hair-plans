@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "source": "Jerusalem municipality public permit viewer API (ykpubdata)",
  "batch": {
   "offset": 4600,
@@ -612,7 +612,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1910/1362.05",
@@ -657,7 +657,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 26",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1910/1436.05",
@@ -1428,7 +1428,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1946/0603.00",
@@ -2580,7 +2580,7 @@
    "mispBait": "",
    "schunaName": "גבעת הורדים",
    "address": "",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1950/0640.00",
@@ -5019,7 +5019,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1953/0605.00",
@@ -5377,7 +5377,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 22 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1953/0744.00",
@@ -9497,7 +9497,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רחל אמנו קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1957/0407.01",
@@ -9516,7 +9516,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רחל אמנו קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1957/0407.02",
@@ -9535,7 +9535,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רחל אמנו קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1957/0423.00",
@@ -9580,7 +9580,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יד מרדכי קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1957/0482.00",
@@ -11093,7 +11093,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רבן יוחנן בן זכאי גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1958/0457.00",
@@ -12459,7 +12459,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1959/0648.01",
@@ -12478,7 +12478,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1959/0648.02",
@@ -12497,7 +12497,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1959/0656.00",
@@ -18029,7 +18029,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1963/0226.01",
@@ -18048,7 +18048,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 37 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1963/0226.02",
@@ -18067,7 +18067,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1963/0226.03",
@@ -18086,7 +18086,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1963/0226.04",
@@ -18105,7 +18105,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1963/0227.00",
@@ -18724,7 +18724,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1963/0527.01",
@@ -18743,7 +18743,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1963/0527.02",
@@ -18762,7 +18762,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1963/0540.00",
@@ -19779,7 +19779,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 6 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1964/0220.01",
@@ -19798,7 +19798,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 6 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1964/0236.00",
@@ -21418,7 +21418,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1965/0321.01",
@@ -21437,7 +21437,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1965/0322.00",
@@ -21919,7 +21919,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 6 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1965/0584.01",
@@ -21938,7 +21938,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 6 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1965/0585.00",
@@ -22019,7 +22019,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 15 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1965/0608.00",
@@ -22038,7 +22038,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 15 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1965/0610.00",
@@ -22848,7 +22848,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1966/0134.00",
@@ -25019,7 +25019,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 18 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1968/0059.00",
@@ -31611,7 +31611,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1970/0500.01",
@@ -31630,7 +31630,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1970/0510.00",
@@ -32558,7 +32558,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1970/1011.00",
@@ -35073,7 +35073,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 8 נוה גרנות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1971/1414.01",
@@ -35092,7 +35092,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 8 נוה גרנות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1971/1414.02",
@@ -35111,7 +35111,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 8 נוה גרנות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1971/1425.03",
@@ -35668,7 +35668,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 14 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1972/0244.00",
@@ -35953,7 +35953,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1972/0358.01",
@@ -35972,7 +35972,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1972/0364.00",
@@ -36910,7 +36910,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 19 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1972/0708.00",
@@ -37848,7 +37848,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "חננאל 27 גונן ה",
-   "details_checked_on": "2026-12-31"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1972/1173.00",
@@ -38230,7 +38230,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שייך גראח",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1972/1495.00",
@@ -39966,7 +39966,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1973/0580.01",
@@ -39985,7 +39985,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1973/0581.00",
@@ -42396,7 +42396,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "339 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1974/0591.00",
@@ -46246,7 +46246,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 22 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1976/0420.01",
@@ -46265,7 +46265,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 22 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1976/0425.00",
@@ -47084,7 +47084,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 15 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1976/0628.00",
@@ -49258,7 +49258,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "ש נוה שאנן 12 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1977/0408.01",
@@ -49277,7 +49277,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "71 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1977/0409.00",
@@ -52563,7 +52563,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.01",
@@ -52582,7 +52582,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.02",
@@ -52601,7 +52601,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.03",
@@ -52620,7 +52620,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.04",
@@ -52639,7 +52639,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.05",
@@ -52658,7 +52658,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.06",
@@ -52677,7 +52677,7 @@
    "publication_start": "",
    "publication_end_planned": "2013-09-11",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.07",
@@ -52696,7 +52696,7 @@
    "publication_start": "",
    "publication_end_planned": "2015-05-27",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.08",
@@ -52715,7 +52715,7 @@
    "publication_start": "2018-11-13",
    "publication_end_planned": "2018-11-27",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.09",
@@ -52734,7 +52734,7 @@
    "publication_start": "2019-05-21",
    "publication_end_planned": "2019-06-04",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0409.10",
@@ -52753,7 +52753,7 @@
    "publication_start": "2022-03-07",
    "publication_end_planned": "",
    "address": "גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1978/0414.02",
@@ -55225,7 +55225,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 15 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1979/0058.00",
@@ -60272,7 +60272,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 8 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1980/0399.00",
@@ -63223,7 +63223,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מבצע קדש 3 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0082.00",
@@ -63242,7 +63242,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מבצע קדש 3 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0083.00",
@@ -63261,7 +63261,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מבצע קדש 3 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0084.00",
@@ -63866,7 +63866,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 26 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0299.00",
@@ -65161,7 +65161,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "כובשי קטמון 2 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0530.04",
@@ -65425,7 +65425,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "כובשי קטמון 5 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0559.01",
@@ -65444,7 +65444,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "כובשי קטמון 2 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0572.00",
@@ -65874,7 +65874,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 30 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0696.01",
@@ -65893,7 +65893,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 30 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0696.02",
@@ -65912,7 +65912,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 30 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0696.03",
@@ -65931,7 +65931,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 41 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/0712.00",
@@ -66805,7 +66805,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 12 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/1047.01",
@@ -66824,7 +66824,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 12 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/1047.02",
@@ -66843,7 +66843,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-11-24",
    "address": "קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1981/1048.00",
@@ -68291,7 +68291,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "ש נוה שאנן 20 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0333.00",
@@ -68696,7 +68696,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "23",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0542.01",
@@ -68717,7 +68717,7 @@
    "address": "דוד שמעוני",
    "rehovName": "דוד שמעוני",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0542.02",
@@ -68738,7 +68738,7 @@
    "address": "דוד שמעוני",
    "rehovName": "דוד שמעוני",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0542.03",
@@ -68760,7 +68760,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "23",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0542.04",
@@ -68782,7 +68782,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "23",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0552.00",
@@ -68944,7 +68944,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "ש נוה שאנן 8 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0586.03",
@@ -68963,7 +68963,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "ש נוה שאנן 8 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0586.04",
@@ -68982,7 +68982,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "ש נוה שאנן 8 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0589.00",
@@ -69040,7 +69040,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "ש נוה שאנן 16 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1982/0614.00",
@@ -73371,7 +73371,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0051.01",
@@ -73390,7 +73390,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0051.02",
@@ -73409,7 +73409,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0071.00",
@@ -73834,7 +73834,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "16 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0100.01",
@@ -73853,7 +73853,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "16 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0113.00",
@@ -74752,7 +74752,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0227.00",
@@ -76089,7 +76089,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0500.01",
@@ -76108,7 +76108,7 @@
    "publication_start": "",
    "publication_end_planned": "1993-01-31",
    "address": "יוסי בן יועזר 15 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0504.00",
@@ -76165,7 +76165,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 4 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0505.01",
@@ -76184,7 +76184,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 4 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0514.00",
@@ -76267,7 +76267,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0539.00",
@@ -76376,7 +76376,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.01",
@@ -76395,7 +76395,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.02",
@@ -76414,7 +76414,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.03",
@@ -76433,7 +76433,7 @@
    "publication_start": "",
    "publication_end_planned": "1996-01-04",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.04",
@@ -76452,7 +76452,7 @@
    "publication_start": "",
    "publication_end_planned": "1996-08-15",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.05",
@@ -76471,7 +76471,7 @@
    "publication_start": "",
    "publication_end_planned": "1997-01-15",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.06",
@@ -76490,7 +76490,7 @@
    "publication_start": "",
    "publication_end_planned": "1997-03-02",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.07",
@@ -76509,7 +76509,7 @@
    "publication_start": "",
    "publication_end_planned": "1997-10-30",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.08",
@@ -76528,7 +76528,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.09",
@@ -76547,7 +76547,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0606.10",
@@ -76566,7 +76566,7 @@
    "publication_start": "2022-02-14",
    "publication_end_planned": "2022-02-21",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1984/0609.00",
@@ -79506,7 +79506,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 4 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1985/0339.01",
@@ -79525,7 +79525,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 4 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1985/0357.00",
@@ -83181,7 +83181,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 4 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1986/0451.00",
@@ -83259,7 +83259,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 14 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1986/0483.00",
@@ -86816,7 +86816,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 11 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1987/0311.10",
@@ -86835,7 +86835,7 @@
    "publication_start": "2020-06-07",
    "publication_end_planned": "",
    "address": "רשב\"ג 11 גאולים - בקעה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1987/0311.11",
@@ -86854,7 +86854,7 @@
    "publication_start": "2020-09-30",
    "publication_end_planned": "",
    "address": "רשב\"ג 11 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1987/0311.12",
@@ -86873,7 +86873,7 @@
    "publication_start": "2021-10-21",
    "publication_end_planned": "",
    "address": "רשב\"ג 11 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1987/0311.13",
@@ -86892,7 +86892,7 @@
    "publication_start": "2023-11-26",
    "publication_end_planned": "",
    "address": "רשב\"ג 11 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1987/0311.14",
@@ -86911,7 +86911,7 @@
    "publication_start": "2024-12-05",
    "publication_end_planned": "2025-01-13",
    "address": "רשב\"ג 11 תלפיות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1987/0317.00",
@@ -92960,7 +92960,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "חננאל 27 גונן ה",
-   "details_checked_on": "2026-12-31"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1988/0496.00",
@@ -93542,7 +93542,7 @@
    "publication_start": "",
    "publication_end_planned": "2002-08-08",
    "address": "נווה שאנן 4 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1988/0559.00",
@@ -96351,7 +96351,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0003.01",
@@ -96370,7 +96370,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0003.02",
@@ -96389,7 +96389,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0003.03",
@@ -96408,7 +96408,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0003.04",
@@ -96427,7 +96427,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0004.00",
@@ -98137,7 +98137,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 14 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0364.01",
@@ -98156,7 +98156,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 14 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0364.02",
@@ -98175,7 +98175,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 14 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0364.03",
@@ -98194,7 +98194,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 14 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0364.04",
@@ -98213,7 +98213,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 14 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0364.05",
@@ -98232,7 +98232,7 @@
    "publication_start": "",
    "publication_end_planned": "2009-05-03",
    "address": "רשב\"ג 14 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0364.06",
@@ -98251,7 +98251,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 14 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0364.07",
@@ -98270,7 +98270,7 @@
    "publication_start": "",
    "publication_end_planned": "2010-06-14",
    "address": "רשב\"ג 14 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0364.08",
@@ -98289,7 +98289,7 @@
    "publication_start": "2017-12-17",
    "publication_end_planned": "2018-01-02",
    "address": "רשב\"ג 14 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0375.00",
@@ -98404,7 +98404,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0376.01",
@@ -98423,7 +98423,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 19 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0376.02",
@@ -98442,7 +98442,7 @@
    "publication_start": "",
    "publication_end_planned": "2000-04-20",
    "address": "יוסי בן יועזר 19 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0376.03",
@@ -98461,7 +98461,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 19 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0377.00",
@@ -98480,7 +98480,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 19 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0402.01",
@@ -99010,7 +99010,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 17 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0448.02",
@@ -99029,7 +99029,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 17 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0481.00",
@@ -99181,7 +99181,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0489.01",
@@ -99200,7 +99200,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0489.02",
@@ -99219,7 +99219,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0489.03",
@@ -99238,7 +99238,7 @@
    "publication_start": "",
    "publication_end_planned": "1994-06-23",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0489.04",
@@ -99257,7 +99257,7 @@
    "publication_start": "",
    "publication_end_planned": "1995-03-16",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0489.05",
@@ -99276,7 +99276,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0489.06",
@@ -99295,7 +99295,7 @@
    "publication_start": "",
    "publication_end_planned": "1998-02-01",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0489.07",
@@ -99314,7 +99314,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0489.08",
@@ -99333,7 +99333,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0489.09",
@@ -99352,7 +99352,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0507.00",
@@ -100731,7 +100731,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0676.01",
@@ -100750,7 +100750,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0676.02",
@@ -100769,7 +100769,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0676.03",
@@ -100788,7 +100788,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0676.04",
@@ -100807,7 +100807,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0676.05",
@@ -100826,7 +100826,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0676.06",
@@ -100845,7 +100845,7 @@
    "publication_start": "",
    "publication_end_planned": "1997-11-13",
    "address": "רשב\"ג 2 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0676.07",
@@ -100864,7 +100864,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 2 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1989/0699.00",
@@ -103552,7 +103552,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלל 12 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0012.01",
@@ -103571,7 +103571,7 @@
    "publication_start": "",
    "publication_end_planned": "1992-12-14",
    "address": "ש נוה שאנן 12 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0018.00",
@@ -104200,7 +104200,7 @@
    "publication_start": "2019-01-03",
    "publication_end_planned": "2019-01-22",
    "address": "מעגלי יבנה 112 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0113.00",
@@ -107470,7 +107470,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 117 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0604.03",
@@ -107489,7 +107489,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 17 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0604.04",
@@ -107508,7 +107508,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-04-14",
    "address": "מעגלי יבנה 117 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0612.00",
@@ -109376,7 +109376,7 @@
    "publication_start": "",
    "publication_end_planned": "2000-12-28",
    "address": "מעגלי יבנה 115 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0786.02",
@@ -109395,7 +109395,7 @@
    "publication_start": "",
    "publication_end_planned": "2006-10-03",
    "address": "מעגלי יבנה 115 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0786.03",
@@ -109414,7 +109414,7 @@
    "publication_start": "",
    "publication_end_planned": "2006-02-02",
    "address": "מעגלי יבנה 113 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0786.04",
@@ -109433,7 +109433,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 115 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0786.05",
@@ -109452,7 +109452,7 @@
    "publication_start": "",
    "publication_end_planned": "2012-10-28",
    "address": "מעגלי יבנה 17 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0786.06",
@@ -109471,7 +109471,7 @@
    "publication_start": "",
    "publication_end_planned": "2012-05-30",
    "address": "מעגלי יבנה 115 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0786.07",
@@ -109490,7 +109490,7 @@
    "publication_start": "",
    "publication_end_planned": "2012-05-16",
    "address": "מעגלי יבנה 17 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0794.00",
@@ -110454,7 +110454,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "22",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/0947.00",
@@ -111822,7 +111822,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 24 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/1155.00",
@@ -111841,7 +111841,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 15 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1990/1161.00",
@@ -112155,7 +112155,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 24 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0058.00",
@@ -113902,7 +113902,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.01",
@@ -113924,7 +113924,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.02",
@@ -113946,7 +113946,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.03",
@@ -113968,7 +113968,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.04",
@@ -113990,7 +113990,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.05",
@@ -114012,7 +114012,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.06",
@@ -114034,7 +114034,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.07",
@@ -114056,7 +114056,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.08",
@@ -114078,7 +114078,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.09",
@@ -114100,7 +114100,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.10",
@@ -114122,7 +114122,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0407.11",
@@ -114144,7 +114144,7 @@
    "rehovName": "ש. טשרניחובסקי",
    "mispBait": "60",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0421.00",
@@ -115050,7 +115050,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "חננאל 27 גוננים",
-   "details_checked_on": "2026-12-31"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0552.01",
@@ -115069,7 +115069,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "חננאל 27 גוננים",
-   "details_checked_on": "2026-12-31"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0552.02",
@@ -115088,7 +115088,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "חננאל 27 גוננים",
-   "details_checked_on": "2026-12-31"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0552.03",
@@ -115107,7 +115107,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "חננאל 27 גוננים",
-   "details_checked_on": "2026-12-31"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1991/0554.00",
@@ -121215,7 +121215,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 7 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1992/0532.07",
@@ -121234,7 +121234,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 7 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1992/0532.08",
@@ -121253,7 +121253,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 7 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1992/0532.09",
@@ -121272,7 +121272,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 7 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1992/0536.00",
@@ -126433,7 +126433,7 @@
    "publication_start": "",
    "publication_end_planned": "1995-04-12",
    "address": "יוסי בן יועזר 5 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1994/0874.01",
@@ -126452,7 +126452,7 @@
    "publication_start": "",
    "publication_end_planned": "2010-04-13",
    "address": "יוסי בן יועזר 5 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1994/0874.02",
@@ -126471,7 +126471,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 5 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1994/0874.03",
@@ -126490,7 +126490,7 @@
    "publication_start": "2023-06-06",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 5 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1994/0874.04",
@@ -126509,7 +126509,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 5 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1994/0874.05",
@@ -126528,7 +126528,7 @@
    "publication_start": "2025-07-08",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 5 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1994/0888.00",
@@ -127400,7 +127400,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0208.01",
@@ -127419,7 +127419,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 9 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0208.02",
@@ -127438,7 +127438,7 @@
    "publication_start": "",
    "publication_end_planned": "2001-11-13",
    "address": "יוסי בן יועזר 9 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0208.03",
@@ -127457,7 +127457,7 @@
    "publication_start": "",
    "publication_end_planned": "2004-03-10",
    "address": "יוסי בן יועזר 9 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0208.04",
@@ -127476,7 +127476,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 9 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0208.05",
@@ -127495,7 +127495,7 @@
    "publication_start": "2021-10-21",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 9 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0233.00",
@@ -128525,7 +128525,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0490.00",
@@ -128563,7 +128563,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 8 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0501.01",
@@ -128582,7 +128582,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 8 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0509.00",
@@ -129314,7 +129314,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 29 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0651.00",
@@ -130825,7 +130825,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הגדנע 14 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0990.01",
@@ -130844,7 +130844,7 @@
    "publication_start": "",
    "publication_end_planned": "1998-06-16",
    "address": "הגדנע 14 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0990.02",
@@ -130863,7 +130863,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "השיירות 1 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0990.03",
@@ -130882,7 +130882,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "השיירות 1 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/0990.04",
@@ -130901,7 +130901,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "השיירות 11 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1995/1001.00",
@@ -134861,7 +134861,7 @@
    "publication_start": "",
    "publication_end_planned": "1997-02-27",
    "address": "הפורצים 28 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1996/1072.01",
@@ -135346,7 +135346,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 6 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1997/0066.01",
@@ -135365,7 +135365,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 6 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1997/0066.02",
@@ -135384,7 +135384,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 6 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1997/0066.03",
@@ -135403,7 +135403,7 @@
    "publication_start": "",
    "publication_end_planned": "2005-08-31",
    "address": "שמי יצחק 6 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1997/0066.04",
@@ -135422,7 +135422,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 6 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1997/0066.05",
@@ -135441,7 +135441,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 6 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1997/0074.00",
@@ -136179,7 +136179,7 @@
    "address": "דוד שמעוני 19",
    "rehovName": "דוד שמעוני",
    "mispBait": "19",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1997/0396.00",
@@ -137602,7 +137602,7 @@
    "publication_start": "",
    "publication_end_planned": "1999-03-19",
    "address": "הורקניה 17 גוננים",
-   "details_checked_on": "2026-12-31"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1997/0887.02",
@@ -139989,7 +139989,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 17 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1998/0888.02",
@@ -141655,7 +141655,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0519.01",
@@ -141674,7 +141674,7 @@
    "publication_start": "",
    "publication_end_planned": "1999-11-05",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0519.02",
@@ -141693,7 +141693,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0519.03",
@@ -141712,7 +141712,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0519.04",
@@ -141731,7 +141731,7 @@
    "publication_start": "2023-09-14",
    "publication_end_planned": "2023-09-28",
    "address": "רשב\"ג 16 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0519.05",
@@ -141750,7 +141750,7 @@
    "publication_start": "2026-06-14",
    "publication_end_planned": "",
    "address": "רשב\"ג 16 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0520.00",
@@ -142327,7 +142327,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 8 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0718.03",
@@ -142346,7 +142346,7 @@
    "publication_start": "2016-04-11",
    "publication_end_planned": "2016-05-10",
    "address": "רשב\"ג 8 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0718.04",
@@ -142365,7 +142365,7 @@
    "publication_start": "2020-08-27",
    "publication_end_planned": "",
    "address": "רשב\"ג 8 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0718.05",
@@ -142384,7 +142384,7 @@
    "publication_start": "2022-01-26",
    "publication_end_planned": "",
    "address": "רשב\"ג 8 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0718.06",
@@ -142403,7 +142403,7 @@
    "publication_start": "2025-12-17",
    "publication_end_planned": "",
    "address": "רשב\"ג 8 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0718.07",
@@ -142422,7 +142422,7 @@
    "publication_start": "2024-12-12",
    "publication_end_planned": "",
    "address": "רשב\"ג 8 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0718.08",
@@ -142441,7 +142441,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 8 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0783.00",
@@ -142721,7 +142721,7 @@
    "publication_start": "",
    "publication_end_planned": "2000-01-02",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0858.01",
@@ -142740,7 +142740,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0858.02",
@@ -142759,7 +142759,7 @@
    "publication_start": "",
    "publication_end_planned": "2007-09-06",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0858.03",
@@ -142778,7 +142778,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0858.04",
@@ -142797,7 +142797,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0858.05",
@@ -142816,7 +142816,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0858.06",
@@ -142835,7 +142835,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0858.07",
@@ -142854,7 +142854,7 @@
    "publication_start": "2023-01-15",
    "publication_end_planned": "2023-02-16",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "1999/0867.00",
@@ -143592,7 +143592,7 @@
    "publication_start": "",
    "publication_end_planned": "2000-08-22",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2000/0459.01",
@@ -143611,7 +143611,7 @@
    "publication_start": "",
    "publication_end_planned": "2000-07-13",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2000/0459.02",
@@ -143630,7 +143630,7 @@
    "publication_start": "",
    "publication_end_planned": "2001-06-13",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2000/0459.03",
@@ -143649,7 +143649,7 @@
    "publication_start": "",
    "publication_end_planned": "2003-06-30",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2000/0459.04",
@@ -143668,7 +143668,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-04-09",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2000/0459.05",
@@ -143687,7 +143687,7 @@
    "publication_start": "2021-12-13",
    "publication_end_planned": "2021-12-13",
    "address": "הפלמח 49 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2000/0495.00",
@@ -147690,7 +147690,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 19 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2001/0556.01",
@@ -147709,7 +147709,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 19 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2001/0556.02",
@@ -147728,7 +147728,7 @@
    "publication_start": "2026-03-22",
    "publication_end_planned": "",
    "address": "רשב\"ג 19 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2001/0558.00",
@@ -148096,7 +148096,7 @@
    "rehovName": "ש נוה שאנן",
    "mispBait": "20",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2002/0021.01",
@@ -148118,7 +148118,7 @@
    "mispBait": "",
    "schunaName": "נוה שאנן/ניות",
    "address": "",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2002/0021.02",
@@ -148140,7 +148140,7 @@
    "mispBait": "",
    "schunaName": "נוה שאנן/ניות",
    "address": "",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2002/0021.03",
@@ -148162,7 +148162,7 @@
    "rehovName": "נווה שאנן",
    "mispBait": "20",
    "schunaName": "גבעת רם",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2002/0021.04",
@@ -148184,7 +148184,7 @@
    "rehovName": "נווה שאנן",
    "mispBait": "20",
    "schunaName": "גבעת רם",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2002/0021.05",
@@ -148206,7 +148206,7 @@
    "mispBait": "",
    "schunaName": "נוה שאנן/ניות",
    "address": "",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2002/0021.06",
@@ -148228,7 +148228,7 @@
    "rehovName": "נווה שאנן",
    "mispBait": "20",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2002/0021.07",
@@ -148250,7 +148250,29 @@
    "rehovName": "נווה שאנן",
    "mispBait": "20",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
+  },
+  {
+   "tik_num": "2002/0021.08",
+   "mahut": "בקשה לחידוש היתר מספר 2002/0021.06",
+   "sugbakasha": "",
+   "status": "נפתח תיק רישוי",
+   "status_date": "",
+   "gush": 30181,
+   "helka": 208,
+   "parcels_observed": [
+    [
+     30181,
+     208
+    ]
+   ],
+   "publication_start": "",
+   "publication_end_planned": "",
+   "rehovName": "נווה שאנן",
+   "mispBait": "20",
+   "schunaName": "נוה שאנן/ניות",
+   "address": "נווה שאנן 20",
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2002/0065.00",
@@ -152849,7 +152871,7 @@
    "publication_start": "",
    "publication_end_planned": "2004-07-08",
    "address": "הפלמח 37 גבעת הפורצים",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2004/0313.01",
@@ -152868,7 +152890,7 @@
    "publication_start": "2025-12-10",
    "publication_end_planned": "",
    "address": "הפלמח 37 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2004/0316.00",
@@ -159439,7 +159461,7 @@
    "publication_start": "",
    "publication_end_planned": "2007-02-20",
    "address": "מעגלי יבנה 117 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2006/0752.01",
@@ -159458,7 +159480,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 117 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2006/0752.02",
@@ -159490,7 +159512,7 @@
    "publication_start": "",
    "publication_end_planned": "2008-09-02",
    "address": "מעגלי יבנה 117 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2006/0752.04",
@@ -159509,7 +159531,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 113 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2006/0775.00",
@@ -160476,7 +160498,7 @@
    "rehovName": "ניות",
    "mispBait": "26",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2007/0136.01",
@@ -160498,7 +160520,7 @@
    "rehovName": "ניות",
    "mispBait": "26",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2007/0136.02",
@@ -160520,7 +160542,7 @@
    "rehovName": "ניות",
    "mispBait": "22",
    "schunaName": "ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2007/0136.03",
@@ -160542,7 +160564,7 @@
    "rehovName": "ניות",
    "mispBait": "22",
    "schunaName": "ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2007/0136.04",
@@ -160564,7 +160586,7 @@
    "rehovName": "ניות",
    "mispBait": "24",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2007/0136.05",
@@ -160586,7 +160608,7 @@
    "rehovName": "ניות",
    "mispBait": "22",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2007/0136.06",
@@ -160608,7 +160630,7 @@
    "rehovName": "ניות",
    "mispBait": "20",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2007/0136.07",
@@ -160630,7 +160652,7 @@
    "rehovName": "ניות",
    "mispBait": "20",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2007/0136.08",
@@ -160652,7 +160674,7 @@
    "rehovName": "ניות",
    "mispBait": "20",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2007/0142.00",
@@ -163228,7 +163250,7 @@
    "mispBait": "",
    "schunaName": "נוה שאנן/ניות",
    "address": "",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2008/0544.01",
@@ -163249,7 +163271,7 @@
    "address": "נווה שאנן",
    "rehovName": "נווה שאנן",
    "schunaName": "ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2008/0554.00",
@@ -164411,7 +164433,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מחלקי המים 16 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2009/0185.01",
@@ -164430,7 +164452,7 @@
    "publication_start": "",
    "publication_end_planned": "2015-05-21",
    "address": "מחלקי המים 16 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2009/0185.02",
@@ -164449,7 +164471,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מחלקי המים 16 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2009/0198.00",
@@ -164554,7 +164576,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 9 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2009/0211.01",
@@ -164573,7 +164595,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 9 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2009/0211.02",
@@ -164592,7 +164614,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 9 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2009/0211.03",
@@ -164611,7 +164633,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 9 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2009/0228.00",
@@ -167425,7 +167447,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 9 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2010/0633.00",
@@ -167444,7 +167466,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "ש נוה שאנן 14 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2010/0675.00",
@@ -169061,7 +169083,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 17 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0012.01",
@@ -169080,7 +169102,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 17 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0012.02",
@@ -169099,7 +169121,7 @@
    "publication_start": "2024-03-26",
    "publication_end_planned": "",
    "address": "רשב\"ג 17 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0012.03",
@@ -169118,7 +169140,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 17 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0012.04",
@@ -169137,7 +169159,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 17 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0024.00",
@@ -170518,7 +170540,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0457.01",
@@ -170537,7 +170559,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-09-24",
    "address": "הפורצים 34 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0457.02",
@@ -170556,7 +170578,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0470.00",
@@ -171137,7 +171159,7 @@
    "publication_start": "",
    "publication_end_planned": "2013-05-16",
    "address": "נווה שאנן 6 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0713.01",
@@ -171156,7 +171178,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 6 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0713.02",
@@ -171175,7 +171197,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 6 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0713.03",
@@ -171194,7 +171216,7 @@
    "publication_start": "2019-10-03",
    "publication_end_planned": "2019-01-08",
    "address": "נווה שאנן 6 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0713.04",
@@ -171213,7 +171235,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "ש נוה שאנן 6 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2011/0717.00",
@@ -172815,7 +172837,7 @@
    "publication_start": "",
    "publication_end_planned": "2012-08-14",
    "address": "רבי חנינא 6 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2012/0039.00",
@@ -175704,7 +175726,7 @@
    "publication_start": "",
    "publication_end_planned": "2013-08-28",
    "address": "הפורצים 24 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0262.01",
@@ -175723,7 +175745,7 @@
    "publication_start": "2018-11-05",
    "publication_end_planned": "2018-11-20",
    "address": "הפורצים 24 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0278.00",
@@ -176154,7 +176176,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מרכז העיר",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0459.00",
@@ -176237,7 +176259,7 @@
    "publication_start": "",
    "publication_end_planned": "2013-10-02",
    "address": "גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0473.01",
@@ -176256,7 +176278,7 @@
    "publication_start": "",
    "publication_end_planned": "2013-12-15",
    "address": "מעגלי יבנה 114 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0473.02",
@@ -176275,7 +176297,7 @@
    "publication_start": "",
    "publication_end_planned": "2015-05-14",
    "address": "מעגלי יבנה 15 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0473.03",
@@ -176294,7 +176316,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 114 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0478.00",
@@ -176352,7 +176374,7 @@
    "publication_start": "",
    "publication_end_planned": "2013-09-16",
    "address": "מעגלי יבנה 113 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0482.01",
@@ -176371,7 +176393,7 @@
    "publication_start": "2016-12-05",
    "publication_end_planned": "2016-12-20",
    "address": "מעגלי יבנה 113 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0482.02",
@@ -176390,7 +176412,7 @@
    "publication_start": "2016-11-13",
    "publication_end_planned": "2016-11-29",
    "address": "מעגלי יבנה 113 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0512.00",
@@ -177003,7 +177025,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 115 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2013/0764.00",
@@ -179265,7 +179287,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-11-24",
    "address": "מעגלי יבנה 110 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2014/0473.01",
@@ -179284,7 +179306,7 @@
    "publication_start": "2016-01-21",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 110 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2014/0473.02",
@@ -179303,7 +179325,7 @@
    "publication_start": "2018-11-01",
    "publication_end_planned": "2018-11-20",
    "address": "מעגלי יבנה 110 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2014/0490.00",
@@ -179890,7 +179912,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-12-04",
    "address": "גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2014/0747.01",
@@ -179909,7 +179931,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2014/0749.00",
@@ -179966,7 +179988,7 @@
    "publication_start": "",
    "publication_end_planned": "2014-12-07",
    "address": "רשב\"ג 14 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2014/0801.00",
@@ -180412,7 +180434,7 @@
    "publication_start": "",
    "publication_end_planned": "2015-02-24",
    "address": "מעגלי יבנה 115 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0040.01",
@@ -180431,7 +180453,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 115 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0040.02",
@@ -180450,7 +180472,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 115 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0048.00",
@@ -180694,7 +180716,7 @@
    "rehovName": "ניות",
    "mispBait": "18",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0139.00",
@@ -181222,7 +181244,7 @@
    "publication_start": "",
    "publication_end_planned": "2015-06-11",
    "address": "מעגלי יבנה 117 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0292.01",
@@ -181241,7 +181263,7 @@
    "publication_start": "2023-04-23",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 6 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0301.00",
@@ -181415,7 +181437,7 @@
    "publication_start": "2019-01-16",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 19 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0320.01",
@@ -181434,7 +181456,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 19 גונן ו",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0320.02",
@@ -181453,7 +181475,7 @@
    "publication_start": "2024-03-31",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 19 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0320.03",
@@ -181472,7 +181494,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 19 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0326.00",
@@ -181942,7 +181964,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "שמי יצחק 8 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0572.01",
@@ -181961,7 +181983,7 @@
    "publication_start": "2020-03-17",
    "publication_end_planned": "",
    "address": "שמי יצחק 8 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0585.00",
@@ -182409,7 +182431,7 @@
    "publication_start": "2015-12-17",
    "publication_end_planned": "",
    "address": "רשב\"ג 14 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0789.01",
@@ -182759,7 +182781,7 @@
    "publication_start": "2016-11-23",
    "publication_end_planned": "2016-12-13",
    "address": "מעגלי יבנה 117 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0929.03",
@@ -182778,7 +182800,7 @@
    "publication_start": "2018-10-18",
    "publication_end_planned": "2018-11-06",
    "address": "מעגלי יבנה 117 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0929.05",
@@ -182797,7 +182819,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 117 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0934.00",
@@ -182941,7 +182963,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2015/0965.00",
@@ -182992,7 +183014,7 @@
    "publication_start": "2025-07-07",
    "publication_end_planned": "",
    "address": "רשב\"ג 9 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/0013.02",
@@ -183011,7 +183033,7 @@
    "publication_start": "2026-05-04",
    "publication_end_planned": "",
    "address": "רשב\"ג 9 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/0016.00",
@@ -184350,7 +184372,7 @@
    "publication_start": "2016-07-19",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 15 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/0568.00",
@@ -184436,7 +184458,7 @@
    "mispBait": "",
    "schunaName": "ניות",
    "address": "",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/0619.00",
@@ -184913,7 +184935,7 @@
    "publication_start": "2016-09-14",
    "publication_end_planned": "2016-09-27",
    "address": "רשב\"ג 6 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/0850.01",
@@ -184932,7 +184954,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 6 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/0858.00",
@@ -185786,7 +185808,7 @@
    "publication_start": "2018-02-13",
    "publication_end_planned": "2018-02-27",
    "address": "מעגלי יבנה 115 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/1125.01",
@@ -185805,7 +185827,7 @@
    "publication_start": "2017-04-20",
    "publication_end_planned": "2017-05-09",
    "address": "מעגלי יבנה 115 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/1136.00",
@@ -186211,7 +186233,7 @@
    "publication_start": "2017-01-23",
    "publication_end_planned": "2017-02-07",
    "address": "מעגלי יבנה 15 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/1321.01",
@@ -186230,7 +186252,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 15 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/1321.02",
@@ -186249,7 +186271,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מעגלי יבנה 15 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2016/1324.00",
@@ -186344,7 +186366,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "33",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0002.02",
@@ -186529,7 +186551,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 11 גבעת רם",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0125.01",
@@ -186548,7 +186570,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 11 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0131.00",
@@ -186736,7 +186758,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "החי\"מ 10 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0177.01",
@@ -186755,7 +186777,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "השיירות 23 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0191.00",
@@ -186810,7 +186832,7 @@
    "publication_start": "2017-06-22",
    "publication_end_planned": "2017-07-11",
    "address": "הפלמח 47 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0205.00",
@@ -187284,7 +187306,7 @@
    "publication_start": "2017-05-09",
    "publication_end_planned": "",
    "address": "יהודה בורלא  21 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0341.01",
@@ -187303,7 +187325,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "יהודה בורלא  21 ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0348.03",
@@ -188049,7 +188071,7 @@
    "publication_start": "2017-11-06",
    "publication_end_planned": "2017-11-21",
    "address": "יוסי בן יועזר 15 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0680.00",
@@ -188335,7 +188357,7 @@
    "publication_start": "2018-04-09",
    "publication_end_planned": "2018-04-24",
    "address": "מעגלי יבנה 112 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/0827.00",
@@ -189029,7 +189051,7 @@
    "publication_start": "2020-03-17",
    "publication_end_planned": "2018-02-20",
    "address": "רשב\"ג 4 קטמון הישנה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/1087.01",
@@ -189048,7 +189070,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 4 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2017/1087.02",
@@ -189067,7 +189089,7 @@
    "publication_start": "2026-03-29",
    "publication_end_planned": "",
    "address": "רשב\"ג 4 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2018/0026.00",
@@ -189676,7 +189698,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רשב\"ג 18 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2018/0475.00",
@@ -190088,7 +190110,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "החי\"ש 11 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2018/0717.01",
@@ -190107,7 +190129,7 @@
    "publication_start": "2019-03-26",
    "publication_end_planned": "2019-04-09",
    "address": "החי\"ש 11 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2018/0738.00",
@@ -190418,7 +190440,7 @@
    "publication_start": "2023-06-18",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2019/0084.01",
@@ -190437,7 +190459,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "הלה 24 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2019/0086.00",
@@ -191583,7 +191605,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "אביגד נחמן 9 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2020/0182.01",
@@ -191602,7 +191624,7 @@
    "publication_start": "2021-01-07",
    "publication_end_planned": "",
    "address": "נווה שאנן 9 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2020/0192.00",
@@ -192328,7 +192350,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "נווה שאנן 11 רחביה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2020/0412.00",
@@ -192541,7 +192563,7 @@
    "publication_start": "2021-06-09",
    "publication_end_planned": "",
    "address": "יוסי בן יועזר 9 גוננים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2020/0614.00",
@@ -193540,7 +193562,7 @@
    "publication_start": "2022-02-16",
    "publication_end_planned": "",
    "address": "ש נוה שאנן 11 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2021/0267.00",
@@ -194132,7 +194154,7 @@
    "rehovName": "שמי יצחק",
    "mispBait": "1",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2022/0057.00",
@@ -194470,22 +194492,22 @@
    "helka": 132,
    "parcels_observed": [
     [
-     30336,
-     132
-    ],
-    [
      30180,
      92
     ],
     [
      30180,
      96
+    ],
+    [
+     30336,
+     132
     ]
    ],
    "publication_start": "",
    "publication_end_planned": "",
    "address": "קרית משה 0 קרית משה",
-   "details_checked_on": "2026-12-29"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2022/0157.00",
@@ -195249,7 +195271,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "22",
    "schunaName": "קריית שמואל",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2022/0585.00",
@@ -196355,7 +196377,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "29",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2023/0497.00",
@@ -196565,7 +196587,7 @@
    "publication_start": "2024-01-09",
    "publication_end_planned": "",
    "address": "המשורינים 5 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2023/0587.00",
@@ -197036,7 +197058,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "23",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2024/0188.00",
@@ -198675,7 +198697,7 @@
    "rehovName": "דוד שמעוני",
    "mispBait": "31",
    "schunaName": "גבעת הורדים",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2025/0161.00",
@@ -198854,6 +198876,14 @@
    "helka": 41,
    "parcels_observed": [
     [
+     30173,
+     58
+    ],
+    [
+     30173,
+     61
+    ],
+    [
      30004,
      143
     ],
@@ -198910,14 +198940,6 @@
      37
     ],
     [
-     30173,
-     58
-    ],
-    [
-     30173,
-     61
-    ],
-    [
      30123,
      110
     ]
@@ -198925,7 +198947,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "רבן יוחנן בן זכאי 33 גוננים",
-   "details_checked_on": "2026-12-31"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2025/0258.01",
@@ -199767,7 +199789,7 @@
    "rehovName": "ניות",
    "mispBait": "28",
    "schunaName": "נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2026/0084.01",
@@ -199785,11 +199807,11 @@
    ],
    "publication_start": "",
    "publication_end_planned": "",
+   "address": "ניות 12",
    "rehovName": "ניות",
    "mispBait": "12",
    "schunaName": "נוה שאנן/ניות",
-   "address": "ניות 12",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2026/0093.00",
@@ -199975,7 +199997,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "אביגד נחמן 10 קרית האומה",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2026/0180.00",
@@ -200717,7 +200739,7 @@
    "publication_start": "2026-10-18",
    "publication_end_planned": "",
    "address": "הפלמח 41 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2026/0449.00",
@@ -200755,7 +200777,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "מבצע קדש 3 קטמון הישנה",
-   "details_checked_on": "2026-12-28"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2026/0452.00",
@@ -200793,7 +200815,7 @@
    "publication_start": "",
    "publication_end_planned": "",
    "address": "אביגד נחמן 14 נוה שאנן/ניות",
-   "details_checked_on": "2026-12-27"
+   "details_checked_on": "2027-01-01"
   },
   {
    "tik_num": "2026/0477.00",
